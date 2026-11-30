@@ -1,0 +1,4 @@
+stock: Tattoo Ink — Little Visuals — CC0 1.0 — https://stocksnap.io/photo/tattoo-ink-6D408625FE — sha256 229914eb66b4d8ad
+stock: Tattooed Legs — Carrie Capri — Public Domain Mark 1.0 — https://www.flickr.com/photos/145856291@N08/52302686837 — sha256 4a04942bd12f834d
+stock: Tattoo Art — Matt Moloney — CC0 1.0 — https://stocksnap.io/photo/tattoo-art-C60DNBUMJT — sha256 05ae02a5eb2451d1
+stock: Tattoo Art — Matt Moloney — CC0 1.0 — https://stocksnap.io/photo/tattoo-art-H8S1QGWP1L — sha256 cc9a9fefc6c13a46

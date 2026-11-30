@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Urban Gym — фітнес у місті Київ</title>
+<meta content="Urban Gym — спортзал у місті Київ, Печерський узвіз 3. Силові, кардіо, групові та персональні тренування." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Unbounded:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#fffaf2;
+  --surface:#ffffff;
+  --text:#22160a;
+  --muted:#6b5643;
+  --accent:#b54708;
+  --on-accent:#ffffff;
+  --line:color-mix(in srgb, var(--text) 14%, transparent);
+  --soft:color-mix(in srgb, var(--accent) 10%, var(--bg));
+  --soft-2:color-mix(in srgb, var(--accent) 20%, transparent);
+  --shadow:0 18px 40px -18px color-mix(in srgb, var(--text) 30%, transparent);
+  --font-head:"Unbounded", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-head);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.demo{background:var(--text);color:var(--bg);text-align:center;font-size:13px;font-weight:700;padding:7px 12px;letter-spacing:.04em}
+.ph{display:inline-block;background:var(--soft);color:var(--accent);border:1.5px dashed var(--accent);border-radius:8px;padding:1px 9px;font-weight:700}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 16px/1 var(--font-body);padding:17px 28px;border-radius:999px;text-decoration:none;border:2px solid var(--accent);transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+.btn-main{background:var(--accent);color:var(--on-accent);box-shadow:0 12px 26px -10px color-mix(in srgb, var(--accent) 70%, transparent)}
+.btn-main:hover{transform:translateY(-3px) skewX(-4deg);box-shadow:0 18px 30px -10px color-mix(in srgb, var(--accent) 80%, transparent)}
+.btn-alt{background:transparent;color:var(--text);border-color:var(--text)}
+.btn-alt:hover{background:var(--text);color:var(--bg);transform:translateY(-3px)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 34px);display:flex;align-items:center;padding:56px 0 72px;background:
+  radial-gradient(circle at 85% 12%, var(--soft-2), transparent 45%),
+  linear-gradient(180deg,var(--bg),var(--soft))}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,color-mix(in srgb, var(--accent) 6%, transparent) 46px 48px);pointer-events:none}
+.stripe{position:absolute;right:-8%;top:0;bottom:0;width:58%;background:linear-gradient(135deg,var(--accent),color-mix(in srgb, var(--accent) 55%, var(--bg)));clip-path:polygon(34% 0,100% 0,100% 100%,0 100%);opacity:.95}
+.stripe.s2{right:auto;left:-10%;top:auto;bottom:-6px;height:70px;width:55%;background:var(--text);clip-path:polygon(0 0,100% 0,92% 100%,0 100%);opacity:1}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.hero h1{font-weight:900;font-size:clamp(40px,10.5vw,124px);line-height:.95;text-transform:uppercase;max-width:9.5em;word-break:break-word}
+.hero h1::first-letter{color:var(--accent)}
+.hero .lead{margin:26px 0 34px;max-width:30em;font-size:19px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:700;color:var(--text)}
+.hero .meta span{display:inline-flex;gap:8px;align-items:center}
+.dumbbell{position:absolute;z-index:1;right:4%;top:50%;width:min(46vw,520px);transform:translateY(-50%) rotate(-24deg);color:var(--on-accent);opacity:.95;filter:drop-shadow(0 20px 22px color-mix(in srgb, var(--text) 35%, transparent))}
+@media(max-width:768px){
+  .stripe{width:100%;right:-30%;opacity:.22}
+  .dumbbell{top:auto;bottom:24px;right:-12%;width:80vw;transform:rotate(-24deg);color:var(--accent);opacity:.25}
+  .hero .lead{font-size:17px}
+}
+
+/* sections */
+section{padding:72px 0;position:relative}
+.alt{background:var(--surface)}
+.eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:4px;background:var(--accent);transform:skewX(-30deg);margin-right:10px;vertical-align:middle}
+h2{font-size:clamp(28px,5vw,48px);text-transform:uppercase;margin-bottom:16px}
+.sec-lead{color:var(--muted);max-width:40em;margin-bottom:40px}
+@media(min-width:900px){section{padding:104px 0}}
+
+/* about + counters */
+.about{display:grid;gap:36px}
+.counters{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.counter{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 14px;text-align:center;clip-path:polygon(0 0,100% 0,100% 82%,88% 100%,0 100%)}
+.counter b{display:block;font:900 clamp(18px,3.2vw,30px)/1.1 var(--font-head);color:var(--accent);margin-bottom:6px}
+.counter span{font-size:13px;color:var(--muted);font-weight:700}
+@media(min-width:900px){.about{grid-template-columns:1.2fr 1fr;align-items:center}}
+
+/* directions */
+.cards{display:grid;gap:18px}
+@media(min-width:640px){.cards.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards.c4{grid-template-columns:repeat(4,1fr)}.cards.c3{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 24px 30px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--accent)}
+.card::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background:var(--soft-2);transform:rotate(45deg);transition:transform .4s}
+.card:hover::after{transform:rotate(45deg) scale(1.5)}
+.card .ico{font-size:34px;display:block;margin-bottom:14px;position:relative;z-index:1}
+.card h3{font-size:19px;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1}
+.card p{color:var(--muted);font-size:15.5px;position:relative;z-index:1}
+.alt .card{background:var(--bg)}
+
+/* schedule */
+.tablewrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{font:800 13px var(--font-head);text-transform:uppercase;letter-spacing:.04em;background:var(--accent);color:var(--on-accent)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td:first-child{font-weight:800}
+td{color:var(--muted)}
+td:first-child{color:var(--text)}
+
+/* pricing */
+.plan{display:flex;flex-direction:column;gap:14px}
+.plan.hot{border-color:var(--accent);background:var(--soft)}
+.plan.hot::before{content:"[акція / хіт]";position:absolute;left:24px;top:-1px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:800;padding:5px 12px;border-radius:0 0 10px 10px}
+.price{font:900 34px/1 var(--font-head);color:var(--accent);margin:14px 0 4px;position:relative;z-index:1}
+.plan ul{list-style:none;position:relative;z-index:1;display:grid;gap:8px;color:var(--muted);font-size:15px}
+.plan li::before{content:"";display:inline-block;width:12px;height:6px;border:solid var(--accent);border-width:0 0 3px 3px;transform:rotate(-45deg) translateY(-2px);margin-right:10px}
+.plan .btn{margin-top:auto;position:relative;z-index:1}
+.services-ph{margin-bottom:28px;font-size:18px}
+
+/* gallery */
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.shot{min-height:150px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;color:var(--accent);background:
+  repeating-linear-gradient(135deg,var(--soft) 0 14px,color-mix(in srgb, var(--accent) 16%, var(--bg)) 14px 28px);border:1.5px dashed var(--accent);transition:transform .3s}
+.shot:hover{transform:scale(1.03) rotate(-.6deg)}
+.shot.big{grid-column:span 2;min-height:220px}
+@media(min-width:800px){
+  .gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:170px}
+  .shot{min-height:0}
+  .shot.big{grid-column:span 2;grid-row:span 2}
+}
+
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:s}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{counter-increment:s;background:var(--bg);border-radius:22px;padding:30px 26px;border:1px solid var(--line);position:relative;transition:transform .3s}
+.step:hover{transform:translateY(-5px)}
+.step::before{content:"0" counter(s);display:block;font:900 54px/1 var(--font-head);color:var(--accent);margin-bottom:12px;transform:skewX(-8deg)}
+.step h3{font-size:18px;text-transform:uppercase;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .25s}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;list-style:none;font-weight:800;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:900 24px var(--font-head);color:var(--accent);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted)}
+
+/* contacts */
+.contacts{display:grid;gap:28px}
+@media(min-width:900px){.contacts{grid-template-columns:1fr 1.2fr}}
+.info{display:grid;gap:18px;align-content:start}
+.info div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.info small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.info a{font-weight:700}
+.mapbox{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.mapbox iframe{display:block}
+.mapbox .btn{margin:16px}
+
+/* footer */
+footer{background:var(--text);color:var(--bg);padding:44px 0 32px}
+footer .wrap{display:grid;gap:14px}
+footer .brand{font:900 22px var(--font-head);text-transform:uppercase}
+footer .brand::first-letter{color:var(--bg);background:var(--accent);padding:0 .12em;margin-right:.04em}
+footer small{color:var(--bg);opacity:.85;font-size:14px}
+footer a{color:var(--bg)}
+
+/* mobile bar */
+.bar{display:none}
+@media(max-width:768px){
+  .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px color-mix(in srgb, var(--text) 30%, transparent)}
+  .bar .btn{padding:14px 10px;font-size:15px}
+}
+@media(min-width:769px){body{padding-bottom:0}}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes heroin{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:4deg}}
+.hero .wrap{animation:heroin .8s cubic-bezier(.2,.7,.2,1) both}
+.dumbbell{animation:sway 6s ease-in-out infinite}
+@supports (animation-timeline:view()){
+  section:not(.hero) .wrap{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#ffffff;--surface:#f5f6f8;--text:#111318;--muted:#5b6270;--accent:#2f5bea;--on-accent:#ffffff;--font-head:'Inter', system-ui, -apple-system, sans-serif;--font-body:'Inter', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
+@media (max-width:440px){nav.bar a,nav.mbar a,div.mbar a,nav[aria-label="Швидкі дії"] a{min-width:0;padding-left:4px;padding-right:4px;
+ font-size:clamp(12px,3.6vw,15px);letter-spacing:0;white-space:nowrap}}
+.lido-sample{border-bottom:1px dotted currentColor;opacity:.92}
+.lido-tag{display:inline-block;vertical-align:middle;margin-left:.5em;padding:.15em .55em;border-radius:999px;
+ border:1px dashed currentColor;font:600 11px/1.3 system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
+.lido-sample-row{outline:1px dashed color-mix(in srgb,currentColor 35%,transparent);outline-offset:4px;border-radius:4px}
+.lido-ph{padding:0!important;overflow:hidden;position:relative;min-height:240px}
+.lido-ph>picture,.lido-ph>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lido-about{margin:0 auto 32px;max-width:1120px;border-radius:14px;overflow:hidden;aspect-ratio:16/7}
+.lido-about picture,.lido-about img{display:block;width:100%;height:100%;object-fit:cover}
+.lido-gallery{padding:56px 0}
+.lido-gwrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.lido-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lido-gitem{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.lido-gitem:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.lido-gitem picture,.lido-gitem img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.lido-grid{grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px}.lido-gitem,.lido-gitem:first-child{aspect-ratio:auto}
+ .lido-gitem:first-child{grid-column:auto;grid-row:span 2}}
+.lido-photo-note{font-size:12px;opacity:.7;text-align:center;margin:10px 0 0}
+.lido-chip{position:fixed;right:16px;bottom:18px;z-index:60;padding:10px 16px;border-radius:999px;
+ background:var(--accent,#1f2937);color:var(--on-accent,#fff);font:600 14px/1.2 system-ui,-apple-system,sans-serif;
+ text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(255,250,242,0.82),rgba(255,250,242,0.92)),url('../../assets/stock/02d02c824a-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(255,250,242,0.82),rgba(255,250,242,0.92)),url('../../assets/stock/02d02c824a-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="0a77fc2d89" name="lido-protect"/></head>
+<body>
+<div class="demo">Демо-версія сайту</div>
+<header class="hero" data-lido-hero="" id="top">
+<div aria-hidden="true" class="stripe"></div>
+<div aria-hidden="true" class="stripe s2"></div>
+<svg aria-hidden="true" class="dumbbell" role="img" viewbox="0 0 400 140">
+<rect fill="currentColor" height="16" rx="8" width="140" x="130" y="62"></rect>
+<rect fill="currentColor" height="80" rx="9" width="34" x="96" y="30"></rect>
+<rect fill="currentColor" height="80" rx="9" width="34" x="270" y="30"></rect>
+<rect fill="currentColor" height="112" rx="11" width="38" x="58" y="14"></rect>
+<rect fill="currentColor" height="112" rx="11" width="38" x="304" y="14"></rect>
+<rect fill="currentColor" height="36" rx="8" width="28" x="30" y="52"></rect>
+<rect fill="currentColor" height="36" rx="8" width="28" x="342" y="52"></rect>
+</svg>
+<div class="wrap">
+<span class="kicker">Фітнес / спортзал · Київ</span>
+<h1>Urban Gym</h1>
+<p class="lead"><span class="ph"><span class="lido-sample">Тут буде кілька слів про ваш зал — напишемо разом</span><span class="lido-tag">приклад</span></span></p>
+<div class="cta">
+<a class="btn btn-main" href="mailto:[email]?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%20%D0%BD%D0%B0%20%D1%82%D1%80%D0%B5%D0%BD%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">Записатися на тренування</a>
+<a class="btn btn-alt" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4365168,30.5332902" rel="noopener" target="_blank">Маршрут</a>
+</div>
+<div class="meta">
+<span>📍 Печерський узвіз 3, Київ</span>
+<span>🏋️ Пробне тренування — запитайте в залі</span>
+</div>
+</div>
+</header>
+<section class="alt" id="about">
+<div class="wrap about">
+<div>
+<span class="eyebrow">Про заклад</span>
+<h2>Рух — це просто</h2>
+<p class="sec-lead" style="margin-bottom:0"><span class="ph"><span class="lido-sample">Опис закладу — уточнимо</span></span> Тут можна розповісти про атмосферу, обладнання та підхід до тренувань.</p>
+</div><figure class="lido-about"><picture><source srcset="../../assets/stock/a798c6772e-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/a798c6772e-800.jpg" width="800"/></picture></figure>
+<div aria-label="Показники закладу (плейсхолдери)" class="counters">
+<div class="counter"><b><span class="lido-sample">Число — уточнимо</span></b><span><span class="lido-sample">Показник — уточнимо</span></span></div>
+
+
+</div>
+</div>
+</section>
+<section id="directions">
+<div class="wrap">
+<span class="eyebrow">Напрями</span>
+<h2>Обери свій темп</h2>
+<p class="sec-lead">Чотири формати тренувань. Опис кожного — <span class="ph"><span class="lido-sample">Опис напряму — уточнимо</span></span>.</p>
+<div class="cards c4">
+<article class="card"><span aria-hidden="true" class="ico">🏋️</span><h3>Силові</h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p></article>
+<article class="card"><span aria-hidden="true" class="ico">🏃</span><h3>Кардіо</h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p></article>
+<article class="card"><span aria-hidden="true" class="ico">🤸</span><h3>Групові</h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p></article>
+<article class="card"><span aria-hidden="true" class="ico">🎯</span><h3>Персональні</h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p></article>
+</div>
+</div>
+</section>
+<section class="alt" id="schedule">
+<div class="wrap">
+<span class="eyebrow">Розклад</span>
+<h2><span class="lido-sample">Розклад занять — уточнимо</span></h2>
+<p class="sec-lead">Тут буде актуальний розклад. Години роботи: <span class="ph">Пн–Пт 07:00–22:00, Сб, Нд 08:00–21:00</span></p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Час</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th></tr></thead>
+
+</table>
+</div>
+</div>
+</section>
+<section id="plans">
+<div class="wrap">
+<span class="eyebrow">Ціни</span>
+<h2>Абонементи і заняття<span class="lido-tag">приклад наповнення</span></h2>
+<p class="services-ph"><span class="ph"><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></span> <span class="ph"><span class="lido-sample">Короткий опис — уточнимо</span></span></p>
+<div class="cards c3">
+<article class="card plan lido-sample-row"><h3><span class="lido-sample">Назва абонемента — уточнимо</span></h3><div class="price"><span class="lido-sample">ціна — уточнимо</span></div><ul><li><span class="lido-sample">Що входить — уточнимо</span></li></ul><a class="btn btn-alt" href="mailto:[email]">Обрати</a></article>
+<article class="card plan hot lido-sample-row"><h3><span class="lido-sample">Назва абонемента — уточнимо</span></h3><div class="price"><span class="lido-sample">ціна — уточнимо</span></div><ul><li><span class="lido-sample">Що входить — уточнимо</span></li></ul><a class="btn btn-main" href="mailto:[email]">Обрати</a></article>
+<article class="card plan lido-sample-row"><h3><span class="lido-sample">Назва абонемента — уточнимо</span></h3><div class="price"><span class="lido-sample">ціна — уточнимо</span></div><ul><li><span class="lido-sample">Що входить — уточнимо</span></li></ul><a class="btn btn-alt" href="mailto:[email]">Обрати</a></article>
+</div>
+</div>
+</section>
+<section class="alt" id="gym">
+<div class="wrap">
+<span class="eyebrow">Зал</span>
+<h2>Простір для руху</h2>
+<p class="sec-lead">Сюди підуть реальні фото залу.</p>
+<div class="gallery">
+<div class="shot big lido-ph"><picture><source srcset="../../assets/stock/c156555af3-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="463" loading="lazy" src="../../assets/stock/c156555af3-800.jpg" width="800"/></picture></div>
+<div class="shot lido-ph"><picture><source srcset="../../assets/stock/c78f093646-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="575" loading="lazy" src="../../assets/stock/c78f093646-800.jpg" width="800"/></picture></div>
+<div class="shot lido-ph"><picture><source srcset="../../assets/stock/d531ae48b9-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/d531ae48b9-800.jpg" width="800"/></picture></div>
+<div class="shot lido-ph"><picture><source srcset="../../assets/stock/dcd7881287-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="635" loading="lazy" src="../../assets/stock/dcd7881287-800.jpg" width="800"/></picture></div>
+<div class="shot lido-ph"><picture><source srcset="../../assets/stock/a798c6772e-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/a798c6772e-800.jpg" width="800"/></picture></div>
+</div>
+</div>
+</section>
+<section id="start">
+<div class="wrap">
+<span class="eyebrow">Як почати</span>
+<h2>Три кроки до старту</h2>
+<p class="sec-lead">Без складнощів. Деталі уточніть у закладі.</p>
+<div class="steps">
+<div class="step"><h3>Напишіть нам</h3><p>Залиште заявку на пробне тренування. Ми зв’яжемося з вами.</p></div>
+<div class="step"><h3>Прийдіть на пробне</h3><p>Познайомтеся із залом і напрямами. Візьміть зручний одяг.</p></div>
+<div class="step"><h3>Оберіть абонемент</h3><p>Підберіть формат, який підходить саме вам, і починайте.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contacts">
+<div class="wrap">
+<span class="eyebrow">Контакти</span>
+<h2>Як нас знайти</h2>
+<div class="contacts">
+<div class="info">
+<div><small>Адреса</small>Київ, Печерський узвіз 3</div>
+<div><small>Години роботи</small><span class="ph">Пн–Пт 07:00–22:00, Сб, Нд 08:00–21:00</span></div>
+
+<div><small>Email</small><a href="mailto:[email]">[email]</a></div>
+</div>
+<div class="mapbox">
+<iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.52929%2C50.43402%2C30.53729%2C50.43902&amp;layer=mapnik&amp;marker=50.43652%2C30.53329" style="border:0;width:100%;height:320px" title="Карта"></iframe>
+<a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4365168,30.5332902" rel="noopener" target="_blank">Маршрут</a>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="brand">Urban Gym</div>
+<small>Фітнес / спортзал · Київ, Печерський узвіз 3 · <a href="mailto:[email]">[email]</a></small>
+<small>Демо-версія сайту. Усі тексти в дужках — плейсхолдери для вашого наповнення.</small>
+</div>
+<p class="lido-photo-note">Фото для прикладу — замінимо на ваші</p></footer>
+<nav aria-label="Швидкі дії" class="bar">
+<a class="btn btn-main" href="mailto:[email]?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%81">Записатися</a>
+<a class="btn btn-alt" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4365168,30.5332902" rel="noopener" target="_blank">Маршрут</a>
+</nav>
+<script id="lido-fit">(function(){function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize),i=0;while(i<40&&s>16&&(h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1)){s*=0.93;h.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="../">← Усі стилі</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;return b&&(b.textContent||'').toLowerCase().indexOf('демо-верс')>-1}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
+</html>
