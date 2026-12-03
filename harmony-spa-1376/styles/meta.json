@@ -1,0 +1,34 @@
+{
+ "current": "masazh-spa-spokii|premium_dark",
+ "items": [
+  {
+   "n": 1,
+   "slug": "masazh-spa-spokii",
+   "palette": "wine_dark",
+   "name": "Винний вечір",
+   "who": "глибокі теплі кольори — для вечері й побачень"
+  },
+  {
+   "n": 2,
+   "slug": "manikiur-nizhnist",
+   "palette": "",
+   "name": "Ніжна троянда",
+   "who": "м'яко й жіночно — для краси та догляду"
+  },
+  {
+   "n": 3,
+   "slug": "mynymal-salon-krasy",
+   "palette": "",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
+  },
+  {
+   "n": 4,
+   "slug": "manikiur-nizhnist",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
+  }
+ ],
+ "protect": "0a77fc2d89"
+}
