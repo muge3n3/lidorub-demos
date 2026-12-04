@@ -1,33 +1,33 @@
 {
- "current": "masazh-spa-spokii|premium_dark",
+ "current": "masazh-spa-suchasnyi|minimal",
  "items": [
   {
    "n": 1,
-   "slug": "masazh-spa-spokii",
-   "palette": "wine_dark",
-   "name": "Винний вечір",
-   "who": "глибокі теплі кольори — для вечері й побачень"
+   "slug": "masazh-spa-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
   },
   {
    "n": 2,
-   "slug": "manikiur-nizhnist",
-   "palette": "",
+   "slug": "masazh-spa-suchasnyi",
+   "palette": "rose_soft",
    "name": "Ніжна троянда",
    "who": "м'яко й жіночно — для краси та догляду"
   },
   {
    "n": 3,
-   "slug": "mynymal-salon-krasy",
+   "slug": "salon-krasy-suchasnyi",
    "palette": "",
    "name": "Сучасний мінімал",
    "who": "коли хочеться чисто, світло й без зайвого"
   },
   {
    "n": 4,
-   "slug": "manikiur-nizhnist",
-   "palette": "editorial",
-   "name": "Журнальний",
-   "who": "стильно, з великими заголовками та фото"
+   "slug": "salon-krasy-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
   }
  ],
  "protect": "ec6e9f55e4"

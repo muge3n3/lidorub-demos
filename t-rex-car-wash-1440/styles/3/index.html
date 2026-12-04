@@ -3,237 +3,284 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>T.REX Car Wash — автосервіс, Київ</title>
-<meta content="T.REX Car Wash — автосервіс (Автомийка), Київ, вулиця Лейтенанта Мукана 2. Запис на ремонт за телефоном." name="description"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>T.REX Car Wash — Київ</title>
+<meta content="T.REX Car Wash, Київ. Діагностика, ТО, ходова, двигун, шиномонтаж. Запис за телефоном." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#101214;
-  --surface:#1b1f23;
-  --text:#eef1f4;
-  --muted:#a3acb6;
-  --accent:#ff8a3d;
-  --on-accent:#14100c;
+  --bg:#ffffff;
+  --surface:#f5f6f8;
+  --text:#111318;
+  --muted:#5b6270;
+  --accent:#2f5bea;
+  --on-accent:#ffffff;
   --line:color-mix(in srgb, var(--text) 14%, transparent);
-  --font-head:"Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-head:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --stripes:repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--bg) 14px 28px);
+  --radius:18px;
+  --radius-sm:14px;
+  --wrap:1200px;
+  --gutter:20px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
 body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--font-body);font-size:17px;line-height:1.6;
-  padding-bottom:84px;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
 }
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--font-head);text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+img,svg,iframe{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-head);margin:0;font-weight:650}
+p{margin:0}
+.num,.tabular{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* demo badge */
 .demo{
   background:var(--surface);color:var(--muted);
-  text-align:center;font-size:13px;padding:7px 12px;
-  border-bottom:1px solid var(--line);letter-spacing:.04em;
+  font-size:12px;line-height:1;padding:8px 0;border-bottom:1px solid var(--line);
 }
-.demo b{color:var(--accent);font-weight:600}
-.stripe{height:14px;background:var(--stripes)}
+.demo .wrap{display:flex;align-items:center;gap:8px}
+.demo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 
 /* buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:52px;padding:0 28px;
-  font-family:var(--font-head);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  text-decoration:none;border:2px solid var(--accent);
-  transition:transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  min-height:48px;padding:0 22px;border-radius:999px;
+  font-family:var(--font-body);font-size:15px;font-weight:600;letter-spacing:-0.005em;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
 }
-.btn-main{background:var(--accent);color:var(--on-accent)}
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 10px 0 -4px color-mix(in srgb, var(--accent) 35%, transparent)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn .icon{width:18px;height:18px}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 88%, var(--text))}
+.btn-line{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-line:hover{border-color:var(--text)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+
+/* header */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{
+  font-family:var(--font-head);font-weight:650;font-size:16px;letter-spacing:-0.01em;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.nav{display:none;gap:28px;font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:24px;flex:none}
 
 /* hero */
 .hero{
-  position:relative;min-height:calc(100vh - 34px);min-height:calc(100svh - 34px);
-  display:flex;align-items:center;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%),
-    linear-gradient(180deg, var(--bg), var(--surface));
+  background:var(--text);color:var(--bg);
+  min-height:86svh;display:flex;align-items:flex-end;
+  padding:120px 0 56px;
 }
-.hero svg.blueprint{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:56px}
-.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.tag{
-  font-family:var(--font-head);font-size:15px;letter-spacing:.08em;text-transform:uppercase;
-  border:1px dashed var(--accent);color:var(--text);padding:6px 12px;
-  background:color-mix(in srgb, var(--bg) 70%, transparent);
+.hero-kicker{
+  font-size:14px;color:color-mix(in srgb, var(--bg) 75%, transparent);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
 }
-.code{font-family:var(--font-head);color:var(--accent);letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+.hero-kicker::before{content:"";width:24px;height:1px;background:color-mix(in srgb, var(--bg) 50%, transparent)}
 .hero h1{
-  font-size:clamp(64px,17vw,176px);font-weight:700;letter-spacing:-.005em;
-  margin:10px 0 18px;
+  font-size:clamp(44px, 8vw, 96px);line-height:1.0;letter-spacing:-0.03em;font-weight:700;
+  max-width:14ch;overflow-wrap:break-word;
 }
-.hero h1::first-letter,.drop::first-letter{color:var(--accent)}
-.hero p.lead{max-width:520px;color:var(--muted);font-size:19px;margin-bottom:34px;border-left:4px solid var(--accent);padding-left:16px}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.hero .meta{
-  display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:14px;
+.hero-lead{
+  margin-top:24px;max-width:46ch;font-size:17px;
+  color:color-mix(in srgb, var(--bg) 75%, transparent);
 }
-.hero .meta span b{color:var(--text);font-weight:500}
+.hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.btn-ghost-inv{background:transparent;color:var(--bg);border-color:var(--bg)}
+.btn-ghost-inv:hover{background:color-mix(in srgb, var(--bg) 10%, transparent)}
+
+/* info strip */
+.info{border-bottom:1px solid var(--line)}
+.info-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr))}
+.info-item{
+  display:flex;gap:12px;align-items:flex-start;padding:22px 0;min-width:0;
+}
+.info-item:nth-child(odd){padding-right:14px}
+.info-item:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.info-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.info-item .icon{color:var(--accent);margin-top:2px}
+.info-label{font-size:13px;color:var(--muted);line-height:1.4}
+.info-value{font-size:15px;font-weight:550;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+a.info-item:hover .info-value{color:var(--accent)}
 
 /* sections */
-section.sec{padding:72px 0}
-section.alt{background:var(--surface)}
-.eyebrow{
-  display:flex;align-items:center;gap:12px;
-  font-family:var(--font-head);font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;
-}
-.eyebrow::before{content:"";width:36px;height:2px;background:var(--accent)}
-.sec h2{font-size:clamp(34px,6vw,56px);margin-bottom:12px}
-.sec .sub{color:var(--muted);max-width:620px;margin-bottom:40px}
+.section{padding:88px 0}
+.section-alt{background:var(--surface)}
+.section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:40px;max-width:60ch}
+.section h2{font-size:clamp(28px, 4.5vw, 48px);line-height:1.08;letter-spacing:-0.02em;font-weight:650}
+.lead{color:var(--muted);font-size:17px;max-width:60ch}
 
-/* services list */
-.list{list-style:none;border-top:1px solid var(--line)}
-.list li{
-  display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start;
-  padding:26px 14px;border-bottom:1px solid var(--line);
-  transition:background .25s ease, transform .25s ease;
+/* bento */
+.bento{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;min-width:0;
 }
-.list li:hover{background:color-mix(in srgb, var(--accent) 8%, transparent);transform:translateX(6px)}
-.list .ico{
-  width:64px;height:64px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);
-  grid-row:span 3;
+.section-alt .card{background:var(--bg)}
+.card-surface{background:var(--surface)}
+.card h3{font-size:20px;letter-spacing:-0.015em;line-height:1.25}
+.card p{color:var(--muted);margin-top:8px}
+
+.ph{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  aspect-ratio:4/3;border-radius:var(--radius-sm);
+  background:color-mix(in srgb, var(--text) 5%, var(--surface));
+  border:1px solid var(--line);
+  color:var(--muted);font-size:14px;padding:16px;
 }
-.list .ico svg{width:38px;height:38px}
-.list .no{font-family:var(--font-head);color:var(--muted);font-size:13px;letter-spacing:.16em}
-.list h3{font-size:26px}
-.list p{color:var(--muted);font-size:16px}
-.list .price{
-  display:inline-block;margin-top:6px;font-family:var(--font-head);letter-spacing:.06em;
-  color:var(--accent);font-size:15px;text-transform:uppercase;
+
+/* price list */
+.chips{
+  display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;
+  margin:0 -24px 8px;padding:2px 24px 10px;scrollbar-width:none;
 }
-.note-box{
-  margin-top:28px;padding:20px 22px;border:1px dashed var(--line);color:var(--muted);
-  display:flex;flex-wrap:wrap;gap:8px 24px;
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;scroll-snap-align:start;
+  min-height:40px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
 }
-.note-box b{color:var(--accent);font-family:var(--font-head);letter-spacing:.06em;font-weight:500}
+.chip:hover{border-color:var(--text)}
+.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.price-group{padding-top:20px}
+.price-group[hidden]{display:none}
+.price-group + .price-group{margin-top:8px}
+.price-cat{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding-bottom:10px;border-bottom:1px solid var(--text);
+}
+.price-cat h3{font-size:18px}
+.price-cat .from{font-size:15px;font-weight:600;color:var(--accent);white-space:nowrap}
+.price-row{
+  display:flex;align-items:baseline;gap:12px;padding:14px 0;
+  border-bottom:1px solid var(--line);font-size:15px;
+}
+.price-row .name{min-width:0;overflow-wrap:anywhere}
+.price-row .fill{flex:1 1 16px;min-width:16px;border-bottom:1px solid var(--line);transform:translateY(-4px)}
+.price-row .val{white-space:nowrap;font-weight:550}
+.price-note{margin-top:20px;font-size:14px;color:var(--muted)}
+
+.book-card{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.book-meta{display:grid;gap:10px;font-size:15px}
+.book-meta div{display:flex;gap:10px;align-items:center}
+.book-meta .icon{color:var(--accent)}
 
 /* steps */
-.steps{display:grid;gap:18px;counter-reset:s}
-.step{
-  position:relative;background:var(--bg);border:1px solid var(--line);padding:30px 24px 26px;
-  transition:transform .25s ease,border-color .25s ease;
-}
-.step:hover{transform:translateY(-5px);border-color:var(--accent)}
-.step .n{font-family:var(--font-head);font-size:64px;line-height:1;color:var(--accent);font-weight:700}
-.step h3{font-size:24px;margin:10px 0 8px}
-.step p{color:var(--muted);font-size:16px}
-.step::after{content:"";position:absolute;top:0;right:0;width:46px;height:8px;background:var(--stripes)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0;counter-reset:s;list-style:none;margin:0;padding:0}
+.step{border-top:1px solid var(--line);padding:24px 0 28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step-n{font-size:14px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;padding-top:3px}
+.step h3{font-size:20px;letter-spacing:-0.015em}
+.step p{color:var(--muted);margin-top:6px;max-width:36ch}
 
-/* guarantee */
-.guar{display:grid;gap:30px;align-items:center}
-.seal{
-  justify-self:start;width:190px;height:190px;color:var(--accent);
+/* gallery */
+.gallery{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scrollbar-width:none;
 }
-.guar .box{border:1px solid var(--line);padding:26px;background:var(--surface)}
-.guar .box p{color:var(--muted)}
-.guar .box strong{color:var(--text);font-family:var(--font-head);font-size:22px;letter-spacing:.04em;text-transform:uppercase;font-weight:500;display:block;margin-bottom:6px}
+.gallery::-webkit-scrollbar{display:none}
+.gallery .ph{flex:0 0 82%;scroll-snap-align:start}
 
-/* booking */
-.book{
-  position:relative;padding:72px 0;background:var(--accent);color:var(--on-accent);overflow:hidden;
-}
-.book::before,.book::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(-45deg, var(--on-accent) 0 14px, var(--accent) 14px 28px)}
-.book::before{top:0}.book::after{bottom:0}
-.book .wrap{display:grid;gap:26px;align-items:center}
-.book h2{font-size:clamp(38px,7vw,72px)}
-.book p{max-width:520px;font-size:18px;font-weight:500}
-.book .btn{background:var(--on-accent);color:var(--text);border-color:var(--on-accent);font-size:22px;min-height:62px;padding:0 36px;justify-self:start}
-.book .btn:hover{transform:translateY(-3px);background:var(--bg);box-shadow:0 10px 0 -4px color-mix(in srgb, var(--on-accent) 40%, transparent)}
+/* find us */
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:320px}
+.map iframe{height:100%!important;min-height:320px}
+.contact-card{display:flex;flex-direction:column;gap:0}
+.contact-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
+.contact-row:first-child{padding-top:0}
+.contact-row .icon{color:var(--accent);margin-top:2px}
+.contact-row .info-value{margin-top:2px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.contact-actions .btn{flex:1 1 160px}
 
 /* faq */
 .faq{border-top:1px solid var(--line);max-width:820px}
-.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq details{border-bottom:1px solid var(--line)}
 .faq summary{
-  cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;
-  font-family:var(--font-head);font-size:22px;text-transform:uppercase;letter-spacing:.03em;padding:18px 0;
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px 0;font-size:18px;font-weight:550;letter-spacing:-0.01em;min-height:44px;
 }
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--accent);font-size:30px;line-height:1;transition:transform .25s ease}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--muted);padding:0 0 20px;max-width:640px}
-
-/* contacts */
-.contacts{display:grid;gap:34px}
-.cards{display:grid;gap:14px;align-content:start}
-.card{
-  border:1px solid var(--line);background:var(--bg);padding:18px 20px;
-  transition:border-color .25s ease,transform .25s ease;
-}
-.card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.card small{display:block;font-family:var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-size:13px;margin-bottom:4px}
-.card a,.card span{font-size:19px;text-decoration:none}
-.card a:hover{color:var(--accent)}
-.mapbox{border:1px solid var(--line);background:var(--bg);padding:8px}
-.mapbox iframe{display:block;filter:grayscale(.6) contrast(1.05)}
-.route{margin-top:14px}
+.plus{position:relative;width:20px;height:20px;flex:none;transition:transform .3s ease}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:var(--text);transform:translate(-50%,-50%)}
+.plus::before{width:16px;height:1.5px}
+.plus::after{width:1.5px;height:16px}
+.faq details[open] .plus{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--muted);max-width:60ch}
 
 /* footer */
-footer{background:var(--bg);border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-footer b{color:var(--text);font-family:var(--font-head);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.footer{border-top:1px solid var(--line);padding:40px 0 32px;font-size:14px;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.footer-name{font-family:var(--font-head);color:var(--text);font-weight:650;font-size:17px;letter-spacing:-0.01em}
+.footer-name::first-letter{color:var(--accent)}
+.footer a:hover{color:var(--text)}
+.footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 /* mobile bar */
-.bar{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 12px;
-  background:color-mix(in srgb, var(--surface) 96%, transparent);border-top:2px solid var(--accent);
+.mbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;
 }
-.bar a{
-  flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-head);text-transform:uppercase;letter-spacing:.05em;font-size:16px;text-decoration:none;
-  border:1px solid var(--line);color:var(--text);
-}
-.bar a.p{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.mbar .btn{width:100%;min-height:48px;padding:0 12px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
-/* animation */
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-10px)}}
-.hero .wrap>*{animation:rise .8s ease both}
-.hero .wrap>*:nth-child(2){animation-delay:.08s}
-.hero .wrap>*:nth-child(3){animation-delay:.16s}
-.hero .wrap>*:nth-child(4){animation-delay:.24s}
-.hero .wrap>*:nth-child(5){animation-delay:.32s}
-.hero .wrap>*:nth-child(6){animation-delay:.4s}
-.sec .wrap,.book .wrap{animation:rise .9s ease both}
-@supports (animation-timeline:view()){
-  .sec .wrap,.book .wrap{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-}
-.gear{transform-origin:center;transform-box:fill-box;animation:spin 60s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* fade */
+.js [data-lido-fade]{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+.js [data-lido-fade].is-in{opacity:1;transform:none}
 
+/* ≥ 769 */
 @media (min-width:769px){
+  :root{--gutter:32px}
+  .mbar{display:none}
   body{padding-bottom:0}
-  .bar{display:none}
-  section.sec{padding:104px 0}
-  .book{padding:104px 0}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .guar{grid-template-columns:220px 1fr}
-  .book .wrap{grid-template-columns:1.3fr 1fr}
-  .book .btn{justify-self:end}
-  .contacts{grid-template-columns:1fr 1.3fr}
-  .list li{grid-template-columns:auto 1fr 1fr;align-items:center;gap:6px 36px}
-  .list .ico{grid-row:auto}
-  .list .txt{display:contents}
+  .nav{display:flex}
+  .hero{padding-bottom:72px}
+  .info-grid{grid-template-columns:repeat(4, minmax(0,1fr))}
+  .info-item,.info-item:nth-child(odd),.info-item:nth-child(even){padding:26px 20px;border-bottom:0;border-left:1px solid var(--line)}
+  .info-item:first-child{padding-left:0;border-left:0}
+  .section{padding:112px 0}
+  .bento{grid-template-columns:repeat(3, minmax(0,1fr));gap:20px}
+  .card{padding:32px}
+  .chips{margin:0 -32px 8px;padding:2px 32px 10px}
+  .bento-price{grid-column:1 / span 2;grid-row:1 / span 2}
+  .steps{grid-template-columns:repeat(4, minmax(0,1fr));gap:24px}
+  .step,.step:last-child{display:block;border-bottom:0;padding:24px 0 0}
+  .step-n{margin-bottom:28px}
+  .gallery{
+    display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2, minmax(0,1fr));
+    gap:20px;overflow:visible;margin:0;padding:0;
+  }
+  .gallery .ph{aspect-ratio:auto;min-height:0}
+  .gallery .ph:first-child{grid-row:1 / span 2;aspect-ratio:4/3}
+  .find{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+  .footer-grid{grid-template-columns:minmax(0,1.5fr) repeat(2, minmax(0,1fr))}
 }
-@media (max-width:768px){
-  .list .txt{display:block}
-}
+
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-lido-fade]{opacity:1;transform:none}
 }
 </style>
 <meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
@@ -265,167 +312,243 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
-[data-lido-hero]{background-image:linear-gradient(180deg,rgba(16,18,20,0.74),rgba(16,18,20,0.88)),url('../../assets/stock/4749f77036-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(16,18,20,0.74),rgba(16,18,20,0.88)),url('../../assets/stock/4749f77036-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="930c5f4342" name="lido-protect"/></head>
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(17,19,24,.25) 0%,rgba(17,19,24,.55) 45%,rgba(17,19,24,.9) 100%),url('../../assets/stock/4749f77036-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(17,19,24,.25) 0%,rgba(17,19,24,.55) 45%,rgba(17,19,24,.9) 100%),url('../../assets/stock/4749f77036-800.jpg')!important}}[data-lido-hero][data-lido-fade]::before,[data-lido-hero][data-lido-fade]::after{background:none!important;background-image:none!important}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="930c5f4342" name="lido-protect"/></head>
 <body>
-<div class="demo"><b>Демо-версія сайту</b> · макет для ознайомлення</div>
-<header class="hero" data-lido-hero="" id="top">
-<svg aria-hidden="true" class="blueprint" focusable="false" preserveaspectratio="xMidYMid slice" viewbox="0 0 1200 800">
-<defs>
-<pattern height="24" id="g1" patternunits="userSpaceOnUse" width="24">
-<path d="M24 0H0V24" fill="none" stroke="var(--text)" stroke-opacity=".05" stroke-width="1"></path>
-</pattern>
-<pattern height="120" id="g2" patternunits="userSpaceOnUse" width="120">
-<rect fill="url(#g1)" height="120" width="120"></rect>
-<path d="M120 0H0V120" fill="none" stroke="var(--text)" stroke-opacity=".1" stroke-width="1"></path>
-</pattern>
-</defs>
-<rect fill="url(#g2)" height="800" width="1200"></rect>
-<!-- gear -->
-<g fill="none" stroke="var(--accent)" stroke-width="1.6" transform="translate(900 400)">
-<g class="gear">
-<circle r="230" stroke-opacity=".5"></circle>
-<circle r="190"></circle>
-<circle r="120" stroke-opacity=".7"></circle>
-<circle r="46"></circle>
-<path d="M-12 -190v-42h24v42M-12 190v42h24v-42M-190 -12h-42v24h42M190 -12h42v24h-42M-134 -134l-30 -30l17 -17l30 30M134 134l30 30l17 -17l-30 -30M134 -134l30 -30l17 17l-30 30M-134 134l-30 30l17 17l30 -30"></path>
-<path d="M-46 0h92M0 -46v92" stroke-opacity=".6"></path>
-</g>
-<path d="M-300 0h600M0 -300v600" stroke-dasharray="10 8" stroke-opacity=".45" stroke-width="1"></path>
-</g>
-<!-- wrench -->
-<g fill="none" stroke="var(--text)" stroke-opacity=".28" stroke-width="1.6" transform="translate(330 560) rotate(-35)">
-<path d="M-260 -16h360a46 46 0 1 0 0 -2M-260 16h360"></path>
-<path d="M-260 -16a16 16 0 0 0 0 32"></path>
-<circle cx="140" cy="0" r="14"></circle>
-</g>
-<!-- dimension lines -->
-<g fill="none" stroke="var(--accent)" stroke-opacity=".6" stroke-width="1">
-<path d="M60 740h300M60 730v20M360 730v20"></path>
-<path d="M1140 80v300M1130 80h20M1130 380h20"></path>
-</g>
-<g fill="var(--muted)" font-family="Oswald, sans-serif" font-size="13" letter-spacing="2">
-<text x="170" y="730">300 ММ</text>
-<text transform="rotate(90 1090 236)" x="1090" y="236">DETAIL A-01</text>
-</g>
-</svg>
-<div class="wrap">
-
-<div class="code">№ 01 / Автосервіс · Київ</div>
-<h1>T.REX Car Wash</h1>
-<p class="lead"><span class="lido-sample">Тут буде кілька слів про вашу автомийку — напишемо разом</span><span class="lido-tag">приклад</span></p>
-<div class="cta">
-<a class="btn btn-main" href="tel:+380980268888">Записатися на мийку</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">Маршрут</a>
+<div class="demo" role="note">
+<div class="wrap"><span aria-hidden="true" class="demo-dot"></span>Демо-версія сайту</div>
 </div>
-<div class="meta">
-<span><b>Адреса:</b> Володимирська вулиця 10</span>
-<span><b>Тел.:</b> +380980268888</span>
+<header class="header">
+<div class="wrap">
+<a class="brand" href="#top">T.REX Car Wash</a>
+<div class="header-actions">
+<nav aria-label="Розділи" class="nav">
+<a href="#services">Послуги</a>
+<a href="#process">Як працюємо</a>
+<a href="#contacts">Контакти</a>
+
+</nav>
+<a class="btn btn-primary btn-sm" href="tel:+380980268888">Записатися</a>
 </div>
 </div>
 </header>
-<div aria-hidden="true" class="stripe"></div>
-<section class="sec alt" id="services">
+<main id="top">
+<section class="hero" data-lido-fade="" data-lido-hero="">
 <div class="wrap">
-<div class="eyebrow">Лист 02 · Роботи</div>
+<p class="hero-kicker">Автосервіс / Автомийка · Київ</p>
+<h1>T.REX Car Wash</h1>
+<p class="hero-lead"><span class="lido-sample">Тут буде кілька слів про вашу автомийку — напишемо разом</span><span class="lido-tag">приклад</span></p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="tel:+380980268888">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Записатися на мийку
+        </a>
+<a class="btn btn-ghost-inv" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          Маршрут
+        </a>
+</div>
+</div>
+</section>
+<section aria-label="Коротко про головне" class="info" data-lido-fade="">
+<div class="wrap">
+<div class="info-grid">
+<div class="info-item">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div><div class="info-label">Адреса</div><div class="info-value">Володимирська вулиця 10</div></div>
+</div>
+<div class="info-item">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+<div><div class="info-label">Години роботи</div><div class="info-value tabular">Пн–Нд 09:00–21:00</div></div>
+</div>
+<a class="info-item" href="tel:+380980268888">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div><div class="info-label">Телефон</div><div class="info-value tabular">+380980268888</div></div>
+</a>
+<a class="info-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+<div><div class="info-label">Як доїхати</div><div class="info-value">Маршрут</div></div>
+</a>
+</div>
+</div>
+</section>
+<section class="section" data-lido-fade="" id="services">
+<div class="wrap">
+<div class="section-head">
 <h2>Послуги<span class="lido-tag">приклад наповнення</span></h2>
-<p class="sub"><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></p>
-<ul class="list">
-<li>
-<div class="ico">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48"><rect height="26" rx="2" width="38" x="5" y="9"></rect><path d="M5 40h38M12 24h6l3-7 5 12 3-5h7"></path></svg>
+<p class="lead"><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span>. Точну вартість називаємо після огляду авто.</p>
 </div>
-<div class="txt">
-<div class="no">№ 2.01</div>
-<h3>Діагностика</h3>
+<div class="bento">
+<div class="card bento-price">
+<div aria-label="Категорії послуг" class="chips" role="tablist">
+<button aria-selected="true" class="chip" data-filter="all" role="tab">Усі</button>
+<button aria-selected="false" class="chip" data-filter="diag" role="tab">Діагностика</button>
+<button aria-selected="false" class="chip" data-filter="to" role="tab">ТО</button>
+<button aria-selected="false" class="chip" data-filter="chassis" role="tab">Ходова</button>
+<button aria-selected="false" class="chip" data-filter="engine" role="tab">Двигун</button>
+<button aria-selected="false" class="chip" data-filter="tires" role="tab">Шиномонтаж</button>
 </div>
-<div class="txt lido-sample-row"><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></div>
-</li>
-<li>
-<div class="ico">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48"><circle cx="10" cy="34" r="5"></circle><circle cx="38" cy="34" r="5"></circle><path d="M15 34h18M10 29V14l14-6 14 6v15M24 8v26M17 20h14"></path></svg>
+<div class="price-group" data-cat="diag">
+<div class="price-cat lido-sample-row"><h3>Діагностика</h3><span class="from tabular">від <span class="lido-sample">ціна — уточнимо</span></span></div>
+<div class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span></span><span aria-hidden="true" class="fill"></span><span class="val tabular"><span class="lido-sample">ціна — уточнимо</span></span></div>
 </div>
-<div class="txt">
-<div class="no">№ 2.02</div>
-<h3>Ходова</h3>
+<div class="price-group" data-cat="to">
+<div class="price-cat lido-sample-row"><h3>ТО</h3><span class="from tabular">від <span class="lido-sample">ціна — уточнимо</span></span></div>
+<div class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span></span><span aria-hidden="true" class="fill"></span><span class="val tabular"><span class="lido-sample">ціна — уточнимо</span></span></div>
 </div>
-<div class="txt lido-sample-row"><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></div>
-</li>
-<li>
-<div class="ico">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48"><path d="M12 14h18l4 5h6v18H12zM12 14V9h8M4 24h8M4 31h8M40 24v-5M22 14v-5"></path><circle cx="26" cy="28" r="5"></circle></svg>
-</div>
-<div class="txt">
-<div class="no">№ 2.03</div>
-<h3>Двигун</h3>
-</div>
-<div class="txt lido-sample-row"><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></div>
-</li>
-<li>
-<div class="ico">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48"><circle cx="24" cy="24" r="18"></circle><circle cx="24" cy="24" r="6"></circle><path d="M24 6v12M24 30v12M6 24h12M30 24h12M11 11l8 8M29 29l8 8M37 11l-8 8M19 29l-8 8"></path></svg>
-</div>
-<div class="txt">
-<div class="no">№ 2.04</div>
-<h3>Шиномонтаж</h3>
-</div>
-<div class="txt lido-sample-row"><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></div>
-</li>
-</ul>
-<div class="note-box lido-sample-row"><b><span class="lido-sample">ціна — уточнимо</span></b><span>Повний перелік робіт і вартість — за телефоном або в закладі.</span></div>
-</div>
-</section>
-<section class="sec" id="how">
-<div class="wrap">
-<div class="eyebrow">Лист 03 · Порядок</div>
-<h2>Як записатися</h2>
-<p class="sub">Три короткі кроки — і авто в роботі.</p>
-<div class="steps">
-<div class="step"><div class="n">01</div><h3>Зателефонуйте</h3><p>Назвіть марку авто та опишіть, що сталося.</p></div>
-<div class="step"><div class="n">02</div><h3>Оберіть час</h3><p>Узгодьте зручний день і годину візиту.</p></div>
-<div class="step"><div class="n">03</div><h3>Приїжджайте</h3><p>Привозьте авто Лейтенанта Мукана 2.</p></div>
-</div>
-</div>
-</section>
 
-<div class="book" id="book">
-<div class="wrap">
+
+
+<p class="price-note">Ціни орієнтовні. Остаточну суму погоджуємо з вами до початку робіт.</p>
+</div>
+
+<div class="card book-card">
 <div>
-<h2>Запис на ремонт</h2>
-<p>Зателефонуйте — підкажемо вільний час і приймемо авто.</p>
+<h3>Запис на ремонт</h3>
+<p>Зателефонуйте — підберемо зручний час і скажемо, що взяти з собою.</p>
 </div>
-<a class="btn" href="tel:+380980268888">+380980268888</a>
+<div class="book-meta">
+<div><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="tabular">Пн–Нд 09:00–21:00</span></div>
+<div><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span class="tabular">+380980268888</span></div>
+</div>
+<a class="btn btn-primary" href="tel:+380980268888">Записатися</a>
 </div>
 </div>
-
-<section aria-label="Фото" class="lido-gallery" id="gallery"><div class="lido-gwrap"><div class="lido-grid"><figure class="lido-gitem"><picture><source srcset="../../assets/stock/84da027b8e-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="451" loading="lazy" src="../../assets/stock/84da027b8e-800.jpg" width="800"/></picture></figure><figure class="lido-gitem"><picture><source srcset="../../assets/stock/914c657731-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="536" loading="lazy" src="../../assets/stock/914c657731-800.jpg" width="800"/></picture></figure><figure class="lido-gitem"><picture><source srcset="../../assets/stock/11a688e4b0-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="600" loading="lazy" src="../../assets/stock/11a688e4b0-800.jpg" width="800"/></picture></figure></div></div></section><section class="sec alt" id="contacts">
+</div>
+</section>
+<section class="section section-alt" data-lido-fade="" id="process">
 <div class="wrap">
-<div class="eyebrow">Лист 06 · Контакти</div>
-<h2>Як доїхати</h2>
-<p class="sub">Автосервіс у місті Київ.</p>
-<div class="contacts">
-<div class="cards">
-<div class="card"><small>Адреса</small><span>Володимирська вулиця 10</span></div>
-<div class="card"><small>Телефон</small><a href="tel:+380980268888">+380980268888</a></div>
-<div class="card"><small>Години роботи</small><span id="hours">Пн–Нд 09:00–21:00</span></div>
-<a class="btn btn-main route" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">Маршрут</a>
+<div class="section-head">
+<h2>Як ми працюємо</h2>
+<p class="lead">Чотири кроки — і жодних сюрпризів у рахунку.</p>
 </div>
-<div class="mapbox">
+<ol class="steps">
+<li class="step">
+<div class="step-n">01</div>
+<div>
+<h3>Запис</h3>
+<p>Телефонуєте, описуєте проблему, домовляємось про час.</p>
+</div>
+</li>
+<li class="step">
+<div class="step-n">02</div>
+<div>
+<h3>Діагностика</h3>
+<p>Оглядаємо авто й пояснюємо простими словами, що з ним.</p>
+</div>
+</li>
+<li class="step">
+<div class="step-n">03</div>
+<div>
+<h3>Погодження ціни</h3>
+<p>Називаємо вартість робіт і запчастин. Починаємо після вашого «так».</p>
+</div>
+</li>
+<li class="step">
+<div class="step-n">04</div>
+<div>
+<h3>Ремонт</h3>
+<p>Виконуємо роботи й повертаємо авто. </p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+<section class="section" data-lido-fade="" id="box">
+<div class="wrap">
+<div class="section-head">
+<h2>Наш бокс</h2>
+<p class="lead"><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+</div>
+<div class="gallery">
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/84da027b8e-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="451" loading="lazy" src="../../assets/stock/84da027b8e-800.jpg" width="800"/></picture></div>
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/914c657731-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="536" loading="lazy" src="../../assets/stock/914c657731-800.jpg" width="800"/></picture></div>
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/11a688e4b0-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="600" loading="lazy" src="../../assets/stock/11a688e4b0-800.jpg" width="800"/></picture></div>
+</div>
+</div>
+</section>
+<section class="section section-alt" data-lido-fade="" id="contacts">
+<div class="wrap">
+<div class="section-head">
+<h2>Як нас знайти</h2>
+</div>
+<div class="find">
+<div class="map">
 <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.51277%2C50.45423%2C30.52077%2C50.45923&amp;layer=mapnik&amp;marker=50.45673%2C30.51677" style="border:0;width:100%;height:320px" title="Карта"></iframe>
 </div>
+<div class="card contact-card">
+<div class="contact-row">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div><div class="info-label">Адреса</div><div class="info-value">Володимирська вулиця 10</div></div>
+</div>
+<div class="contact-row">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+<div><div class="info-label">Години роботи</div><div class="info-value tabular">Пн–Нд 09:00–21:00</div></div>
+</div>
+<div class="contact-row">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div><div class="info-label">Телефон</div><a class="info-value tabular" href="tel:+380980268888">+380980268888</a></div>
+</div>
+<div class="contact-actions">
+<a class="btn btn-primary" href="tel:+380980268888">Записатися</a>
+<a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+              Маршрут
+            </a>
+</div>
+</div>
 </div>
 </div>
 </section>
-<footer>
+
+</main>
+<footer class="footer">
 <div class="wrap">
-<span><b>T.REX Car Wash</b> · Автосервіс / Автомийка · Київ</span>
-<span>вулиця Лейтенанта Мукана 2 · <a href="tel:+380980268888">+380980268888</a></span>
+<div class="footer-grid">
+<div class="footer-name">T.REX Car Wash</div>
+<div>Володимирська вулиця 10</div>
+<div><a class="tabular" href="tel:+380980268888">+380980268888</a></div>
+</div>
+<div class="footer-bottom">
 <span>Демо-версія сайту</span>
+<span class="tabular">Пн–Нд 09:00–21:00</span>
+</div>
 </div>
 <p class="lido-photo-note">Фото для прикладу — замінимо на ваші</p></footer>
-<nav aria-label="Швидкі дії" class="bar">
-<a href="tel:+380980268888">Подзвонити</a>
-<a class="p" href="#book">Записатися</a>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">Маршрут</a>
+<nav aria-label="Швидкі дії" class="mbar">
+<a class="btn btn-primary" href="tel:+380980268888">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    Записатися
+  </a>
+<a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4567319,30.516774" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+    Маршрут
+  </a>
 </nav>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('[data-lido-fade]');
+  if(!reduce&&'IntersectionObserver' in window){
+    root.classList.add('js');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}
+      });
+    },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  var chips=document.querySelectorAll('.chip');
+  var groups=document.querySelectorAll('.price-group');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var f=chip.getAttribute('data-filter');
+      chips.forEach(function(c){c.setAttribute('aria-selected',c===chip?'true':'false');});
+      groups.forEach(function(g){g.hidden=!(f==='all'||g.getAttribute('data-cat')===f);});
+    });
+  });
+})();
+</script>
 <script id="lido-fit">(function(){function lines(h,s){var lh=parseFloat(getComputedStyle(h).lineHeight);if(!(lh>0))lh=s*1.15;return h.getBoundingClientRect().height/lh}function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';h.style.maxWidth='';var s=parseFloat(getComputedStyle(h).fontSize),s0=s,i=0;function self(){return h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1}function anc(){var m=0;for(var a=h.parentElement,k=0;a&&a!==document.body&&k<4;a=a.parentElement,k++){m=Math.max(m,a.getBoundingClientRect().right-w)}return m}var rp=(h.scrollWidth-h.clientWidth)/s,pin=h.getBoundingClientRect().right<=w+1;while(i<40&&s>16&&self()){var ps=s;s*=0.93;h.style.fontSize=s+'px';i++;var rn=(h.scrollWidth-h.clientWidth)/s,inn=h.getBoundingClientRect().right<=w+1;if(inn&&rn>rp*0.97){if(pin){s=ps;h.style.fontSize=s===s0?'':s+'px'}break}rp=rn;pin=inn}var o=anc();while(i<40&&s>16&&o>1){var p=s;s*=0.93;h.style.fontSize=s+'px';var o2=anc();if(!(o2<o-0.5)){s=p;h.style.fontSize=s===s0?'':s+'px';break}o=o2;i++}var n=lines(h,s);if(n>4.3){h.style.maxWidth='none';if(self()||!(lines(h,s)<n-0.5))h.style.maxWidth=''}var s1=s,n1=lines(h,s);i=0;while(i<16&&s>22&&s>s0*0.5&&lines(h,s)>4.3){s*=0.93;h.style.fontSize=s+'px';i++}if(i&&!(lines(h,s)<n1-0.5)){s=s1;h.style.fontSize=s1===s0?'':s1+'px'}});document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.style.fontSize='';var s=parseFloat(getComputedStyle(a).fontSize),i=0;if(!(s>22))return;function out(){var r=a.getBoundingClientRect(),p=a.parentElement?a.parentElement.getBoundingClientRect():r;return a.scrollWidth>a.clientWidth+1||r.right>Math.min(w,p.right)+1}while(i<30&&s>18&&out()){s*=0.94;a.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="../">← Усі стилі</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;var t=b&&(b.textContent||'').toLowerCase();return !!t&&(t.indexOf('демо-верс')>-1||t.indexOf('demo website')>-1||t.indexOf('demo site')>-1||t.indexOf('demo version')>-1)}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
 </html>
