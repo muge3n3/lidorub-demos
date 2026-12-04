@@ -1,33 +1,33 @@
 {
- "current": "restoran-simeinyi-svitlyi|sunny_pop",
+ "current": "restoran-suchasnyi|sunny_pop",
  "items": [
   {
    "n": 1,
-   "slug": "restoran-vecheria-temnyi",
-   "palette": "",
-   "name": "Винний вечір",
-   "who": "глибокі теплі кольори — для вечері й побачень"
-  },
-  {
-   "n": 2,
-   "slug": "restoran-simeinyi-svitlyi",
+   "slug": "restoran-suchasnyi",
    "palette": "warm_craft",
    "name": "Тепла класика",
    "who": "для затишних закладів, де цінують домашню атмосферу"
   },
   {
+   "n": 2,
+   "slug": "restoran-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
    "n": 3,
-   "slug": "restoran-vecheria-temnyi",
-   "palette": "premium_dark",
-   "name": "Темна елегантність",
-   "who": "для вечірніх і преміальних місць"
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "",
+   "name": "Лісова ніч",
+   "who": "темна зелень і золото — спокійна розкіш"
   },
   {
    "n": 4,
-   "slug": "restoran-simeinyi-svitlyi",
-   "palette": "editorial",
-   "name": "Журнальний",
-   "who": "стильно, з великими заголовками та фото"
+   "slug": "fastfud-suchasnyi",
+   "palette": "",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
   }
  ],
  "protect": "05e929d3c8"
