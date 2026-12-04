@@ -1,4 +1,6 @@
-stock: Free manicure image — автор не указан — CC0 1.0 — https://www.rawpixel.com/image/5913229/free-manicure-image-public-domain-cc0-photo — sha256 e558405ca78b2e52
-stock: Nail Salon — DAN GAKEN IMAGES — CC0 1.0 — https://www.flickr.com/photos/37580254@N03/51416304615 — sha256 61fba2618e610b98
-stock: Hands Manicure — Tohm Brigitte — CC0 1.0 — https://stocksnap.io/photo/hands-manicure-FJBIH0V5IR — sha256 82141c4bb0478a0f
-stock: Background Fashion — Sarah Pflug — CC0 1.0 — https://stocksnap.io/photo/background-fashion-S6RLOBPAOZ — sha256 689c5befb4a95cfd
+stock: Three bath bombs towel, epsom — автор не указан — CC0 1.0 — https://www.rawpixel.com/image/5928332/photo-image-public-domain-free-candle — sha256 7728f3ea65a41b1d
+stock: Woman Skin — Authentic Stock — CC0 1.0 — https://stocksnap.io/photo/woman-skin-HT0IEUFSBY — sha256 c0399f6954760227
+stock: Three multicolor bath bombs spa — автор не указан — CC0 1.0 — https://www.rawpixel.com/image/5919258/three-multicolor-bath-bombs-spa-bathroom — sha256 73dd5c683aaa4cac
+stock: Wellness Cosmetics — Authentic Stock — CC0 1.0 — https://stocksnap.io/photo/wellness-cosmetics-TQ6B6IW8VJ — sha256 a5f7c2572a30d56c
+stock: Wellness Cosmetics — Authentic Stock — CC0 1.0 — https://stocksnap.io/photo/wellness-cosmetics-QGRV9ZQ8U6 — sha256 948520b9d4728abd
+stock: Woman Skin — Authentic Stock — CC0 1.0 — https://stocksnap.io/photo/woman-skin-VEP8AYJMNI — sha256 cf6693c4b9ccfe11

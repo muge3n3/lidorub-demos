@@ -1,33 +1,33 @@
 {
- "current": "restoran-vecheria-temnyi|premium_dark",
+ "current": "restoran-suchasnyi|",
  "items": [
   {
    "n": 1,
-   "slug": "restoran-simeinyi-svitlyi",
-   "palette": "",
-   "name": "Скандинавський світлий",
-   "who": "м'які природні тони, спокійно й тепло"
-  },
-  {
-   "n": 2,
-   "slug": "restoran-simeinyi-svitlyi",
+   "slug": "restoran-suchasnyi",
    "palette": "warm_craft",
    "name": "Тепла класика",
    "who": "для затишних закладів, де цінують домашню атмосферу"
   },
   {
+   "n": 2,
+   "slug": "restoran-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
    "n": 3,
-   "slug": "restoran-simeinyi-svitlyi",
-   "palette": "editorial",
-   "name": "Журнальний",
-   "who": "стильно, з великими заголовками та фото"
+   "slug": "restoran-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
   },
   {
    "n": 4,
-   "slug": "restoran-vecheria-temnyi",
-   "palette": "neon_night",
-   "name": "Неонова ніч",
-   "who": "для барів і нічного життя"
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "",
+   "name": "Лісова ніч",
+   "who": "темна зелень і золото — спокійна розкіш"
   }
  ],
  "protect": "210f2c6437"

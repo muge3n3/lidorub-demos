@@ -1,33 +1,19 @@
 {
- "current": "avtopylot-druhoe|",
+ "current": "kvity-suchasnyi|rose_soft",
  "items": [
   {
    "n": 1,
-   "slug": "kvity-zhurnal",
-   "palette": "",
-   "name": "Ніжна троянда",
-   "who": "м'яко й жіночно — для краси та догляду"
-  },
-  {
-   "n": 2,
-   "slug": "kvity-zhurnal",
+   "slug": "kvity-suchasnyi",
    "palette": "warm_craft",
    "name": "Тепла класика",
    "who": "для затишних закладів, де цінують домашню атмосферу"
   },
   {
-   "n": 3,
-   "slug": "kvity-zhurnal",
+   "n": 2,
+   "slug": "kvity-suchasnyi",
    "palette": "scandi_light",
    "name": "Скандинавський світлий",
    "who": "м'які природні тони, спокійно й тепло"
-  },
-  {
-   "n": 4,
-   "slug": "kvity-zhurnal",
-   "palette": "editorial",
-   "name": "Журнальний",
-   "who": "стильно, з великими заголовками та фото"
   }
  ],
  "protect": "f26eefb969"

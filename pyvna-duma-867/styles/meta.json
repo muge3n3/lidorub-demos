@@ -1,33 +1,33 @@
 {
- "current": "restoran-simeinyi-svitlyi|editorial",
+ "current": "restoran-suchasnyi|scandi_light",
  "items": [
   {
    "n": 1,
-   "slug": "restoran-vecheria-temnyi",
-   "palette": "",
-   "name": "Винний вечір",
-   "who": "глибокі теплі кольори — для вечері й побачень"
-  },
-  {
-   "n": 2,
-   "slug": "restoran-simeinyi-svitlyi",
+   "slug": "restoran-suchasnyi",
    "palette": "warm_craft",
    "name": "Тепла класика",
    "who": "для затишних закладів, де цінують домашню атмосферу"
   },
   {
+   "n": 2,
+   "slug": "restoran-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
+  },
+  {
    "n": 3,
-   "slug": "restoran-vecheria-temnyi",
-   "palette": "premium_dark",
-   "name": "Темна елегантність",
-   "who": "для вечірніх і преміальних місць"
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "",
+   "name": "Лісова ніч",
+   "who": "темна зелень і золото — спокійна розкіш"
   },
   {
    "n": 4,
-   "slug": "restoran-vecheria-temnyi",
-   "palette": "neon_night",
-   "name": "Неонова ніч",
-   "who": "для барів і нічного життя"
+   "slug": "kaviarnia-suchasnyi",
+   "palette": "",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
   }
  ],
  "protect": "942991803a"

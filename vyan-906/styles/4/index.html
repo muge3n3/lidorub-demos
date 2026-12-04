@@ -3,172 +3,330 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Виан — ресторан, Київ</title>
-<meta content="Виан — ресторан, Київ, Михайлівська вулиця 21-Б. Демо-версія сайту." name="description"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Виан — пекарня / кондитерська, Київ</title>
+<meta content="Виан — пекарня / кондитерська. Київ, Михайлівська вулиця 21-Б. Демо-версія сайту." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#f6f3ee;
-  --surface:#fffdf9;
-  --text:#2b2a26;
-  --muted:#6a675e;
-  --accent:#506a40;
+  --bg:#faf5ee;
+  --surface:#fffaf3;
+  --text:#3b2a1e;
+  --muted:#7a6352;
+  --accent:#99521a;
   --on-accent:#ffffff;
   --line:color-mix(in srgb, var(--text) 14%, transparent);
-  --font-head:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --shadow:0 10px 30px color-mix(in srgb, var(--text) 10%, transparent);
-  --shadow-lg:0 18px 48px color-mix(in srgb, var(--text) 16%, transparent);
-  --r:28px;
+  --font-head:"Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --r:18px;
+  --r-sm:14px;
+  --wrap:1180px;
+  --gutter:clamp(16px, 4vw, 40px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;overflow-x:hidden;padding-bottom:88px}
-h1,h2,h3{font-family:var(--font-head);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--text) 5%, transparent) 0.6px, transparent 0.8px),
+    radial-gradient(color-mix(in srgb, var(--accent) 4%, transparent) 0.6px, transparent 0.8px),
+    repeating-linear-gradient(17deg, color-mix(in srgb, var(--text) 1.6%, transparent) 0 1px, transparent 1px 7px);
+  background-size:5px 5px, 9px 9px, auto;
+  background-position:0 0, 2px 3px, 0 0;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+@media (min-width:769px){body{font-size:17px}}
+img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
+h1,h2,h3{font-family:var(--font-head);margin:0;font-weight:600}
+h2{font-size:clamp(28px, 4.5vw, 48px);line-height:1.08;letter-spacing:-0.02em}
+h3{font-size:clamp(20px, 2.4vw, 26px);line-height:1.2;letter-spacing:-0.01em}
+p{margin:0;max-width:60ch}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-.demo{background:var(--text);color:var(--bg);text-align:center;font-size:13px;padding:6px 12px;letter-spacing:.04em}
+/* demo */
+.demo{
+  font-size:12px;letter-spacing:0.02em;color:var(--muted);
+  text-align:left;padding:6px var(--gutter);
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.demo span{display:inline-flex;align-items:center;gap:8px}
+.demo span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* header */
+.header{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:22px;letter-spacing:0.01em;text-decoration:none;color:var(--text)}
+.brand::first-letter{color:var(--accent);font-style:italic}
+.nav{display:none;gap:28px;margin-left:auto;margin-right:8px}
+.nav a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
+.nav a:hover{color:var(--text)}
+@media (min-width:769px){.nav{display:flex}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;font:700 16px var(--font-body);text-decoration:none;border:2px solid var(--accent);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
-.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
-.btn-ghost:hover{transform:translateY(-3px);background:color-mix(in srgb, var(--accent) 12%, transparent);border-color:var(--accent)}
-
-/* sections */
-.s{position:relative;padding:88px 0}
-.s-bg{--sbg:var(--bg);background:var(--sbg)}
-.s-surface{--sbg:var(--surface);background:var(--sbg)}
-.wave{position:absolute;left:0;right:0;top:-47px;height:48px;width:100%;display:block;fill:var(--sbg);pointer-events:none}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.s h2{font-size:clamp(30px,5vw,46px);margin-bottom:16px}
-.lead{color:var(--muted);max-width:560px}
-.head{margin-bottom:44px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:0 22px;border-radius:999px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:background-color .2s, color .2s, border-color .2s, transform .2s;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--primary:hover{background:color-mix(in srgb, var(--accent) 86%, var(--text))}
+.btn--ghost{background:transparent;color:var(--text);border-color:color-mix(in srgb, var(--text) 30%, transparent)}
+.btn--ghost:hover{border-color:var(--text);background:color-mix(in srgb, var(--text) 5%, transparent)}
+.btn--light{background:transparent;color:var(--bg);border-color:var(--bg)}
+.btn--light:hover{background:color-mix(in srgb, var(--bg) 12%, transparent)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{padding:56px 0 110px;background:
-  radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
-  radial-gradient(circle at 5% 90%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 50%),
-  var(--bg);min-height:calc(100vh - 30px);display:flex;align-items:center}
-.hero-grid{display:grid;gap:36px;align-items:center}
-.pill{display:inline-block;background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--text);padding:7px 16px;border-radius:999px;font-size:14px;font-weight:500;margin-bottom:20px}
-.name{font-size:clamp(64px,13vw,128px);letter-spacing:-.04em;margin-bottom:18px}
-.name::first-letter{color:var(--accent)}
-.hero p.sub{font-size:20px;color:var(--muted);max-width:460px;margin-bottom:30px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero-art{background:var(--surface);border-radius:48px 48px 48px 120px;box-shadow:var(--shadow-lg);padding:20px;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
-.hero-art svg{width:100%;height:100%;display:block}
-.a-fill{fill:var(--accent)}
-.a-soft{fill:color-mix(in srgb, var(--accent) 18%, transparent)}
-.a-soft2{fill:color-mix(in srgb, var(--accent) 34%, transparent)}
-.a-line{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.a-line-thin{fill:none;stroke:color-mix(in srgb, var(--accent) 45%, transparent);stroke-width:3;stroke-linecap:round}
-.a-bg{fill:var(--surface)}
+.hero{
+  position:relative;
+  min-height:86svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background-color:var(--text);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--text) 0%, transparent) 40%, color-mix(in srgb, var(--text) 100%, transparent) 100%),
+    radial-gradient(color-mix(in srgb, var(--bg) 5%, transparent) 0.6px, transparent 0.9px),
+    repeating-linear-gradient(-12deg, color-mix(in srgb, var(--bg) 2.5%, transparent) 0 1px, transparent 1px 9px);
+  background-size:auto, 6px 6px, auto;
+  color:var(--bg);
+  overflow:hidden;
+}
+.hero__inner{width:100%;padding-top:96px;padding-bottom:clamp(40px, 7vw, 88px)}
+.hero__meta{
+  font-size:14px;font-weight:500;letter-spacing:0.02em;
+  color:color-mix(in srgb, var(--bg) 75%, transparent);
+  margin-bottom:18px;display:flex;align-items:center;gap:12px;
+}
+.hero__meta::before{content:"";width:28px;height:1px;background:color-mix(in srgb, var(--bg) 55%, transparent)}
+.hero h1{
+  font-size:clamp(44px, 8vw, 96px);line-height:1.0;letter-spacing:-0.03em;font-weight:700;
+  color:var(--bg);max-width:14ch;overflow-wrap:anywhere;
+}
+.hero h1::first-letter{font-style:italic;font-weight:600}
+.hero__lead{
+  margin-top:22px;font-size:clamp(17px, 2vw, 20px);
+  color:color-mix(in srgb, var(--bg) 75%, transparent);
+}
+.hero__actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.hero__foot{
+  margin-top:clamp(40px, 6vw, 72px);padding-top:18px;
+  border-top:1px solid color-mix(in srgb, var(--bg) 22%, transparent);
+  display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;
+  color:color-mix(in srgb, var(--bg) 75%, transparent);
+}
 
-/* perks */
-.perks{display:grid;gap:20px}
-.card{background:var(--bg);border-radius:var(--r);padding:32px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-.s-bg .card{background:var(--surface)}
-.ico{width:64px;height:64px;border-radius:22px;background:var(--accent);display:grid;place-items:center;margin-bottom:20px}
-.ico svg{width:34px;height:34px;fill:none;stroke:var(--on-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-size:22px;margin-bottom:8px}
-.card p{color:var(--muted)}
+/* info strip */
+.info{border-bottom:1px solid var(--line);background:var(--surface)}
+.info ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2, minmax(0,1fr))}
+.info li{min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info li:nth-child(2n){border-right:0}
+.info li:nth-child(n+3){border-bottom:0}
+.info__item{display:flex;gap:12px;align-items:flex-start;padding:18px 14px;text-decoration:none;color:var(--text);min-height:100%}
+.info__item svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--accent)}
+.info__label{display:block;font-size:13px;color:var(--muted)}
+.info__value{display:block;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+a.info__item:hover .info__value{color:var(--accent)}
+@media (min-width:769px){
+  .info ul{grid-template-columns:1.3fr 1fr 1fr 0.8fr}
+  .info li{border-bottom:0}
+  .info li:nth-child(2n){border-right:1px solid var(--line)}
+  .info li:last-child{border-right:0}
+  .info__item{padding:24px 24px}
+}
 
-/* menu */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.chip{font:500 16px var(--font-body);padding:12px 24px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:all .25s}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.panel{display:none;gap:16px}
-.panel.on{display:grid;animation:fade .4s both}
-.dish{background:var(--surface);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;transition:transform .3s}
-.dish:hover{transform:translateY(-4px)}
-.dish .dot{flex:none;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb, var(--accent) 20%, transparent);display:grid;place-items:center;font-size:24px}
-.dish b{display:block;font-size:18px}
-.dish span{color:var(--muted);font-size:15px}
+/* sections */
+.section{padding:clamp(64px, 9vw, 120px) 0}
+.section__head{display:grid;gap:14px;margin-bottom:clamp(28px, 4vw, 48px)}
+.section__head p{color:var(--muted)}
+@media (min-width:900px){
+  .section__head--split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:40px}
+}
+.ph{
+  position:relative;display:flex;align-items:flex-end;
+  border-radius:var(--r-sm);overflow:hidden;
+  aspect-ratio:4/3;padding:14px;
+  background:
+    radial-gradient(120% 80% at 20% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), color-mix(in srgb, var(--text) 10%, var(--surface)));
+  border:1px solid var(--line);
+  color:var(--muted);font-size:14px;font-weight:600;
+}
+.ph span{background:color-mix(in srgb, var(--surface) 88%, transparent);padding:6px 10px;border-radius:999px;color:var(--text)}
 
-/* kids & groups */
-.split{display:grid;gap:28px;align-items:stretch}
-.ph{border-radius:var(--r) var(--r) var(--r) 90px;min-height:280px;background:
-  linear-gradient(135deg,color-mix(in srgb, var(--accent) 22%, transparent),color-mix(in srgb, var(--accent) 6%, transparent));
-  border:2px dashed color-mix(in srgb, var(--accent) 50%, transparent);display:grid;place-items:center;text-align:center;padding:24px;font-weight:500}
-.ph small{display:block;color:var(--muted);font-weight:400;margin-top:6px}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tag{background:var(--bg);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:15px}
-.box{background:var(--bg);border-radius:var(--r);padding:36px;box-shadow:var(--shadow)}
-.box p{color:var(--muted);margin-bottom:10px}
+/* today bento */
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sub small{color:var(--muted);font-size:14px}
+.bento{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  transition:border-color .2s;
+}
+.card:hover{border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
+.card__body{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 6px 6px;min-width:0}
+.card__name{font-family:var(--font-head);font-size:20px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.card__price{font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.card__note{padding:0 6px 6px;color:var(--muted);font-size:15px}
+.card--big .ph{flex:1;aspect-ratio:4/3}
+.card--big .card__name{font-size:26px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+@media (min-width:640px){.bento{grid-template-columns:repeat(2, minmax(0,1fr))}.card--big{grid-column:span 2}}
+@media (min-width:980px){
+  .bento{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .card--big{grid-column:span 1;grid-row:span 2}
+  .card--big .ph{aspect-ratio:auto;min-height:320px}
+}
 
-/* booking */
-.book{background:var(--accent);color:var(--on-accent);border-radius:44px;padding:48px 28px;text-align:center;box-shadow:var(--shadow-lg)}
-.book h2{color:var(--on-accent)}
-.book p{color:var(--on-accent);max-width:520px;margin:0 auto 26px}
-.book .eyebrow{color:var(--on-accent);opacity:.9}
-.btn-light{background:var(--surface);color:var(--text);border-color:var(--surface)}
-.btn-light:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.hours{margin-top:26px;font-weight:500}
+/* menu / price list */
+.menu{margin-top:clamp(48px, 7vw, 80px);display:grid;gap:28px}
+@media (min-width:900px){.menu{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:56px}}
+.menu__intro p{color:var(--muted);margin-top:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin-bottom:18px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.chip{
+  flex:none;scroll-snap-align:start;
+  min-height:44px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+.chip:hover{color:var(--text);border-color:color-mix(in srgb, var(--text) 30%, transparent)}
+.chip[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.prices{list-style:none;margin:0;padding:0}
+.prices li{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prices li:first-child{border-top:1px solid var(--line)}
+.prices .n{min-width:0;overflow-wrap:anywhere}
+.prices .n small{display:block;color:var(--muted);font-size:14px}
+.prices .l{flex:1 1 24px;min-width:16px;border-bottom:1px dotted color-mix(in srgb, var(--text) 28%, transparent);transform:translateY(-4px)}
+.prices .p{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+[role="tabpanel"][hidden]{display:none}
+
+/* cakes */
+.cakes{
+  background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 4px);
+  padding:clamp(22px, 4vw, 56px);display:grid;gap:36px;
+}
+@media (min-width:900px){.cakes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.cakes__text p{color:var(--muted);margin-top:14px}
+.term{
+  margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg);font-size:15px;
+}
+.term svg{width:20px;height:20px;color:var(--accent);flex:none}
+.term b{font-variant-numeric:tabular-nums}
+.cakes__text .btn{margin-top:24px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{
+  counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+.steps li:first-child{padding-top:0}
+.steps li:last-child{border-bottom:0}
+.steps li::before{
+  content:"0" counter(s);font-family:var(--font-head);font-size:34px;line-height:1;
+  color:var(--accent);font-variant-numeric:tabular-nums;font-style:italic;
+}
+.steps h3{margin-bottom:4px}
+.steps p{color:var(--muted);font-size:15px}
+
+/* gallery */
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter)}
+.gallery .ph{flex:0 0 82%;scroll-snap-align:start;aspect-ratio:4/3}
+@media (min-width:769px){
+  .gallery{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:repeat(2, minmax(0,1fr));gap:16px;overflow:visible;margin-right:0;padding-right:0}
+  .gallery .ph{flex:none}
+  .gallery .ph:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+}
+.gallery-note{margin-top:20px;color:var(--muted)}
+
+/* find */
+.find{display:grid;gap:16px}
+@media (min-width:900px){.find{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:320px}
+.map iframe{display:block;height:100%!important;min-height:320px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px, 3vw, 32px);display:flex;flex-direction:column;gap:4px}
+.contact dl{margin:0}
+.contact .row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contact .row:first-child{padding-top:0}
+.contact .row svg{width:20px;height:20px;color:var(--accent);margin-top:2px}
+.contact dt{font-size:13px;color:var(--muted)}
+.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.contact dd a{text-decoration:none}
+.contact dd a:hover{color:var(--accent)}
+.contact__note{color:var(--muted);font-size:15px;padding:16px 0 6px}
+.contact__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 
 /* faq */
-.faq{max-width:800px;display:grid;gap:12px}
-details{background:var(--bg);border-radius:22px;padding:4px 24px;box-shadow:var(--shadow);transition:transform .25s}
-details:hover{transform:translateY(-2px)}
-summary{cursor:pointer;font-weight:700;padding:18px 28px 18px 0;list-style:none;position:relative}
+.faq{display:grid;gap:28px}
+@media (min-width:900px){.faq{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:56px}}
+.faq__list{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 0;font-family:var(--font-head);font-size:clamp(19px, 2vw, 22px);font-weight:600;min-height:44px;
+}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:20px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{color:var(--muted);padding-bottom:20px}
+.plus{position:relative;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);transition:transform .3s, background-color .2s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--text);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] .plus{transform:rotate(45deg);background:color-mix(in srgb, var(--accent) 10%, transparent)}
+details p{color:var(--muted);padding:0 48px 22px 0}
 
-/* contacts */
-.contacts{display:grid;gap:28px}
-.info{display:grid;gap:18px;align-content:start}
-.row{display:flex;gap:14px;align-items:flex-start}
-.row .ico{width:48px;height:48px;border-radius:16px;margin:0;flex:none}
-.row .ico svg{width:24px;height:24px}
-.row small{display:block;color:var(--muted);font-size:14px}
-.row a{text-decoration:none;font-weight:700}
-.row a:hover{text-decoration:underline}
-.map{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
-.map iframe{display:block}
-
-footer{background:var(--text);color:var(--bg);padding:40px 0;text-align:center}
-footer p{font-size:14px;opacity:.85;margin-top:6px}
-footer b{font-family:var(--font-head);font-size:22px}
+/* footer */
+.footer{border-top:1px solid var(--line);padding:36px 0 40px;background:var(--surface)}
+.footer .wrap{display:grid;gap:18px}
+@media (min-width:769px){.footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.footer .brand{font-size:26px}
+.footer p{color:var(--muted);font-size:14px;margin-top:6px}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--accent)}
+.footer__demo{font-size:13px;color:var(--muted)}
 
 /* mobile bar */
-.bar{display:none}
-@media(max-width:768px){
-  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px color-mix(in srgb, var(--text) 10%, transparent)}
-  .bar .btn{padding:13px 10px}
-  .hero{padding-top:32px}
-}
-@media(min-width:769px){
-  body{padding-bottom:0}
-  .s{padding:104px 0}
-  .hero-grid{grid-template-columns:1.05fr 1fr;gap:56px}
-  .perks{grid-template-columns:repeat(3,1fr)}
-  .panel.on{grid-template-columns:repeat(3,1fr)}
-  .split{grid-template-columns:1fr 1fr}
-  .contacts{grid-template-columns:.8fr 1.2fr}
-  .book{padding:72px 48px}
-  .wave{top:-79px;height:80px}
+.mbar{display:none}
+@media (max-width:768px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .mbar{
+    display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+  }
+  .mbar .btn{width:100%;min-height:52px}
+  .header .btn--sm{display:none}
 }
 
-/* reveal */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.js .rv.in{opacity:1;transform:none}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+/* motion */
+.js [data-lido-fade]{opacity:0;transform:translateY(12px);transition:opacity .4s ease, transform .4s ease}
+.js [data-lido-fade].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-lido-fade]{opacity:1;transform:none}
 }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&amp;family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#fbfbf8;--surface:#ffffff;--text:#151515;--muted:#5c5c57;--accent:#c2410c;--on-accent:#ffffff;--font-head:'Fraunces', Georgia, serif;--font-body:'Inter', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
+<meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
 @media (max-width:440px){nav.bar a,nav.mbar a,div.mbar a,nav[aria-label="Швидкі дії"] a{min-width:0;padding-left:4px;padding-right:4px;
  font-size:clamp(12px,3.6vw,15px);letter-spacing:0;white-space:nowrap}}
 html,body{overflow-x:clip}
@@ -197,167 +355,270 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
-[data-lido-hero]{background-image:linear-gradient(180deg,rgba(246,243,238,0.82),rgba(246,243,238,0.92)),url('../../assets/stock/b3b66fac80-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(246,243,238,0.82),rgba(246,243,238,0.92)),url('../../assets/stock/b3b66fac80-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="0d1c359170" name="lido-protect"/></head>
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(59,42,30,.25) 0%,rgba(59,42,30,.55) 45%,rgba(59,42,30,.9) 100%),url('../../assets/stock/b3b66fac80-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(59,42,30,.25) 0%,rgba(59,42,30,.55) 45%,rgba(59,42,30,.9) 100%),url('../../assets/stock/b3b66fac80-800.jpg')!important}}[data-lido-hero][data-lido-fade]::before,[data-lido-hero][data-lido-fade]::after{background:none!important;background-image:none!important}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="0d1c359170" name="lido-protect"/></head>
 <body>
-<div class="demo">Демо-версія сайту</div>
-<header class="s s-bg hero" data-lido-hero="" id="top">
-<div class="wrap hero-grid">
-<div>
-<span class="pill">Ресторан · Київ</span>
-<h1 class="name">Виан</h1>
-<p class="sub"><span class="lido-sample">Тут буде кілька слів про ваш ресторан — напишемо разом</span><span class="lido-tag">приклад</span></p>
-<div class="actions">
-<a class="btn btn-primary" href="tel:+380932817751">Забронювати столик</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">Маршрут</a>
-</div>
-</div>
-<div aria-hidden="true" class="hero-art">
-<svg focusable="false" viewbox="0 0 400 400">
-<rect class="a-soft" height="380" rx="60" width="380" x="10" y="10"></rect>
-<circle class="a-bg" cx="200" cy="200" r="150"></circle>
-<circle class="a-line-thin" cx="200" cy="200" r="150"></circle>
-<circle class="a-soft2" cx="200" cy="200" r="112"></circle>
-<circle class="a-bg" cx="200" cy="200" r="82"></circle>
-<circle class="a-line" cx="200" cy="200" r="82"></circle>
-<circle class="a-fill" cx="172" cy="185" r="14"></circle>
-<circle class="a-soft2" cx="214" cy="170" r="10"></circle>
-<circle class="a-fill" cx="222" cy="220" r="18"></circle>
-<path class="a-line-thin" d="M168 232 q18 -14 36 0"></path>
-<path class="a-line" d="M44 120 v160 M30 120 v50 q0 20 14 20 q14 0 14 -20 v-50"></path>
-<path class="a-line" d="M356 120 q-22 30 -14 80 h14 z M356 200 v80"></path>
-<circle class="a-fill" cx="330" cy="62" r="10"></circle>
-<circle class="a-soft2" cx="62" cy="338" r="14"></circle>
-<circle class="a-fill" cx="350" cy="340" r="7"></circle>
-</svg>
-</div>
+<div class="demo"><span>Демо-версія сайту</span></div>
+<header class="header">
+<div class="wrap">
+<a class="brand" href="#top">Виан</a>
+<nav aria-label="Розділи" class="nav">
+<a href="#menu">Асортимент</a>
+<a href="#cakes">Торти</a>
+<a href="#gallery">Атмосфера</a>
+<a href="#find">Контакти</a>
+</nav>
+<a class="btn btn--primary btn--sm" href="tel:+380932817751">Бронь</a>
 </div>
 </header>
-
-<section aria-labelledby="menu-t" class="s s-bg" id="menu">
-<svg aria-hidden="true" class="wave" preserveaspectratio="none" viewbox="0 0 1440 80"><path d="M0 30 C300 90 600 -10 900 40 C1100 70 1300 20 1440 40 V80 H0 Z"></path></svg>
-<div class="wrap">
-<div class="head rv">
-<span class="eyebrow">Смачно</span>
-<h2 id="menu-t">Меню<span class="lido-tag">приклад наповнення</span></h2>
-<p class="lead"><span class="lido-sample">Тут буде ваше меню — додамо разом</span><span class="lido-tag">приклад</span></p>
+<main id="top">
+<section class="hero" data-lido-fade="" data-lido-hero="">
+<div class="wrap hero__inner">
+<div class="hero__meta">Ресторан / кондитерська · Київ</div>
+<h1>Виан</h1>
+<p class="hero__lead"><span class="lido-sample">Тут буде кілька слів про ваш ресторан — напишемо разом</span><span class="lido-tag">приклад</span></p>
+<div class="hero__actions">
+<a class="btn btn--primary" href="tel:+380932817751">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Забронювати столик
+        </a>
+<a class="btn btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          Маршрут
+        </a>
 </div>
-<div aria-label="Категорії меню" class="chips rv" role="tablist">
-<button aria-controls="p1" aria-selected="true" class="chip" id="t1" role="tab">Сніданки</button>
-<button aria-controls="p2" aria-selected="false" class="chip" id="t2" role="tab" tabindex="-1">Основне</button>
-<button aria-controls="p3" aria-selected="false" class="chip" id="t3" role="tab" tabindex="-1">Десерти</button>
-</div>
-<div aria-labelledby="t1" class="panel on" id="p1" role="tabpanel">
-<div class="dish"><div aria-hidden="true" class="dot">🍳</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-<div class="dish"><div aria-hidden="true" class="dot">🥐</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-<div class="dish"><div aria-hidden="true" class="dot">☕</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-</div>
-<div aria-labelledby="t2" class="panel" hidden="" id="p2" role="tabpanel">
-<div class="dish"><div aria-hidden="true" class="dot">🍲</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-<div class="dish"><div aria-hidden="true" class="dot">🥗</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-<div class="dish"><div aria-hidden="true" class="dot">🍽️</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-</div>
-<div aria-labelledby="t3" class="panel" hidden="" id="p3" role="tabpanel">
-<div class="dish"><div aria-hidden="true" class="dot">🍰</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-<div class="dish"><div aria-hidden="true" class="dot">🍓</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
-<div class="dish"><div aria-hidden="true" class="dot">🍮</div><div class="lido-sample-row"><b><span class="lido-sample">Позиція меню</span></b><span><span class="lido-sample">ціна — уточнимо</span></span></div></div>
+<div class="hero__foot">
+<span>Михайлівська вулиця 21-Б</span>
+<span class="num"> </span>
 </div>
 </div>
 </section>
-<section aria-labelledby="kids-t" class="s s-surface">
-<svg aria-hidden="true" class="wave" preserveaspectratio="none" viewbox="0 0 1440 80"><path d="M0 50 C200 0 500 90 760 40 C1000 0 1250 80 1440 30 V80 H0 Z"></path></svg>
-<div class="wrap split">
-<div class="rv">
-<span class="eyebrow">Атмосфера</span>
-<h2 id="kids-t">Для дітей і компаній</h2>
-<p class="lead"><span class="lido-sample">Тут буде розповідь про ваш ресторан: що головне для гостей, чим ви відрізняєтесь. Текст підготуємо разом з вами.</span></p>
-
-
+<section aria-label="Коротко про головне" class="info">
+<ul class="wrap" style="padding:0">
+<li>
+<div class="info__item">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div><span class="info__label">Адреса</span><span class="info__value">Михайлівська вулиця 21-Б, Київ</span></div>
 </div>
-<div aria-label="Місце для фото закладу" class="ph rv lido-ph" role="img"><picture><source srcset="../../assets/stock/2b5d9e65e1-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="600" loading="lazy" src="../../assets/stock/2b5d9e65e1-800.jpg" width="800"/></picture></div>
+</li>
+
+<li>
+<a class="info__item" href="tel:+380932817751">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div><span class="info__label">Телефон</span><span class="info__value num">+380932817751</span></div>
+</a>
+</li>
+<li>
+<a class="info__item" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+<div><span class="info__label">Як дістатися</span><span class="info__value">Маршрут</span></div>
+</a>
+</li>
+</ul>
+</section>
+<section class="section" data-lido-fade="" id="menu">
+<div class="wrap">
+<div class="section__head section__head--split">
+<h2>Меню<span class="lido-tag">приклад наповнення</span></h2>
+<p><span class="lido-sample">Тут буде ваше меню — додамо разом</span><span class="lido-tag">приклад</span></p>
+</div>
+
+<div class="bento">
+<article class="card card--big">
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/2b5d9e65e1-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="600" loading="lazy" src="../../assets/stock/2b5d9e65e1-800.jpg" width="800"/></picture></div>
+<div class="card__body">
+<div class="card__name lido-sample-row"><span class="lido-sample">Позиція меню</span></div>
+<div class="card__price lido-sample-row"><span class="lido-sample">ціна — уточнимо</span></div>
+</div>
+
+</article>
+<article class="card">
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/32ba9bc4ac-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/32ba9bc4ac-800.jpg" width="800"/></picture></div>
+<div class="card__body"><div class="card__name lido-sample-row"><span class="lido-sample">Позиція меню</span></div><div class="card__price lido-sample-row"><span class="lido-sample">ціна — уточнимо</span></div></div>
+</article>
+<article class="card">
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/43ecd2e34a-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/43ecd2e34a-800.jpg" width="800"/></picture></div>
+<div class="card__body"><div class="card__name lido-sample-row"><span class="lido-sample">Позиція меню</span></div><div class="card__price lido-sample-row"><span class="lido-sample">ціна — уточнимо</span></div></div>
+</article>
+<article class="card">
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/4707a7c548-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/4707a7c548-800.jpg" width="800"/></picture></div>
+<div class="card__body"><div class="card__name lido-sample-row"><span class="lido-sample">Позиція меню</span></div><div class="card__price lido-sample-row"><span class="lido-sample">ціна — уточнимо</span></div></div>
+</article>
+<article class="card">
+<div class="ph lido-ph lido-sized"><picture><source srcset="../../assets/stock/2a6d9ebf76-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/2a6d9ebf76-800.jpg" width="800"/></picture></div>
+<div class="card__body"><div class="card__name lido-sample-row"><span class="lido-sample">Позиція меню</span></div><div class="card__price lido-sample-row"><span class="lido-sample">ціна — уточнимо</span></div></div>
+</article>
+</div>
+<div class="menu">
+<div class="menu__intro">
+<h3>Повне меню</h3>
+<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span> — оберіть категорію, щоб переглянути позиції й ціни.</p>
+</div>
+<div>
+<div aria-label="Категорії меню" class="chips" role="tablist">
+<button aria-controls="p1" aria-selected="true" class="chip" id="t1" role="tab"><span class="lido-sample">Розділ меню</span></button>
+<button aria-controls="p2" aria-selected="false" class="chip" id="t2" role="tab" tabindex="-1"><span class="lido-sample">Розділ меню</span></button>
+<button aria-controls="p3" aria-selected="false" class="chip" id="t3" role="tab" tabindex="-1"><span class="lido-sample">Розділ меню</span></button>
+<button aria-controls="p4" aria-selected="false" class="chip" id="t4" role="tab" tabindex="-1"><span class="lido-sample">Розділ меню</span></button>
+</div>
+<div aria-labelledby="t1" id="p1" role="tabpanel">
+<ul class="prices">
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span><small><span class="lido-sample lido-g">Склад або вага — уточнимо</span></small></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span><small><span class="lido-sample lido-g">Склад або вага — уточнимо</span></small></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span><small><span class="lido-sample lido-g">Склад або вага — уточнимо</span></small></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+
+</ul>
+</div>
+<div aria-labelledby="t2" hidden="" id="p2" role="tabpanel">
+<ul class="prices">
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
+<div aria-labelledby="t3" hidden="" id="p3" role="tabpanel">
+<ul class="prices">
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
+<div aria-labelledby="t4" hidden="" id="p4" role="tabpanel">
+<ul class="prices">
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="lido-sample-row"><span class="n"><span class="lido-sample">Позиція меню</span></span><span class="l"></span><span class="p"><span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
+</div>
+</div>
 </div>
 </section>
-<section aria-labelledby="book-t" class="s s-bg" id="book">
-<svg aria-hidden="true" class="wave" preserveaspectratio="none" viewbox="0 0 1440 80"><path d="M0 40 C260 90 520 0 800 40 C1060 78 1260 10 1440 50 V80 H0 Z"></path></svg>
+<section class="section" data-lido-fade="" id="cakes" style="padding-top:0">
 <div class="wrap">
-<div class="book rv">
-<span class="eyebrow">Бронювання</span>
-<h2 id="book-t">Забронюйте столик</h2>
-<p>Зателефонуйте нам — підберемо зручний стіл для вас і ваших гостей.</p>
-<a class="btn btn-light" href="tel:+380932817751">Забронювати столик</a>
+<div class="cakes">
+<div class="cakes__text">
+<h2>Торти на замовлення</h2>
+<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
 
+<div class="term">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+<span>Замовлення приймаємо <b></b> до дати</span>
+</div>
+<a class="btn btn--primary" href="tel:+380932817751">Забронювати столик</a>
+</div>
+<ol class="steps">
+<li>
+<div><h3>Обрати</h3><p>Розкажіть, яке свято, на скільки гостей і що любите. </p></div>
+</li>
+<li>
+<div><h3>Узгодити</h3><p>Обговоримо деталі, вагу та вартість телефоном. </p></div>
+</li>
+<li>
+<div><h3>Забрати</h3><p>Торт чекатиме вас у пекарні у визначений день. </p></div>
+</li>
+</ol>
 </div>
 </div>
 </section>
-
-<section aria-labelledby="c-t" class="s s-bg" id="contacts">
-<svg aria-hidden="true" class="wave" preserveaspectratio="none" viewbox="0 0 1440 80"><path d="M0 50 C220 0 520 90 780 40 C1040 -5 1260 70 1440 30 V80 H0 Z"></path></svg>
+<section class="section" data-lido-fade="" id="gallery" style="padding-top:0">
 <div class="wrap">
-<div class="head rv">
-<span class="eyebrow">Контакти</span>
-<h2 id="c-t">Як нас знайти</h2>
-</div>
-<div class="contacts">
-<div class="info rv">
-<div class="row">
-<div class="ico"><svg viewbox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.500"></circle></svg></div>
-<div><small>Адреса</small>Київ, Михайлівська вулиця 21-Б</div>
-</div>
-<div class="row">
-<div class="ico"><svg viewbox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></div>
-<div><small>Телефон</small><a href="tel:+380932817751">+380932817751</a></div>
+<div class="section__head section__head--split">
+<h2>Атмосфера</h2>
+<p><span class="lido-sample">Тут буде розповідь про ваш ресторан: що головне для гостей, чим ви відрізняєтесь. Текст підготуємо разом з вами.</span></p>
 </div>
 
-<div class="actions" style="margin-top:6px">
-<a class="btn btn-primary" href="tel:+380932817751">Забронювати столик</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">Маршрут</a>
 </div>
+</section>
+<section class="section" data-lido-fade="" id="find" style="padding-top:0">
+<div class="wrap">
+<div class="section__head">
+<h2>Як нас знайти</h2>
 </div>
-<div class="map rv">
+<div class="find">
+<div class="map">
 <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.51692%2C50.45185%2C30.52492%2C50.45685&amp;layer=mapnik&amp;marker=50.45435%2C30.52092" style="border:0;width:100%;height:320px" title="Карта"></iframe>
 </div>
+<div class="contact">
+<dl>
+<div class="row">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div><dt>Адреса</dt><dd>Михайлівська вулиця 21-Б, Київ</dd></div>
+</div>
+
+<div class="row">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div><dt>Телефон</dt><dd class="num"><a href="tel:+380932817751">+380932817751</a></dd></div>
+</div>
+</dl>
+<p class="contact__note">Хочете посидіти з кавою або забронювати столик — зателефонуйте. </p>
+<div class="contact__btns">
+<a class="btn btn--primary" href="tel:+380932817751">Зателефонувати</a>
+<a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">Маршрут</a>
+</div>
+</div>
 </div>
 </div>
 </section>
-<footer>
+<section class="section" data-lido-fade="" id="faq" style="padding-top:0">
+<div class="wrap faq">
+<div>
+<h2>Часті питання</h2>
+<p style="color:var(--muted);margin-top:14px">Не знайшли відповіді — просто зателефонуйте.</p>
+</div>
+
+</div>
+</section>
+</main>
+<footer class="footer">
 <div class="wrap">
-<b>Виан</b>
-<p>Ресторан · Київ, Михайлівська вулиця 21-Б · <a href="tel:+380932817751">+380932817751</a></p>
-<p>Демо-версія сайту. Усі тексти, меню та фото — плейсхолдери.</p>
+<div>
+<a class="brand" href="#top">Виан</a>
+<p>Ресторан / кондитерська · Михайлівська вулиця 21-Б, Київ</p>
+<p class="num"><a href="tel:+380932817751">+380932817751</a></p>
+</div>
+<div class="footer__demo">Демо-версія сайту</div>
 </div>
 <p class="lido-photo-note">Фото для прикладу — замінимо на ваші</p></footer>
-<nav aria-label="Швидкі дії" class="bar">
-<a class="btn btn-primary" href="tel:+380932817751">Бронь</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">Маршрут</a>
+<nav aria-label="Швидкі дії" class="mbar">
+<a class="btn btn--primary" href="tel:+380932817751">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    Бронь
+  </a>
+<a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4543537,30.5209184" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+    Маршрут
+  </a>
 </nav>
 <script>
 (function(){
-  document.documentElement.classList.add('js');
-  var els=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-    },{threshold:.12});
-    els.forEach(function(el){io.observe(el);});
-  }else{els.forEach(function(el){el.classList.add('in');});}
+  var root = document.documentElement;
+  var els = document.querySelectorAll('[data-lido-fade]');
+  if ('IntersectionObserver' in window) {
+    root.classList.add('js');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
 
-  var tabs=[].slice.call(document.querySelectorAll('.chip'));
-  function select(t){
-    tabs.forEach(function(x){
-      var on=x===t;
-      x.setAttribute('aria-selected',on);
-      x.tabIndex=on?0:-1;
-      var p=document.getElementById(x.getAttribute('aria-controls'));
-      p.hidden=!on;
-      p.classList.toggle('on',on);
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.chip[role="tab"]'));
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      if (p) p.hidden = !on;
     });
   }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){select(t);});
-    t.addEventListener('keydown',function(e){
-      var n=null;
-      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
-      if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
-      if(n){n.focus();select(n);e.preventDefault();}
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); select(n); n.focus(); }
     });
   });
 })();
