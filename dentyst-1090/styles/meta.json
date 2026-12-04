@@ -1,26 +1,26 @@
 {
- "current": "stomatolohiia-svizhyi|minimal",
+ "current": "stomatolohiia-suchasnyi|",
  "items": [
   {
    "n": 1,
-   "slug": "avtopylot-zdorove",
-   "palette": "",
-   "name": "Класичний",
-   "who": "спокійна перевірена класика"
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "minimal",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
   },
   {
    "n": 2,
-   "slug": "stomatolohiia-svizhyi",
-   "palette": "medical_clean",
-   "name": "Чистий і надійний",
-   "who": "коли головне — довіра й спокій"
-  },
-  {
-   "n": 3,
-   "slug": "stomatolohiia-svizhyi",
+   "slug": "stomatolohiia-suchasnyi",
    "palette": "scandi_light",
    "name": "Скандинавський світлий",
    "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
+   "n": 3,
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "mint_fresh",
+   "name": "Свіжа м'ята",
+   "who": "свіжо, чисто, легко"
   }
  ],
  "protect": "5f96b75c93"

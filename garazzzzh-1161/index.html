@@ -5,10 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Garazzzzh — тату-студія, Київ</title>
-<meta content="Garazzzzh — тату-студія, . Запис на консультацію." name="description"/>
+<meta content="Garazzzzh — тату-студія, Київ, . Демо-версія сайту." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --bg:#0e0d0b;
@@ -20,178 +20,264 @@
   --line:color-mix(in srgb, var(--text) 14%, transparent);
   --font-head:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --wrap:1120px;
+  --radius:18px;
+  --radius-sm:14px;
+  --wrap:1200px;
+  --gutter:20px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--font-body);font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
   padding-bottom:84px;
 }
+@media (min-width:769px){body{padding-bottom:0;font-size:17px}}
+img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--font-head);margin:0;font-weight:600}
+h2{font-size:clamp(28px,4.5vw,48px);line-height:1.05;letter-spacing:-0.02em}
+h3{font-size:24px;line-height:1.15;letter-spacing:-0.01em}
+p{margin:0;max-width:60ch}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+.ph{color:var(--muted)}
+
+/* demo badge */
 .demo{
-  background:var(--surface);color:var(--muted);
-  text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  padding:8px 12px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:center;padding:6px var(--gutter);
+  font-size:12px;letter-spacing:.04em;color:var(--muted);
+  background:var(--surface);border-bottom:1px solid var(--line);
 }
-.demo b{color:var(--accent);font-weight:600}
+
+/* header */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--font-head);font-size:28px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;color:var(--text)}
+.logo::first-letter{color:var(--accent);font-style:italic}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s}
+.nav a:hover{color:var(--text)}
+@media (min-width:769px){.nav{display:flex}}
 
 /* buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:15px 28px;border-radius:2px;font:600 15px/1 var(--font-body);
-  letter-spacing:.04em;text-decoration:none;cursor:pointer;
-  border:1px solid var(--accent);
-  transition:transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease;
+  min-height:48px;padding:0 22px;border-radius:999px;
+  font-family:var(--font-body);font-size:15px;font-weight:600;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+  white-space:nowrap;
 }
+.btn:hover{transform:translateY(-1px)}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb, var(--accent) 28%, transparent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 88%, var(--text))}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
 
 /* hero */
 .hero{
-  min-height:calc(100vh - 34px);min-height:calc(100svh - 34px);
-  display:flex;align-items:center;position:relative;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 78% 40%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%),
-    linear-gradient(180deg, var(--bg), var(--bg));
-  padding:56px 0;
+  background:var(--bg);color:var(--text);
+  min-height:86svh;display:flex;align-items:flex-end;
+  padding:56px 0 48px;position:relative;overflow:hidden;
 }
-.hero .wrap{display:grid;gap:36px;align-items:center;grid-template-columns:1fr;width:100%}
-.kicker{
-  font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:600;
-  display:flex;align-items:center;gap:14px;margin-bottom:22px;
-}
-.kicker::before{content:"";width:38px;height:1px;background:var(--accent)}
+.hero .wrap{position:relative}
+.hero-meta{font-size:14px;font-weight:500;letter-spacing:.02em;color:color-mix(in srgb, var(--text) 75%, transparent);margin-bottom:18px}
 .hero h1{
-  font-family:var(--font-body);font-weight:800;
-  font-size:clamp(3.6rem,17vw,9.5rem);line-height:.92;letter-spacing:-.045em;
-  color:var(--text);
+  font-size:clamp(44px,8vw,96px);line-height:1.0;letter-spacing:-0.03em;font-weight:700;color:var(--text);
 }
-.hero h1::first-letter{color:var(--accent)}
-.hero .lead{margin:26px 0 34px;max-width:440px;color:var(--muted);font-size:1.05rem}
-.hero .lead em{font-style:normal;color:var(--text);border-bottom:1px dashed var(--accent)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{margin-top:38px;display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:14px}
-.hero-meta span::before{content:"◦ ";color:var(--accent)}
-.line-art{width:100%;max-width:420px;justify-self:center;opacity:.95}
-.line-art path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.line-art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s cubic-bezier(.6,.1,.2,1) .4s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1::first-letter{font-style:italic;font-weight:600}
+.hero-lead{margin-top:20px;font-size:17px;color:color-mix(in srgb, var(--text) 75%, transparent)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn-outline{background:transparent;color:var(--text);border-color:var(--text)}
+.hero .btn-outline:hover{background:color-mix(in srgb, var(--text) 8%, transparent)}
+.hero-rule{height:1px;background:color-mix(in srgb, var(--text) 18%, transparent);margin-bottom:36px;max-width:220px}
+
+/* info strip */
+.info{border-bottom:1px solid var(--line)}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.info-item{
+  display:flex;gap:12px;align-items:flex-start;padding:20px 12px 20px 0;
+  text-decoration:none;color:var(--text);min-width:0;
+}
+.info-item:nth-child(n+3){border-top:1px solid var(--line)}
+.info-item svg{width:20px;height:20px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.info-label{display:block;font-size:13px;color:var(--muted)}
+.info-value{display:block;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+a.info-item:hover .info-value{color:var(--accent)}
+@media (min-width:769px){
+  .info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .info-item{padding:26px 20px;border-left:1px solid var(--line)}
+  .info-item:first-child{border-left:0;padding-left:0}
+  .info-item:nth-child(n+3){border-top:0}
+}
 
 /* sections */
-section.s{padding:84px 0}
-section.alt{background:var(--surface)}
-.eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
-h2{font-family:var(--font-head);font-weight:500;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin-bottom:16px}
-.sub{color:var(--muted);max-width:560px;margin-bottom:44px}
-.ph{color:var(--accent);font-weight:500}
+.section{padding:72px 0}
+@media (min-width:769px){.section{padding:112px 0}}
+.section + .section{border-top:1px solid var(--line)}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:36px}
+.section-head p{color:var(--muted)}
 
-.cards{display:grid;gap:16px;grid-template-columns:1fr}
-.card{
-  background:var(--surface);border:1px solid var(--line);padding:30px 26px;border-radius:2px;
-  transition:transform .35s ease,border-color .35s ease,background .35s ease;position:relative;
-}
-.alt .card{background:var(--bg)}
-.card:hover{transform:translateY(-5px);border-color:var(--accent);background:color-mix(in srgb, var(--accent) 6%, var(--surface))}
-.card svg{width:44px;height:44px;margin-bottom:20px}
-.card svg *{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-family:var(--font-head);font-weight:600;font-size:1.7rem;line-height:1.1;margin-bottom:8px}
-.card p{color:var(--muted);font-size:15px}
-.note{margin-top:30px;padding:18px 22px;border:1px dashed var(--line);color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px}
-
-.grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-.tile{
-  aspect-ratio:1/1;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
-  text-align:center;color:var(--muted);font-size:14px;padding:12px;
+/* placeholders */
+.photo{
+  position:relative;border-radius:var(--radius);overflow:hidden;
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
-    var(--surface);
-  transition:border-color .35s ease, transform .35s ease;
+    linear-gradient(160deg, color-mix(in srgb, var(--text) 7%, var(--surface)) 0%, var(--surface) 55%, color-mix(in srgb, var(--bg) 60%, var(--surface)) 100%);
+  border:1px solid var(--line);
+  display:flex;align-items:flex-end;padding:18px;
+  color:var(--muted);font-size:14px;aspect-ratio:4/3;
 }
-.tile:nth-child(3n+2){aspect-ratio:4/5}
-.tile:hover{border-color:var(--accent);transform:scale(1.015)}
-.tile b{font-family:var(--font-head);font-weight:500;font-size:1.35rem;color:var(--text)}
+.photo span{
+  background:color-mix(in srgb, var(--bg) 70%, transparent);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+}
 
-.steps{display:grid;gap:16px;grid-template-columns:1fr;counter-reset:st}
-.step{border-top:1px solid var(--accent);padding:22px 4px 0;counter-increment:st}
-.step::before{content:"0" counter(st);font-family:var(--font-head);font-size:2.6rem;color:var(--accent);line-height:1;display:block;margin-bottom:10px}
-.step h3{font-family:var(--font-head);font-weight:600;font-size:1.6rem;margin-bottom:6px}
+/* portfolio gallery */
+.gallery{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;
+  scrollbar-width:none;
+}
+.gallery::-webkit-scrollbar{display:none}
+.gallery .photo{flex:0 0 82%;scroll-snap-align:start;aspect-ratio:3/4}
+@media (min-width:769px){
+  .gallery{
+    display:grid;overflow:visible;margin:0;padding:0;gap:16px;
+    grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:repeat(2,minmax(0,1fr));
+  }
+  .gallery .photo{aspect-ratio:auto;min-height:250px}
+  .gallery .photo:first-child{grid-row:span 2;min-height:520px}
+}
+.gallery-note{margin-top:18px;color:var(--muted);font-size:14px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;min-width:0;display:flex;flex-direction:column;gap:14px;
+}
+.card p{color:var(--muted)}
+.card .photo{aspect-ratio:4/3;background:linear-gradient(150deg, color-mix(in srgb, var(--text) 6%, var(--bg)), var(--bg))}
+.card-big .photo{flex:1;min-height:240px}
+@media (min-width:769px){
+  .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card-big{grid-column:span 2;grid-row:span 2}
+}
+
+/* chips */
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{display:none}
+.chips-wrap{flex-wrap:wrap;overflow:visible}
+.chip{
+  flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;
+  border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--text);
+  background:transparent;font-family:var(--font-body);cursor:default;
+}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.step{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
+.step-n{font-family:var(--font-head);font-size:28px;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;grid-row:span 2}
 .step p{color:var(--muted);font-size:15px}
-.care{margin-top:44px;border:1px solid var(--line);padding:30px 26px;background:var(--surface)}
-.care h3{font-family:var(--font-head);font-weight:600;font-size:1.8rem;margin-bottom:8px}
-.care p{color:var(--muted)}
-
-.book{display:grid;gap:30px;grid-template-columns:1fr;align-items:center}
-.book-box{border:1px solid var(--line);padding:30px 26px;background:var(--bg)}
-.book-box dl{display:grid;gap:14px}
-.book-box dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.book-box dd{color:var(--text)}
-.book-box dd a{text-decoration:none;border-bottom:1px solid var(--line)}
-.book-box dd a:hover{border-color:var(--accent)}
-
-details{border-bottom:1px solid var(--line);padding:4px 0}
-summary{
-  list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;
-  font-family:var(--font-head);font-size:1.45rem;font-weight:500;
+@media (min-width:769px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .step{display:block;padding:28px 24px 32px;border-bottom:0;border-left:1px solid var(--line)}
+  .step:first-child{border-left:0;padding-left:0}
+  .step-n{display:block;margin-bottom:28px;font-size:36px}
+  .step h3{margin-bottom:8px}
 }
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-family:var(--font-body);font-weight:300;font-size:1.6rem;line-height:1;transition:transform .3s ease}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);padding:0 0 22px;max-width:680px}
 
-.contacts{display:grid;gap:30px;grid-template-columns:1fr}
-.clist{display:grid;gap:18px;margin:22px 0 28px}
-.clist div span{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
-.mapbox{border:1px solid var(--line);overflow:hidden}
-.mapbox iframe{display:block}
+/* prices */
+.tabs{margin-bottom:20px}
+.tab{cursor:pointer;color:var(--muted);transition:background-color .2s,color .2s,border-color .2s}
+.tab:hover{color:var(--text);border-color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.price-panel[hidden]{display:none}
+.price-list{list-style:none;margin:0;padding:0}
+.price-row{
+  display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.price-name{min-width:0;flex:1 1 180px;font-size:16px}
+.price-fill{display:none}
+.price-val{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (min-width:600px){
+  .price-row{flex-wrap:nowrap}
+  .price-name{flex:0 1 auto}
+  .price-fill{display:block;flex:1;border-bottom:1px solid var(--line);transform:translateY(-4px);min-width:24px}
+}
+.price-note{margin-top:20px;color:var(--muted);font-size:14px}
+.price-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:960px){.price-layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}}
 
-footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:14px;background:var(--bg)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center}
-.fname{font-family:var(--font-head);font-size:1.6rem;color:var(--text)}
-.fname::first-letter{color:var(--accent)}
+/* find us */
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:860px){.find{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:320px}
+.map iframe{display:block;height:100%!important;min-height:320px}
+.contact-card dl{margin:0;display:grid;gap:18px}
+.contact-card dt{font-size:13px;color:var(--muted);margin-bottom:2px}
+.contact-card dd{margin:0;font-size:16px;overflow-wrap:anywhere}
+.contact-card dd a{text-decoration:none}
+.contact-card dd a:hover{color:var(--accent)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:22px 0;font-family:var(--font-head);font-size:24px;font-weight:600;min-height:44px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.plus{position:relative;width:20px;height:20px;flex:none;transition:transform .3s ease}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:var(--accent);transform:translate(-50%,-50%)}
+.plus::before{width:16px;height:1.5px}
+.plus::after{width:1.5px;height:16px}
+.faq details[open] .plus{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 22px}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--muted)}
+.footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:baseline}
+.footer .logo{font-size:24px}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--text)}
 
 /* mobile bar */
-.bar{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:10px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  background:var(--surface);border-top:1px solid var(--line);
+.mbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
 }
-.bar a{flex:1;padding:14px 8px;font-size:14px}
+.mbar .btn{width:100%}
+@media (min-width:769px){.mbar{display:none}}
 
 /* reveal */
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.hero .wrap > *{animation:rise .9s ease both}
-.hero .wrap > *:nth-child(2){animation-delay:.2s}
-@supports (animation-timeline: view()){
-  section.s .wrap{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-}
-
-@media (min-width:640px){
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
-  .steps{grid-template-columns:repeat(3,1fr);gap:28px}
-}
-@media (min-width:900px){
-  section.s{padding:110px 0}
-  .hero .wrap{grid-template-columns:1.25fr .75fr}
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .book,.contacts{grid-template-columns:1fr 1fr;gap:56px}
-}
-@media (max-width:768px){
-  .bar{display:flex}
-  .hero{padding:40px 0 56px}
-  .line-art{max-width:260px}
-}
+.js [data-lido-fade]{opacity:0;transform:translateY(12px);transition:opacity .4s ease, transform .4s ease}
+.js [data-lido-fade].is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .line-art .draw{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-lido-fade]{opacity:1;transform:none}
+  .btn:hover{transform:none}
 }
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#140b0d;--surface:#221317;--text:#f6ece6;--muted:#c4aba3;--accent:#d08b5b;--on-accent:#1a0e0a;--font-head:'Cormorant Garamond', Georgia, serif;--font-body:'Manrope', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
 @media (max-width:440px){nav.bar a,nav.mbar a,div.mbar a,nav[aria-label="Швидкі дії"] a{min-width:0;padding-left:4px;padding-right:4px;
@@ -222,101 +308,202 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
-[data-lido-hero]{background-image:linear-gradient(180deg,rgba(14,13,11,0.74),rgba(14,13,11,0.88)),url('assets/stock/27ab01341a-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(14,13,11,0.74),rgba(14,13,11,0.88)),url('assets/stock/27ab01341a-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="c6dd2168cf" name="lido-protect"/></head>
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(14,13,11,.25) 0%,rgba(14,13,11,.55) 45%,rgba(14,13,11,.9) 100%),url('assets/stock/27ab01341a-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(14,13,11,.25) 0%,rgba(14,13,11,.55) 45%,rgba(14,13,11,.9) 100%),url('assets/stock/27ab01341a-800.jpg')!important}}[data-lido-hero][data-lido-fade]::before,[data-lido-hero][data-lido-fade]::after{background:none!important;background-image:none!important}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="c6dd2168cf" name="lido-protect"/></head>
 <body>
-<div class="demo"><b>Демо-версія сайту</b></div>
-<header class="hero" data-lido-hero="" id="top">
+<script>document.documentElement.classList.add('js')</script>
+<div class="demo">Демо-версія сайту</div>
+<header class="header">
 <div class="wrap">
-<div>
-<div class="kicker">Тату-студія · Київ</div>
-<h1>Garazzzzh</h1>
-<p class="lead"><em><span class="lido-sample">Тут буде кілька слів про вашу студію — напишемо разом</span><span class="lido-tag">приклад</span></em></p>
-<div class="cta">
-<a class="btn btn-primary" href="#booking">Записатися на консультацію</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.443313,30.4970735" rel="noopener" target="_blank">Маршрут</a>
-</div>
-
-</div>
-<svg aria-label="Тонка безперервна лінія у формі квітки" class="line-art" role="img" viewbox="0 0 300 420">
-<path class="draw" d="M150 410 C150 360 120 330 150 290 C180 250 120 230 150 200 C190 160 110 150 120 110 C128 78 168 80 170 110 C172 138 136 142 138 112 C140 92 160 96 156 110 C150 130 118 120 112 92 C104 52 168 30 198 62 C226 92 200 140 168 150 C130 162 150 210 190 224 C236 240 250 300 200 330 C170 348 164 380 150 410 Z" pathlength="1"></path>
-<path class="draw" d="M40 380 C70 340 100 400 130 360 C160 320 190 400 220 360 C240 334 260 350 270 370" pathlength="1" style="animation-delay:1.2s"></path>
-</svg>
+<a class="logo" href="#top">Garazzzzh</a>
+<nav aria-label="Розділи" class="nav">
+<a href="#portfolio">Роботи</a>
+<a href="#styles">Стилі</a>
+<a href="#prices">Ціни</a>
+<a href="#find">Контакти</a>
+</nav>
+<a class="btn btn-primary btn-sm" href="https://instagram.com/garazzzzh" rel="noopener" target="_blank">Записатися</a>
 </div>
 </header>
-<section class="s alt" id="styles">
+<main id="top">
+<section class="hero" data-lido-fade="" data-lido-hero="">
 <div class="wrap">
-<div class="eyebrow">Напрями</div>
+<div aria-hidden="true" class="hero-rule"></div>
+<div class="hero-meta">Тату · Київ</div>
+<h1>Garazzzzh</h1>
+<p class="hero-lead"><span class="lido-sample">Тут буде кілька слів про вашу студію — напишемо разом</span><span class="lido-tag">приклад</span></p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="https://instagram.com/garazzzzh" rel="noopener" target="_blank">Записатися на консультацію</a>
+<a class="btn btn-outline" href="#portfolio">Подивитися роботи</a>
+</div>
+</div>
+</section>
+<div class="info" data-lido-fade="">
+<div class="wrap info-grid">
+
+
+<a class="info-item" href="https://instagram.com/garazzzzh" rel="noopener" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg>
+<span><span class="info-label">Телефон</span><span class="info-value"></span></span>
+</a>
+<a class="info-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.443313,30.4970735" rel="noopener" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2Z"></path></svg>
+<span><span class="info-label">Як дістатися</span><span class="info-value">Маршрут</span></span>
+</a>
+</div>
+</div>
+<section class="section" data-lido-fade="" id="portfolio">
+<div class="wrap">
+<div class="section-head">
+<h2>Портфоліо</h2>
+<p>Роботи майстрів студії. Більше — в особистих портфоліо майстрів.</p>
+</div>
+<div class="gallery">
+<div class="photo lido-ph lido-sized"><picture><source srcset="assets/stock/aa529f539d-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="assets/stock/aa529f539d-800.jpg" width="800"/></picture></div>
+<div class="photo lido-ph lido-sized"><picture><source srcset="assets/stock/1b588264f3-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="assets/stock/1b588264f3-800.jpg" width="800"/></picture></div>
+<div class="photo lido-ph lido-sized"><picture><source srcset="assets/stock/2461a80941-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="assets/stock/2461a80941-800.jpg" width="800"/></picture></div>
+
+
+</div>
+<p class="gallery-note"><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+</div>
+</section>
+<section class="section" data-lido-fade="" id="styles">
+<div class="wrap">
+<div class="section-head">
 <h2>Стилі та послуги<span class="lido-tag">приклад наповнення</span></h2>
-<p class="sub">Обираємо стиль під вашу ідею. Деталі обговорюємо на консультації.</p>
+<p><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></p>
+</div>
+<div class="bento">
+<article class="card card-big lido-sample-row">
 
-<div class="note lido-sample-row"><span class="ph"><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></span><span class="ph"><span class="lido-sample lido-g">Короткий опис — уточнимо</span></span><span class="ph"><span class="lido-sample">ціна — уточнимо</span></span></div>
+<h3><span class="lido-sample">Послуга</span></h3>
+<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+</article>
+<article class="card">
+<h3>Стилі</h3>
+<div class="chips chips-wrap">
+<span class="chip"><span class="lido-sample lido-g">Стиль — уточнимо</span></span>
+<span class="chip"><span class="lido-sample lido-g">Стиль — уточнимо</span></span>
+<span class="chip"><span class="lido-sample lido-g">Стиль — уточнимо</span></span>
+<span class="chip"><span class="lido-sample lido-g">Стиль — уточнимо</span></span>
+<span class="chip"><span class="lido-sample lido-g">Стиль — уточнимо</span></span>
+</div>
+</article>
+
+</div>
 </div>
 </section>
-<section class="s" id="portfolio">
+<section class="section" data-lido-fade="" id="process">
 <div class="wrap">
-<div class="eyebrow">Портфоліо</div>
-<h2>Роботи студії</h2>
+<div class="section-head">
+<h2>Як ми працюємо</h2>
+</div>
+<ol class="steps">
+<li class="step"><span class="step-n">01</span><h3>Консультація</h3><p>Обговорюємо ідею, розмір і місце на тілі.</p></li>
+<li class="step"><span class="step-n">02</span><h3>Ескіз</h3><p>Майстер готує ескіз і доводить його разом з вами.</p></li>
+<li class="step"><span class="step-n">03</span><h3>Сеанс</h3><p>Працюємо в погоджений час, без поспіху.</p></li>
+<li class="step"><span class="step-n">04</span><h3>Догляд</h3><p>Пояснюємо, як доглядати за тату після сеансу.</p></li>
+</ol>
+</div>
+</section>
+<section class="section" data-lido-fade="" id="prices">
+<div class="wrap price-layout">
+<div>
+<h2>Ціни<span class="lido-tag">приклад наповнення</span></h2>
+<p class="price-note">Точна вартість залежить від розміру й складності — її називає майстер після консультації.</p>
+</div>
+<div>
+<div aria-label="Категорії" class="chips tabs" role="tablist">
+<button aria-controls="p1" aria-selected="true" class="chip tab" id="t1" role="tab">Графіка</button>
+<button aria-controls="p2" aria-selected="false" class="chip tab" id="t2" role="tab" tabindex="-1">Колір</button>
+<button aria-controls="p3" aria-selected="false" class="chip tab" id="t3" role="tab" tabindex="-1">Мінімалізм</button>
+</div>
+<div aria-labelledby="t1" class="price-panel" id="p1" role="tabpanel">
+<ul class="price-list">
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
 
-<div class="grid">
-<div class="tile lido-ph lido-sized"><picture><source srcset="assets/stock/aa529f539d-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="assets/stock/aa529f539d-800.jpg" width="800"/></picture></div>
-<div class="tile lido-ph lido-sized"><picture><source srcset="assets/stock/1b588264f3-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="assets/stock/1b588264f3-800.jpg" width="800"/></picture></div>
-<div class="tile lido-ph lido-sized"><picture><source srcset="assets/stock/2461a80941-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="assets/stock/2461a80941-800.jpg" width="800"/></picture></div>
-
-
-
+</ul>
+</div>
+<div aria-labelledby="t2" class="price-panel" hidden="" id="p2" role="tabpanel">
+<ul class="price-list">
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
+<div aria-labelledby="t3" class="price-panel" hidden="" id="p3" role="tabpanel">
+<ul class="price-list">
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="price-name"><span class="lido-sample">Послуга</span></span><span class="price-fill"></span><span class="price-val">від <span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
 </div>
 </div>
 </section>
-<section class="s alt" id="session">
+<section class="section" data-lido-fade="" id="find">
 <div class="wrap">
-<div class="eyebrow">Процес</div>
-<h2>Як проходить сеанс</h2>
-<p class="sub">Три кроки. Без поспіху і зайвих слів.</p>
-<div class="steps">
-<div class="step"><h3>Консультація</h3><p>Обговорюємо ідею, місце на тілі та розмір. </p></div>
-<div class="step"><h3>Ескіз</h3><p>Погоджуємо малюнок до початку роботи. </p></div>
-<div class="step"><h3>Сеанс</h3><p>Працюємо у спокійній атмосфері. </p></div>
-</div>
-
-</div>
-</section>
-<section class="s" id="booking">
-<div class="wrap book">
-<div>
-<div class="eyebrow">Запис</div>
-<h2>Запис на консультацію</h2>
-<p class="sub" style="margin-bottom:28px">Напишіть або зателефонуйте. Підберемо зручний час.</p>
-<div class="cta">
-<a class="btn btn-primary" href="#contacts">Записатися на консультацію</a>
-</div>
-</div>
-
-</div>
-</section>
-
-<section class="s" id="contacts">
-<div class="wrap contacts">
-<div>
-<div class="eyebrow">Контакти</div>
+<div class="section-head">
 <h2>Як нас знайти</h2>
-
-<a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.443313,30.4970735" rel="noopener" target="_blank">Маршрут</a>
 </div>
-<div class="mapbox">
+<div class="find">
+<div class="map">
 <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.49307%2C50.44081%2C30.50107%2C50.44581&amp;layer=mapnik&amp;marker=50.44331%2C30.49707" style="border:0;width:100%;height:320px" title="Карта"></iframe>
 </div>
+<div class="card contact-card">
+
+<div class="contact-actions">
+<a class="btn btn-primary" href="https://instagram.com/garazzzzh" rel="noopener" target="_blank">Записатися</a>
+<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.443313,30.4970735" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2Z"></path></svg>
+              Маршрут
+            </a>
+</div>
+</div>
+</div>
 </div>
 </section>
-<footer>
-<div class="wrap">
-<div class="fname">Garazzzzh</div>
 
-<div>Демо-версія сайту</div>
+</main>
+<footer class="footer">
+<div class="wrap">
+<a class="logo" href="#top">Garazzzzh</a>
+<span> Київ</span>
+<a href="https://instagram.com/garazzzzh" rel="noopener" target="_blank"></a>
+<span>Демо-версія сайту</span>
 </div>
 <p class="lido-photo-note">Фото для прикладу — замінимо на ваші</p></footer>
-<nav aria-label="Швидкі дії" class="bar">
-<a class="btn btn-primary" href="#booking">Записатися</a>
+<nav aria-label="Швидкі дії" class="mbar">
+<a class="btn btn-primary" href="https://instagram.com/garazzzzh" rel="noopener" target="_blank">Записатися</a>
 <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.443313,30.4970735" rel="noopener" target="_blank">Маршрут</a>
 </nav>
+<script>
+(function(){
+  var els = document.querySelectorAll('[data-lido-fade]');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+})();
+</script>
 <script id="lido-fit">(function(){function lines(h,s){var lh=parseFloat(getComputedStyle(h).lineHeight);if(!(lh>0))lh=s*1.15;return h.getBoundingClientRect().height/lh}function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';h.style.maxWidth='';var s=parseFloat(getComputedStyle(h).fontSize),s0=s,i=0;function self(){return h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1}function anc(){var m=0;for(var a=h.parentElement,k=0;a&&a!==document.body&&k<4;a=a.parentElement,k++){m=Math.max(m,a.getBoundingClientRect().right-w)}return m}var rp=(h.scrollWidth-h.clientWidth)/s,pin=h.getBoundingClientRect().right<=w+1;while(i<40&&s>16&&self()){var ps=s;s*=0.93;h.style.fontSize=s+'px';i++;var rn=(h.scrollWidth-h.clientWidth)/s,inn=h.getBoundingClientRect().right<=w+1;if(inn&&rn>rp*0.97){if(pin){s=ps;h.style.fontSize=s===s0?'':s+'px'}break}rp=rn;pin=inn}var o=anc();while(i<40&&s>16&&o>1){var p=s;s*=0.93;h.style.fontSize=s+'px';var o2=anc();if(!(o2<o-0.5)){s=p;h.style.fontSize=s===s0?'':s+'px';break}o=o2;i++}var n=lines(h,s);if(n>4.3){h.style.maxWidth='none';if(self()||!(lines(h,s)<n-0.5))h.style.maxWidth=''}var s1=s,n1=lines(h,s);i=0;while(i<16&&s>22&&s>s0*0.5&&lines(h,s)>4.3){s*=0.93;h.style.fontSize=s+'px';i++}if(i&&!(lines(h,s)<n1-0.5)){s=s1;h.style.fontSize=s1===s0?'':s1+'px'}});document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.style.fontSize='';var s=parseFloat(getComputedStyle(a).fontSize),i=0;if(!(s>22))return;function out(){var r=a.getBoundingClientRect(),p=a.parentElement?a.parentElement.getBoundingClientRect():r;return a.scrollWidth>a.clientWidth+1||r.right>Math.min(w,p.right)+1}while(i<30&&s>18&&out()){s*=0.94;a.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="styles/">Інші стилі (4) →</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;var t=b&&(b.textContent||'').toLowerCase();return !!t&&(t.indexOf('демо-верс')>-1||t.indexOf('demo website')>-1||t.indexOf('demo site')>-1||t.indexOf('demo version')>-1)}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
 </html>

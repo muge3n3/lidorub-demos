@@ -1,33 +1,33 @@
 {
- "current": "kaviarnia-modern-minimal|sunny_pop",
+ "current": "kaviarnia-suchasnyi|",
  "items": [
   {
    "n": 1,
-   "slug": "teplyi-kraft-kafe",
-   "palette": "",
+   "slug": "kaviarnia-suchasnyi",
+   "palette": "warm_craft",
    "name": "Тепла класика",
    "who": "для затишних закладів, де цінують домашню атмосферу"
   },
   {
    "n": 2,
-   "slug": "kaviarnia-modern-minimal",
+   "slug": "kaviarnia-suchasnyi",
    "palette": "editorial",
    "name": "Журнальний",
    "who": "стильно, з великими заголовками та фото"
   },
   {
    "n": 3,
-   "slug": "bar-kraftovyi-pab",
-   "palette": "",
-   "name": "Лісова ніч",
-   "who": "темна зелень і золото — спокійна розкіш"
+   "slug": "kaviarnia-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
   },
   {
    "n": 4,
-   "slug": "bar-neon-nich",
+   "slug": "bar-suchasnyi-temnyi",
    "palette": "",
-   "name": "Неонова ніч",
-   "who": "для барів і нічного життя"
+   "name": "Лісова ніч",
+   "who": "темна зелень і золото — спокійна розкіш"
   }
  ],
  "protect": "928ff0aec2"

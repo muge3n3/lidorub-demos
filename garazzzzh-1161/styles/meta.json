@@ -1,33 +1,33 @@
 {
- "current": "tatu-liniia|wine_dark",
+ "current": "tatu-suchasnyi-temnyi|wine_dark",
  "items": [
   {
    "n": 1,
-   "slug": "tatu-liniia",
+   "slug": "tatu-suchasnyi-temnyi",
    "palette": "steel_dark",
    "name": "Сталь і вогонь",
    "who": "строго, впевнено, по-чоловічому"
   },
   {
    "n": 2,
-   "slug": "tatu-liniia",
+   "slug": "tatu-suchasnyi-temnyi",
    "palette": "forest_night",
    "name": "Лісова ніч",
    "who": "темна зелень і золото — спокійна розкіш"
   },
   {
    "n": 3,
-   "slug": "mynymal-salon-krasy",
+   "slug": "salon-krasy-suchasnyi",
    "palette": "",
    "name": "Сучасний мінімал",
    "who": "коли хочеться чисто, світло й без зайвого"
   },
   {
    "n": 4,
-   "slug": "masazh-spa-spokii",
-   "palette": "premium_dark",
-   "name": "Темна елегантність",
-   "who": "для вечірніх і преміальних місць"
+   "slug": "salon-krasy-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
   }
  ],
  "protect": "c6dd2168cf"
