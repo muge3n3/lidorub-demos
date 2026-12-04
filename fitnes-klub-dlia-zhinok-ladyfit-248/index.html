@@ -3,189 +3,327 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Фітнес-клуб для жінок LadyFit — фітнес / спортзал</title>
-<meta content="Фітнес-клуб для жінок LadyFit — спортзал. Демо-версія сайту." name="description"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Фітнес-клуб для жінок LadyFit — фітнес і спортзал, Черкаси</title>
+<meta content="Фітнес-клуб для жінок LadyFit — фітнес / спортзал, Черкаси, вулиця Сержанта Жужоми 5. Силові, кардіо, групові та персональні тренування." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Unbounded:wght@600;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#fff8f0;
-  --surface:#ffffff;
-  --text:#1d1235;
-  --muted:#5a4d75;
-  --accent:#c81d55;
+  --bg:#ffffff;
+  --surface:#f5f6f8;
+  --text:#111318;
+  --muted:#5b6270;
+  --accent:#2f5bea;
   --on-accent:#ffffff;
-  --radius:24px;
+  --line:color-mix(in srgb, var(--text) 14%, transparent);
+  --font-head:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius:16px;
+  --radius-lg:20px;
+  --wrap:1200px;
+  --gutter:20px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;
-  padding-bottom:84px;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
-h1,h2,h3{font-family:"Unbounded",system-ui,"Segoe UI",Arial,sans-serif;line-height:1.1;letter-spacing:-.02em}
+@media (min-width:769px){body{font-size:17px;padding-bottom:0}}
+img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.demo{background:var(--text);color:var(--on-accent);text-align:center;font-size:13px;font-weight:700;padding:8px 12px;letter-spacing:.04em}
-.demo span{display:inline-block;background:var(--accent);border-radius:99px;padding:2px 12px;margin-right:6px}
+h1,h2,h3{font-family:var(--font-head);margin:0;color:inherit}
+h2{font-size:clamp(28px,4.5vw,48px);line-height:1.05;letter-spacing:-0.02em;font-weight:700}
+h3{font-size:20px;line-height:1.2;letter-spacing:-0.01em;font-weight:600}
+p{margin:0;max-width:60ch}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+@media (min-width:769px){:root{--gutter:40px}}
+.section{padding:72px 0}
+@media (min-width:769px){.section{padding:112px 0}}
+.section-head{display:grid;gap:16px;margin-bottom:40px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.section-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:40px}}
+.section-head p{color:var(--muted)}
+.ph{color:var(--muted)}
 
-/* buttons */
+/* Demo badge */
+.demo-bar{
+  background:var(--surface);border-bottom:1px solid var(--line);
+  font-size:13px;color:var(--muted);text-align:left;
+}
+.demo-bar .wrap{padding-top:8px;padding-bottom:8px;display:flex;align-items:center;gap:8px}
+.demo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+
+/* Buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  font-family:"Unbounded",system-ui,sans-serif;font-weight:800;font-size:15px;
-  padding:16px 28px;border-radius:99px;text-decoration:none;border:3px solid var(--accent);
-  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  min-height:48px;padding:0 22px;border-radius:999px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  white-space:nowrap;
 }
-.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 0 #7d0f33}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 11px 0 #7d0f33}
-.btn-primary:active{transform:translateY(4px);box-shadow:0 4px 0 #7d0f33}
-.btn-ghost{background:var(--surface);color:var(--accent)}
-.btn-ghost:hover{transform:translateY(-3px);background:var(--accent);color:var(--on-accent)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 86%, var(--text))}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* hero */
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:18px;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand::first-letter{color:var(--accent)}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;font-size:15px;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--text)}
+@media (min-width:769px){.nav{display:flex}}
+.header-right{display:flex;align-items:center;gap:28px}
+
+/* Hero */
 .hero{
-  position:relative;overflow:hidden;min-height:calc(100vh - 34px);min-height:calc(100svh - 34px);
-  display:flex;align-items:center;color:var(--on-accent);
+  background:var(--text);color:var(--bg);
+  min-height:86svh;display:flex;align-items:flex-end;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(circle at 85% 15%,#ff7a45 0,transparent 38%),
-    radial-gradient(circle at 10% 90%,#5b2bd6 0,transparent 45%),
-    linear-gradient(135deg,#c81d55 0%,#7d1b7e 55%,#1d1235 100%);
-  padding:56px 0;
+    linear-gradient(to right, color-mix(in srgb, var(--bg) 6%, transparent) 1px, transparent 1px) 0 0/ calc(100% / 6) 100%;
+  opacity:.6;
 }
-.hero svg.pattern{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
-.blob{position:absolute;border-radius:50%;pointer-events:none}
-.b1{width:260px;height:260px;right:-60px;bottom:-60px;background:#ffd23f;opacity:.9;animation:float 7s ease-in-out infinite}
-.b2{width:90px;height:90px;right:18%;top:12%;border:14px solid #fff;opacity:.35;animation:float 5s ease-in-out infinite reverse}
-.hero .wrap{position:relative;z-index:1}
-.badge{
-  display:inline-block;background:#ffd23f;color:var(--text);font-weight:800;font-size:13px;
-  letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:99px;
-  transform:rotate(-3deg);margin-bottom:24px;
+.hero .wrap{position:relative;padding-top:96px;padding-bottom:56px}
+@media (min-width:769px){.hero .wrap{padding-bottom:88px}}
+.hero-meta{font-size:14px;color:color-mix(in srgb, var(--bg) 75%, transparent);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hero-meta::before{content:"";width:24px;height:1px;background:color-mix(in srgb, var(--bg) 75%, transparent)}
+.hero h1{
+  font-size:clamp(44px,8vw,96px);line-height:1.0;letter-spacing:-0.03em;font-weight:700;
+  max-width:14ch;overflow-wrap:break-word;
 }
-.hero h1{font-size:clamp(40px,9vw,120px);overflow-wrap:anywhere;hyphens:auto;font-weight:900;text-transform:uppercase;text-shadow:0 6px 0 rgba(29,18,53,.35)}
-.hero p.lead{font-size:clamp(18px,2.6vw,24px);font-weight:700;max-width:560px;margin:24px 0 36px}
-.hero .btns{display:flex;flex-wrap:wrap;gap:16px}
-.hero .btn-primary{background:#ffd23f;color:var(--text);border-color:#ffd23f;box-shadow:0 8px 0 rgba(29,18,53,.5)}
-.hero .btn-primary:hover{box-shadow:0 11px 0 rgba(29,18,53,.5)}
-.hero .btn-ghost{background:transparent;color:var(--on-accent);border-color:var(--on-accent)}
-.hero .btn-ghost:hover{background:var(--on-accent);color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.chip{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 16px;font-weight:800;font-size:14px}
+.hero-lead{margin-top:24px;font-size:18px;color:color-mix(in srgb, var(--bg) 75%, transparent)}
+.hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.btn-on-dark{background:transparent;color:var(--bg);border-color:var(--bg)}
+.btn-on-dark:hover{background:var(--bg);color:var(--text)}
+@media (max-width:420px){.hero-actions .btn{flex:1 1 100%}}
 
-/* sections */
-section.s{padding:72px 0}
-section.s:nth-of-type(even){background:var(--surface)}
-.eyebrow{
-  display:inline-block;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.16em;
-  text-transform:uppercase;margin-bottom:12px;
+/* Info strip */
+.info{border-bottom:1px solid var(--line)}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.info-item{
+  display:flex;gap:12px;align-items:flex-start;padding:22px 16px 22px 0;
+  text-decoration:none;min-width:0;border-top:1px solid var(--line);
 }
-.eyebrow::before{content:"";display:inline-block;width:28px;height:6px;border-radius:9px;background:var(--accent);margin-right:10px;vertical-align:middle}
-h2{font-size:clamp(30px,5.5vw,54px);font-weight:900;margin-bottom:24px;text-transform:uppercase}
-.sub{color:var(--muted);max-width:640px;font-size:18px}
+.info-item:nth-child(-n+2){border-top:0}
+@media (min-width:900px){
+  .info-item{border-top:0;padding:28px 24px}
+  .info-item:first-child{padding-left:0}
+  .info-item+.info-item{border-left:1px solid var(--line)}
+}
+@media (max-width:899px){
+  .info-item:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+}
+.info-item svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:2px}
+.info-label{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.info-value{display:block;font-weight:600;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+a.info-item:hover .info-value{color:var(--accent)}
 
-.about{display:grid;gap:32px;grid-template-columns:1fr}
-.ph-box{
-  border:3px dashed var(--accent);border-radius:var(--radius);padding:28px;color:var(--muted);font-weight:700;
-  background:linear-gradient(135deg,rgba(200,29,85,.08),rgba(91,43,214,.08));
-  display:flex;align-items:center;justify-content:center;text-align:center;min-height:220px;
-}
-.ph{color:var(--accent);font-weight:800}
-
-.cards{display:grid;gap:20px;grid-template-columns:1fr;margin-top:32px}
-.card{
-  background:var(--bg);border:3px solid var(--text);border-radius:var(--radius);padding:28px;
-  box-shadow:6px 6px 0 var(--accent);transition:transform .2s ease,box-shadow .2s ease;
-}
-.card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--accent)}
-.card .ico{
-  width:60px;height:60px;border-radius:20px 20px 20px 6px;background:var(--accent);color:var(--on-accent);
-  display:grid;place-items:center;font-size:28px;margin-bottom:16px;
-}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{color:var(--muted)}
-
-.hours{display:grid;gap:12px;margin-top:32px;max-width:640px}
-.row{
-  display:flex;justify-content:space-between;gap:16px;align-items:center;
-  background:var(--surface);border:3px solid var(--text);border-radius:99px;padding:14px 24px;font-weight:800;
-}
-section.s:nth-of-type(even) .row{background:var(--bg)}
-.row .ph{text-align:right}
-.note{margin-top:20px;color:var(--muted)}
-
-.contact{display:grid;gap:28px;grid-template-columns:1fr;margin-top:32px}
-.info{background:var(--surface);border:3px solid var(--text);border-radius:var(--radius);padding:28px}
-.info p{margin-bottom:14px}
-.info b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.info .big{font-family:"Unbounded",sans-serif;font-weight:800;font-size:22px;text-decoration:none}
-.info .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.mapbox{border:3px solid var(--text);border-radius:var(--radius);overflow:hidden;box-shadow:6px 6px 0 var(--accent);background:var(--surface)}
-.mapbox iframe{display:block}
-
-details{
-  background:var(--bg);border:3px solid var(--text);border-radius:20px;margin-bottom:14px;
-  transition:box-shadow .2s ease;
-}
-details:hover{box-shadow:5px 5px 0 var(--accent)}
-summary{
-  cursor:pointer;list-style:none;padding:20px 24px;font-weight:800;font-size:18px;
-  display:flex;justify-content:space-between;gap:16px;align-items:center;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{
-  content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);
-  display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .2s ease;
-}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 24px 22px;color:var(--muted)}
-
-footer{background:var(--text);color:var(--on-accent);padding:48px 0 32px}
-footer .wrap{display:flex;flex-direction:column;gap:12px}
-footer .logo{font-family:"Unbounded",sans-serif;font-weight:900;font-size:28px;letter-spacing:.04em}
-footer a{color:var(--on-accent)}
-footer small{opacity:.85}
-
-/* mobile bar */
-.bar{display:none}
-@media (max-width:768px){
-  .bar{
-    display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;
-    position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    background:var(--text);border-top:3px solid var(--accent);
-  }
-  .bar a{
-    text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px 8px;border-radius:99px;
-    background:var(--surface);color:var(--text);
-  }
-  .bar a.call{background:var(--accent);color:var(--on-accent)}
-}
+/* Bento */
+.bento{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:769px){
-  body{padding-bottom:0}
-  section.s{padding:104px 0}
-  .about{grid-template-columns:1.2fr 1fr;align-items:center}
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .contact{grid-template-columns:1fr 1.3fr;align-items:start}
-  footer .wrap{flex-direction:row;justify-content:space-between;align-items:center}
+  .bento{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(220px,auto)}
+  .b-strength{grid-column:span 2;grid-row:span 2}
+  .b-personal{grid-column:span 2}
+}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;
+}
+@media (min-width:769px){.card{padding:28px}}
+.card p{color:var(--muted)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card-idx{font-size:13px;color:var(--muted)}
+.card h3{font-size:clamp(24px,3vw,36px);letter-spacing:-0.025em;font-weight:700;line-height:1.05}
+.card-foot{margin-top:auto;padding-top:8px}
+.photo{
+  aspect-ratio:4/3;border-radius:14px;
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 4%, transparent) 0 1px, transparent 1px 14px),
+    color-mix(in srgb, var(--text) 6%, var(--surface));
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:14px;text-align:center;padding:12px;
+}
+.b-strength .photo{flex:1;min-height:220px}
+.b-about{background:var(--bg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--accent);text-decoration:none}
+.link-arrow svg{width:16px;height:16px;transition:transform .2s}
+.link-arrow:hover svg{transform:translateX(3px)}
+
+/* Schedule */
+.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.table-wrap{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--bg);
+}
+table.schedule{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.schedule th,.schedule td{padding:16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.schedule thead th{font-weight:600;font-size:13px;color:var(--muted)}
+.schedule tbody th{font-weight:600;font-variant-numeric:tabular-nums}
+.schedule td{color:var(--muted)}
+.schedule tr:last-child th,.schedule tr:last-child td{border-bottom:0}
+.schedule td.hl{color:var(--text)}
+.schedule td.hl::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* Pricing */
+.chips{
+  display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  padding:2px 2px 6px;margin:0 0 24px;scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;min-height:44px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:15px;font-weight:500;cursor:pointer;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--text)}
+.chip[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.price-grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.price-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}}
+.price-aside p{color:var(--muted)}
+.price-aside .ph-block{
+  margin-top:20px;padding:20px;border:1px dashed var(--line);border-radius:var(--radius);
+  color:var(--muted);font-size:15px;
+}
+.price-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.price-row{
+  display:flex;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);
+}
+.price-row[hidden]{display:none}
+.price-name{min-width:0;flex:0 1 auto}
+.price-name b{display:block;font-weight:600;font-size:17px}
+.price-name span{display:block;font-size:14px;color:var(--muted)}
+.price-dots{flex:1 1 24px;min-width:24px;border-bottom:1px solid var(--line);transform:translateY(-6px)}
+.price-val{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:480px){
+  .price-row{flex-wrap:wrap;gap:4px 12px}
+  .price-name{flex:1 1 100%}
+  .price-dots{display:none}
+  .price-val{color:var(--accent)}
 }
 
-/* animations */
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.reveal{animation:rise .8s ease both}
-@supports (animation-timeline:view()){
-  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+/* Gallery */
+.gallery{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.gallery .photo{aspect-ratio:auto;height:100%;min-height:200px}
+@media (min-width:769px){
+  .gallery{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(220px,1fr))}
+  .g-main{grid-row:span 2}
+  .g-main .photo{min-height:460px}
 }
-.hero .wrap{animation:rise .8s ease both}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
+@media (max-width:768px){
+  .gallery{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scroll-padding:0 var(--gutter);
+    scrollbar-width:none;
+  }
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery figure{flex:0 0 84%;scroll-snap-align:start}
+  .gallery .photo{aspect-ratio:4/3;min-height:0;height:auto}
+}
+.gallery figure{margin:0;min-width:0}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* Find */
+.find{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.find{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.map{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:320px}
+.map iframe{display:block}
+@media (min-width:900px){.map iframe{height:100% !important;min-height:420px}}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:0}
+.c-row{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.c-row:first-child{padding-top:0}
+.c-row svg{width:20px;height:20px;color:var(--accent);margin-top:2px}
+.c-row a{text-decoration:none}
+.c-row a:hover{color:var(--accent)}
+.c-label{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.c-val{display:block;font-weight:600;overflow-wrap:anywhere}
+.c-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media (max-width:420px){.c-actions .btn{flex:1 1 100%}}
+
+/* FAQ */
+.faq-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:22px 0;font-weight:600;font-size:18px;min-height:44px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.plus{position:relative;width:20px;height:20px;flex:none;transition:transform .3s ease}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:var(--text);transform:translate(-50%,-50%)}
+.plus::before{width:16px;height:1.5px}
+.plus::after{width:1.5px;height:16px}
+.faq details[open] .plus{transform:rotate(45deg)}
+.faq details[open] .plus::before,.faq details[open] .plus::after{background:var(--accent)}
+.faq .answer{padding:0 0 22px;color:var(--muted)}
+
+/* CTA band */
+.cta{border-top:1px solid var(--line)}
+.cta .wrap{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:end;padding-top:72px;padding-bottom:72px}
+@media (min-width:900px){.cta .wrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.cta h2{font-size:clamp(32px,5.5vw,64px);letter-spacing:-0.03em;line-height:1.0}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media (min-width:900px){.cta-actions{justify-content:flex-end}}
+
+/* Footer */
+.footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.footer .wrap{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:36px}
+@media (min-width:769px){.footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.footer .brand{color:var(--text);font-size:16px}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--text)}
+.footer-note{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* Mobile bar */
+.mbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;
+}
+.mbar .btn{width:100%;min-height:48px}
+@media (min-width:769px){.mbar{display:none}}
+
+/* Motion */
+[data-lido-fade]{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+[data-lido-fade].is-in{opacity:1;transform:none}
+.no-js [data-lido-fade]{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  [data-lido-fade]{opacity:1 !important;transform:none !important}
 }
 </style>
-<meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#fffaf2;--surface:#ffffff;--text:#22160a;--muted:#6b5643;--accent:#b54708;--on-accent:#ffffff;--font-head:'Unbounded', system-ui, -apple-system, sans-serif;--font-body:'Manrope', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
 @media (max-width:440px){nav.bar a,nav.mbar a,div.mbar a,nav[aria-label="Швидкі дії"] a{min-width:0;padding-left:4px;padding-right:4px;
  font-size:clamp(12px,3.6vw,15px);letter-spacing:0;white-space:nowrap}}
 html,body{overflow-x:clip}
@@ -214,107 +352,255 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
-[data-lido-hero]{background-image:linear-gradient(180deg,rgba(29,18,53,0.7),rgba(29,18,53,0.86)),url('assets/stock/d531ae48b9-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(29,18,53,0.7),rgba(29,18,53,0.86)),url('assets/stock/d531ae48b9-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="65bb55bbf6" name="lido-protect"/></head>
-<body>
-<div class="demo"><span>Демо-версія сайту</span></div>
-<header class="hero" data-lido-hero="" id="top">
-<svg aria-hidden="true" class="pattern" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<pattern height="80" id="p" patternunits="userSpaceOnUse" width="80">
-<path d="M0 40 L40 0 L80 40 L40 80Z" fill="none" stroke="#fff" stroke-width="3"></path>
-<circle cx="40" cy="40" fill="#fff" r="6"></circle>
-</pattern>
-</defs>
-<rect fill="url(#p)" height="100%" width="100%"></rect>
-</svg>
-<div aria-hidden="true" class="blob b1"></div>
-<div aria-hidden="true" class="blob b2"></div>
-<div class="wrap">
-<span class="badge">💪 Фітнес · Черкаси</span>
-<h1>Фітнес-клуб для жінок LadyFit</h1>
-<p class="lead"><span class="lido-sample">Тут буде кілька слів про ваш зал — напишемо разом</span><span class="lido-tag">приклад</span></p>
-<div class="btns">
-<a class="btn btn-primary" href="tel:+380685380506">📞 Зателефонувати</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.4483788,32.0732742" rel="noopener" target="_blank">📍 Маршрут</a>
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(17,19,24,.25) 0%,rgba(17,19,24,.55) 45%,rgba(17,19,24,.9) 100%),url('assets/stock/d531ae48b9-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(17,19,24,.25) 0%,rgba(17,19,24,.55) 45%,rgba(17,19,24,.9) 100%),url('assets/stock/d531ae48b9-800.jpg')!important}}[data-lido-hero][data-lido-fade]::before,[data-lido-hero][data-lido-fade]::after{background:none!important;background-image:none!important}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="65bb55bbf6" name="lido-protect"/></head>
+<body class="no-js">
+<div class="demo-bar" role="note">
+<div class="wrap"><span aria-hidden="true" class="demo-dot"></span>Демо-версія сайту</div>
 </div>
-<div aria-hidden="true" class="chips">
-<span class="chip">🔥 Енергія</span>
-<span class="chip">🏋️ Сила</span>
-<span class="chip">⚡ Результат</span>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="#top">Фітнес-клуб для жінок LadyFit</a>
+<div class="header-right">
+<nav aria-label="Основна навігація" class="nav">
+<a href="#directions">Напрями</a>
+<a href="#schedule">Розклад</a>
+<a href="#prices">Абонементи</a>
+<a href="#find">Контакти</a>
+</nav>
+<a class="btn btn-primary btn-sm" href="tel:+380685380506">Записатися</a>
 </div>
 </div>
 </header>
-<section class="s" id="about">
-<div class="wrap reveal">
-<span class="eyebrow">Про нас</span>
-<h2>Тут починається сила</h2>
-<div class="about">
+<main id="top">
+<section aria-label="Головна" class="hero" data-lido-fade="" data-lido-hero="">
+<div class="wrap">
+<div class="hero-meta">Фітнес / спортзал · Черкаси</div>
+<h1>Фітнес-клуб для жінок LadyFit</h1>
+<p class="hero-lead"><span class="lido-sample">Тут буде кілька слів про ваш зал — напишемо разом</span><span class="lido-tag">приклад</span></p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="tel:+380685380506">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Записатися на тренування
+        </a>
+<a class="btn btn-on-dark" href="#prices">Пробне тренування</a>
+</div>
+</div>
+</section>
+<section aria-label="Коротка інформація" class="info">
+<div class="wrap">
+<div class="info-grid">
+<div class="info-item">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div><span class="info-label">Адреса</span><span class="info-value">вулиця Сержанта Жужоми 5, Черкаси</span></div>
+</div>
+<div class="info-item">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<div><span class="info-label">Години роботи</span><span class="info-value ph">Пн–Пт 10:00–20:00, Сб 10:00–14:00</span></div>
+</div>
+<a class="info-item" href="tel:+380685380506">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div><span class="info-label">Телефон</span><span class="info-value ph">+380685380506</span></div>
+</a>
+<a class="info-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.4483788,32.0732742" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+<div><span class="info-label">Як дістатися</span><span class="info-value">Маршрут</span></div>
+</a>
+</div>
+</div>
+</section>
+<section class="section" data-lido-fade="" id="directions">
+<div class="wrap">
+<div class="section-head">
+<h2>Напрями<span class="lido-tag">приклад наповнення</span></h2>
+<p>Чотири формати під різні цілі. Почніть з пробного тренування — тренер допоможе визначитися з планом.</p>
+</div>
+<div class="bento">
+<article class="card b-strength">
+<div class="card-top"><h3>Силові</h3><span class="card-idx num">01</span></div>
+<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+<div class="photo lido-ph lido-sized"><picture><source srcset="assets/stock/624398fab5-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="530" loading="lazy" src="assets/stock/624398fab5-800.jpg" width="800"/></picture></div>
+</article>
+<article class="card">
+<div class="card-top"><h3>Кардіо</h3><span class="card-idx num">02</span></div>
+<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+
+</article>
+<article class="card lido-sample-row">
+<div class="card-top"><h3>Групові</h3><span class="card-idx num">03</span></div>
+<p><span class="lido-sample">Послуга</span></p>
+<div class="card-foot"><a class="link-arrow" href="#schedule">Розклад
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</article>
+<article class="card b-about">
+<div class="card-top"><h3>Про зал</h3></div>
+<p><span class="lido-sample">Тут буде розповідь про ваш зал: що головне для гостей, чим ви відрізняєтесь. Текст підготуємо разом з вами.</span></p>
+</article>
+<article class="card b-personal">
+<div class="card-top"><h3>Персональні</h3><span class="card-idx num">04</span></div>
+<p><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></p>
+<div class="card-foot"><a class="link-arrow" href="tel:+380685380506">Записатися
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</article>
+</div>
+</div>
+</section>
+<section class="section alt" data-lido-fade="" id="schedule">
+<div class="wrap">
+<div class="section-head">
+<h2>Розклад</h2>
+<p>Групові заняття на тиждень. Зал працює: <span class="ph">Пн–Пт 10:00–20:00, Сб 10:00–14:00</span>.</p>
+</div>
+<div aria-label="Розклад занять" class="table-wrap" role="region" tabindex="0">
+<table class="schedule">
+<thead>
+<tr><th scope="col">Час</th><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Нд</th></tr>
+</thead>
+
+</table>
+</div>
+<p class="note">Розклад може змінюватися — уточнюйте за телефоном.</p>
+</div>
+</section>
+<section class="section" data-lido-fade="" id="prices">
+<div class="wrap">
+<div class="price-grid">
+<div class="price-aside">
+<h2>Абонементи і заняття<span class="lido-tag">приклад наповнення</span></h2>
+<p style="margin-top:16px">Оберіть формат, який підходить саме вам. Перше заняття — пробне.</p>
+<div class="ph-block"><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></div>
+<div style="margin-top:24px"><a class="btn btn-primary" href="tel:+380685380506">Пробне тренування</a></div>
+</div>
 <div>
-<p class="sub"><span class="ph"><span class="lido-sample">Тут буде розповідь про ваш зал: що головне для гостей, чим ви відрізняєтесь. Текст підготуємо разом з вами.</span></span></p>
-<p class="sub" style="margin-top:14px">Фітнес-клуб для жінок LadyFit — спортзал. Приходьте тренуватися.</p>
+<div aria-label="Категорії" class="chips" role="tablist">
+<button aria-selected="true" class="chip" data-filter="all" role="tab">Усі</button>
+<button aria-selected="false" class="chip" data-filter="once" role="tab">Разові</button>
+<button aria-selected="false" class="chip" data-filter="sub" role="tab">Абонементи</button>
+<button aria-selected="false" class="chip" data-filter="pt" role="tab">Персональні</button>
 </div>
-<div class="ph-box lido-ph"><picture><source srcset="assets/stock/624398fab5-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="530" loading="lazy" src="assets/stock/624398fab5-800.jpg" width="800"/></picture></div>
-</div>
-</div>
-</section>
-<section class="s" id="services">
-<div class="wrap reveal">
-<span class="eyebrow">Послуги</span>
-<h2>Що ми пропонуємо<span class="lido-tag">приклад наповнення</span></h2>
-<p class="sub">Перелік послуг з'явиться тут. Поки що — заготовки.</p>
-<div class="cards">
-<article class="card lido-sample-row"><div aria-hidden="true" class="ico">🏋️</div><h3><span class="lido-sample">Послуга</span></h3><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span> </p></article>
-<article class="card lido-sample-row"><div aria-hidden="true" class="ico">🤸</div><h3><span class="lido-sample">Послуга</span></h3><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span> </p></article>
-<article class="card lido-sample-row"><div aria-hidden="true" class="ico">🥊</div><h3><span class="lido-sample">Послуга</span></h3><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span> </p></article>
-</div>
-</div>
-</section>
-<section class="s" id="hours">
-<div class="wrap reveal">
-<span class="eyebrow">Графік</span>
-<h2>Години роботи</h2>
-<div class="hours">
-<div class="row"><span class="ph">Пн–Пт 10:00–20:00, Сб 10:00–14:00</span></div>
+<ul class="price-list">
+<li class="price-row lido-sample-row" data-cat="once"><span aria-hidden="true" class="price-dots"></span><span class="price-val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row" data-cat="once"><span aria-hidden="true" class="price-dots"></span><span class="price-val"><span class="lido-sample">ціна — уточнимо</span></span></li>
 
 
+<li class="price-row lido-sample-row" data-cat="sub"><span aria-hidden="true" class="price-dots"></span><span class="price-val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+
+
+</ul>
 </div>
-<p class="note">Уточнюйте графік за телефоном.</p>
+</div>
 </div>
 </section>
-<section class="s" id="contacts">
-<div class="wrap reveal">
-<span class="eyebrow">Контакти</span>
+<section class="section alt" data-lido-fade="" id="hall">
+<div class="wrap">
+<div class="section-head">
+<h2>Зал</h2>
+<p>Подивіться, де ви будете тренуватися.</p>
+</div>
+
+</div>
+</section>
+<section class="section" data-lido-fade="" id="find">
+<div class="wrap">
+<div class="section-head">
 <h2>Як нас знайти</h2>
-<div class="contact">
-<div class="info">
-<p><b>Місто</b>Черкаси</p>
-<p><b>Адреса</b><span class="ph">вулиця Сержанта Жужоми 5</span></p>
-<p><b>Телефон</b><a class="big" href="tel:+380685380506">+380685380506</a></p>
-<div class="btns">
-<a class="btn btn-primary" href="tel:+380685380506">📞 Зателефонувати</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.4483788,32.0732742" rel="noopener" target="_blank">📍 Маршрут</a>
+<p>вулиця Сержанта Жужоми 5, Черкаси.</p>
 </div>
-</div>
-<div class="mapbox">
+<div class="find">
+<div class="map">
 <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=32.06927%2C49.44588%2C32.07727%2C49.45088&amp;layer=mapnik&amp;marker=49.44838%2C32.07327" style="border:0;width:100%;height:320px" title="Карта"></iframe>
 </div>
+<div class="contact-card">
+<div class="c-row">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div><span class="c-label">Адреса</span><span class="c-val">вулиця Сержанта Жужоми 5, Черкаси</span></div>
+</div>
+<div class="c-row">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<div><span class="c-label">Години роботи</span><span class="c-val ph">Пн–Пт 10:00–20:00, Сб 10:00–14:00</span></div>
+</div>
+<div class="c-row">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div><span class="c-label">Телефон</span><a class="c-val ph" href="tel:+380685380506">+380685380506</a></div>
+</div>
+<div class="c-row">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-10 6L2 7"></path></svg>
+<div><span class="c-label">Пошта</span><a class="c-val" href="mailto:ladyfit@ukr.net">ladyfit@ukr.net</a></div>
+</div>
+<div class="c-actions">
+<a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.4483788,32.0732742" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+              Маршрут
+            </a>
+<a class="btn btn-ghost" href="tel:+380685380506">Записатися</a>
+</div>
+</div>
 </div>
 </div>
 </section>
-
-<footer>
+<section class="section alt" data-lido-fade="" id="faq">
 <div class="wrap">
-<div class="logo">Фітнес-клуб для жінок LadyFit</div>
-<div>Фітнес / спортзал · Черкаси · <a href="tel:+380685380506">+380685380506</a></div>
-<small>© <span id="y">2026</span> Фітнес-клуб для жінок LadyFit. Демо-версія сайту.</small>
+<div class="faq-grid">
+<div>
+<h2>Питання</h2>
+<p style="margin-top:16px;color:var(--muted)">Не знайшли відповідь — зателефонуйте або напишіть на пошту.</p>
+</div>
+
+</div>
+</div>
+</section>
+<section aria-label="Запис" class="cta" data-lido-fade="">
+<div class="wrap">
+<h2>Перше тренування — пробне. Приходьте познайомитися із залом.</h2>
+<div class="cta-actions">
+<a class="btn btn-primary" href="tel:+380685380506">Записатися на тренування</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<a class="brand" href="#top">Фітнес-клуб для жінок LadyFit</a>
+<div class="footer-links">
+<span>вулиця Сержанта Жужоми 5, Черкаси</span>
+<a class="ph" href="tel:+380685380506">+380685380506</a>
+<a href="mailto:ladyfit@ukr.net">ladyfit@ukr.net</a>
+</div>
+<div class="footer-note">
+<span>Демо-версія сайту</span>
+<span>Фітнес / спортзал · Черкаси</span>
+</div>
 </div>
 <p class="lido-photo-note">Фото для прикладу — замінимо на ваші</p></footer>
-<nav aria-label="Швидкі дії" class="bar">
-<a class="call" href="tel:+380685380506">📞 Подзвонити</a>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=49.4483788,32.0732742" rel="noopener" target="_blank">📍 Маршрут</a>
+<nav aria-label="Швидкі дії" class="mbar">
+<a class="btn btn-primary" href="tel:+380685380506">Записатися</a>
+<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.4483788,32.0732742" rel="noopener" target="_blank">Маршрут</a>
 </nav>
 <script>
-document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  document.body.classList.remove('no-js');
+  var els = document.querySelectorAll('[data-lido-fade]');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  var chips = document.querySelectorAll('.chip');
+  var rows = document.querySelectorAll('.price-row');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-selected', c === chip ? 'true' : 'false'); });
+      rows.forEach(function(r){ r.hidden = !(f === 'all' || r.getAttribute('data-cat') === f); });
+    });
+  });
+})();
 </script>
-<script id="lido-fit">(function(){function lines(h,s){var lh=parseFloat(getComputedStyle(h).lineHeight);if(!(lh>0))lh=s*1.15;return h.getBoundingClientRect().height/lh}function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';h.style.maxWidth='';var s=parseFloat(getComputedStyle(h).fontSize),s0=s,i=0;function self(){return h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1}function anc(){var m=0;for(var a=h.parentElement,k=0;a&&a!==document.body&&k<4;a=a.parentElement,k++){m=Math.max(m,a.getBoundingClientRect().right-w)}return m}var rp=(h.scrollWidth-h.clientWidth)/s,pin=h.getBoundingClientRect().right<=w+1;while(i<40&&s>16&&self()){var ps=s;s*=0.93;h.style.fontSize=s+'px';i++;var rn=(h.scrollWidth-h.clientWidth)/s,inn=h.getBoundingClientRect().right<=w+1;if(inn&&rn>rp*0.97){if(pin){s=ps;h.style.fontSize=s===s0?'':s+'px'}break}rp=rn;pin=inn}var o=anc();while(i<40&&s>16&&o>1){var p=s;s*=0.93;h.style.fontSize=s+'px';var o2=anc();if(!(o2<o-0.5)){s=p;h.style.fontSize=s===s0?'':s+'px';break}o=o2;i++}var n=lines(h,s);if(n>4.3){h.style.maxWidth='none';if(self()||!(lines(h,s)<n-0.5))h.style.maxWidth=''}var s1=s,n1=lines(h,s);i=0;while(i<16&&s>22&&s>s0*0.5&&lines(h,s)>4.3){s*=0.93;h.style.fontSize=s+'px';i++}if(i&&!(lines(h,s)<n1-0.5)){s=s1;h.style.fontSize=s1===s0?'':s1+'px'}});document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.style.fontSize='';var s=parseFloat(getComputedStyle(a).fontSize),i=0;if(!(s>22))return;function out(){var r=a.getBoundingClientRect(),p=a.parentElement?a.parentElement.getBoundingClientRect():r;return a.scrollWidth>a.clientWidth+1||r.right>Math.min(w,p.right)+1}while(i<30&&s>18&&out()){s*=0.94;a.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="styles/">Інші стилі (3) →</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;var t=b&&(b.textContent||'').toLowerCase();return !!t&&(t.indexOf('демо-верс')>-1||t.indexOf('demo website')>-1||t.indexOf('demo site')>-1||t.indexOf('demo version')>-1)}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
+<script id="lido-fit">(function(){function lines(h,s){var lh=parseFloat(getComputedStyle(h).lineHeight);if(!(lh>0))lh=s*1.15;return h.getBoundingClientRect().height/lh}function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';h.style.maxWidth='';var s=parseFloat(getComputedStyle(h).fontSize),s0=s,i=0;function self(){return h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1}function anc(){var m=0;for(var a=h.parentElement,k=0;a&&a!==document.body&&k<4;a=a.parentElement,k++){m=Math.max(m,a.getBoundingClientRect().right-w)}return m}var rp=(h.scrollWidth-h.clientWidth)/s,pin=h.getBoundingClientRect().right<=w+1;while(i<40&&s>16&&self()){var ps=s;s*=0.93;h.style.fontSize=s+'px';i++;var rn=(h.scrollWidth-h.clientWidth)/s,inn=h.getBoundingClientRect().right<=w+1;if(inn&&rn>rp*0.97){if(pin){s=ps;h.style.fontSize=s===s0?'':s+'px'}break}rp=rn;pin=inn}var o=anc();while(i<40&&s>16&&o>1){var p=s;s*=0.93;h.style.fontSize=s+'px';var o2=anc();if(!(o2<o-0.5)){s=p;h.style.fontSize=s===s0?'':s+'px';break}o=o2;i++}var n=lines(h,s);if(n>4.3){h.style.maxWidth='none';if(self()||!(lines(h,s)<n-0.5))h.style.maxWidth=''}var s1=s,n1=lines(h,s);i=0;while(i<16&&s>22&&s>s0*0.5&&lines(h,s)>4.3){s*=0.93;h.style.fontSize=s+'px';i++}if(i&&!(lines(h,s)<n1-0.5)){s=s1;h.style.fontSize=s1===s0?'':s1+'px'}});document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.style.fontSize='';var s=parseFloat(getComputedStyle(a).fontSize),i=0;if(!(s>22))return;function out(){var r=a.getBoundingClientRect(),p=a.parentElement?a.parentElement.getBoundingClientRect():r;return a.scrollWidth>a.clientWidth+1||r.right>Math.min(w,p.right)+1}while(i<30&&s>18&&out()){s*=0.94;a.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="styles/">Інші стилі (1) →</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;var t=b&&(b.textContent||'').toLowerCase();return !!t&&(t.indexOf('демо-верс')>-1||t.indexOf('demo website')>-1||t.indexOf('demo site')>-1||t.indexOf('demo version')>-1)}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
 </html>

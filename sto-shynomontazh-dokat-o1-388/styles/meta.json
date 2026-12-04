@@ -1,19 +1,19 @@
 {
- "current": "sto-harazh|",
+ "current": "sto-suchasnyi|bright_young",
  "items": [
   {
    "n": 1,
-   "slug": "avtopylot-avto",
-   "palette": "",
-   "name": "Класичний",
-   "who": "спокійна перевірена класика"
+   "slug": "sto-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
   },
   {
    "n": 2,
-   "slug": "sto-harazh",
-   "palette": "premium_dark",
-   "name": "Темна елегантність",
-   "who": "для вечірніх і преміальних місць"
+   "slug": "sto-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
   }
  ],
  "protect": "e7d52b2f53"
