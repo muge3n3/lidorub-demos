@@ -1,19 +1,20 @@
 {
- "current": "vetklinika-hruminh-turbota|scandi_light",
+ "current": "hrumynh-vetklinika-suchasnyi|medical_clean",
  "items": [
   {
    "n": 1,
-   "slug": "vetklinika-hruminh-turbota",
-   "palette": "medical_clean",
-   "name": "Чистий і надійний",
-   "who": "коли головне — довіра й спокій"
+   "slug": "hrumynh-vetklinika-suchasnyi",
+   "palette": "mint_fresh",
+   "name": "Свіжа м'ята",
+   "who": "свіжо, чисто, легко"
   },
   {
    "n": 2,
-   "slug": "vetklinika-hruminh-turbota",
+   "slug": "hrumynh-vetklinika-suchasnyi",
    "palette": "sunny_pop",
    "name": "Сонячний настрій",
    "who": "тепло, яскраво, з усмішкою"
   }
- ]
+ ],
+ "protect": "95e853a192"
 }
