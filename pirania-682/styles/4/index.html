@@ -242,12 +242,15 @@ footer b{color:var(--text);font-family:var(--font-head)}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#140b0d;--surface:#221317;--text:#f6ece6;--muted:#c4aba3;--accent:#d08b5b;--on-accent:#1a0e0a;--font-head:'Cormorant Garamond', Georgia, serif;--font-body:'Manrope', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
 @media (max-width:440px){nav.bar a,nav.mbar a,div.mbar a,nav[aria-label="Швидкі дії"] a{min-width:0;padding-left:4px;padding-right:4px;
  font-size:clamp(12px,3.6vw,15px);letter-spacing:0;white-space:nowrap}}
-.lido-sample{border-bottom:1px dotted currentColor;opacity:.92}
+html,body{overflow-x:clip}
+.lido-sample{border-bottom:1px dotted currentColor;opacity:.92;white-space:normal;overflow-wrap:break-word}
+:has(>.lido-sample){white-space:normal!important}
 .lido-tag{display:inline-block;vertical-align:middle;margin-left:.5em;padding:.15em .55em;border-radius:999px;
  border:1px dashed currentColor;font:600 11px/1.3 system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
 .lido-sample-row{outline:1px dashed color-mix(in srgb,currentColor 35%,transparent);outline-offset:4px;border-radius:4px}
-.lido-ph{padding:0!important;overflow:hidden;position:relative;min-height:240px}
+.lido-ph{padding:0!important;overflow:hidden;position:relative;min-height:240px;min-width:0}
+.lido-ph.lido-sized{min-height:0}
 .lido-ph>picture,.lido-ph>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .lido-about{margin:0 auto 32px;max-width:1120px;border-radius:14px;overflow:hidden;aspect-ratio:16/7}
 .lido-about picture,.lido-about img{display:block;width:100%;height:100%;object-fit:cover}
@@ -265,7 +268,7 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
-[data-lido-hero]{background-image:linear-gradient(180deg,rgba(11,10,20,0.74),rgba(11,10,20,0.88)),url('../../assets/stock/89fe41a611-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(11,10,20,0.74),rgba(11,10,20,0.88)),url('../../assets/stock/89fe41a611-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="0a77fc2d89" name="lido-protect"/></head>
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(11,10,20,0.74),rgba(11,10,20,0.88)),url('../../assets/stock/89fe41a611-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(11,10,20,0.74),rgba(11,10,20,0.88)),url('../../assets/stock/89fe41a611-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="5440fb70d7" name="lido-protect"/></head>
 <body>
 <div class="demo">Демо-версія сайту</div>
 <header class="hero" data-lido-hero="" id="top">
@@ -282,18 +285,23 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
 </header>
 <div aria-label="Сьогодні ввечері:" class="ticker">
 <span class="ticker-label">Сьогодні ввечері</span>
-
+<div aria-hidden="true" class="ticker-track">
+<span>Сьогодні ввечері <i>✦</i><i>✦</i> Піранья <i>✦</i><i>✦</i></span>
+<span>Сьогодні ввечері <i>✦</i><i>✦</i> Піранья <i>✦</i><i>✦</i></span>
+<span>Сьогодні ввечері <i>✦</i><i>✦</i> Піранья <i>✦</i><i>✦</i></span>
+<span>Сьогодні ввечері <i>✦</i><i>✦</i> Піранья <i>✦</i><i>✦</i></span>
+</div>
 </div>
 <section class="alt" id="menu">
 <div class="wrap reveal">
 <span class="kicker">Що наливаємо</span>
 <h2>Барна карта<span class="lido-tag">приклад наповнення</span></h2>
-<p class="sub"><span class="lido-sample">Тут буде ваше меню — додамо разом</span><span class="lido-tag">приклад</span> — тут буде коротко про коктейлі, пиво та закуски.</p>
-<div class="menu-ph"><span class="lido-sample">Короткий опис — уточнимо</span></div>
+<p class="sub">Тут буде коротко про коктейлі, пиво та закуски.</p>
+<div class="menu-ph"><span class="lido-sample">Тут буде ваше меню — додамо разом</span><span class="lido-tag">приклад</span></div>
 <div class="grid">
-<article class="card lido-sample-row"><h3><span class="lido-sample">Розділ меню</span></h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></article>
-<article class="card lido-sample-row"><h3><span class="lido-sample">Розділ меню</span></h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></article>
-<article class="card lido-sample-row"><h3><span class="lido-sample">Розділ меню</span></h3><p><span class="lido-sample">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></article>
+<article class="card lido-sample-row"><h3><span class="lido-sample">Розділ меню</span></h3><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></article>
+<article class="card lido-sample-row"><h3><span class="lido-sample">Розділ меню</span></h3><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></article>
+<article class="card lido-sample-row"><h3><span class="lido-sample">Розділ меню</span></h3><p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p><span class="price"><span class="lido-sample">ціна — уточнимо</span></span></article>
 
 
 
@@ -318,7 +326,7 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
 <div class="book">
 <span class="kicker">Бронювання</span>
 <h2>Забронюйте столик</h2>
-<p>Подзвоніть нам — підберемо місце на вечір. <span class="lido-sample">Умови бронювання — уточнимо</span></p>
+<p>Подзвоніть нам — підберемо місце на вечір. </p>
 <div class="hours"><small>Години роботи</small>Пн–Нд 11:00–02:00</div>
 <div><a class="btn btn-main" href="tel:+380997341504">Зателефонувати +380997341504</a></div>
 </div>
@@ -354,5 +362,5 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
 <a class="b1" href="tel:+380997341504">Бронь</a>
 <a class="b2" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4426864,30.497781" rel="noopener" target="_blank">Маршрут</a>
 </nav>
-<script id="lido-fit">(function(){function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize),i=0;while(i<40&&s>16&&(h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1)){s*=0.93;h.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="../">← Усі стилі</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;return b&&(b.textContent||'').toLowerCase().indexOf('демо-верс')>-1}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
+<script id="lido-fit">(function(){function lines(h,s){var lh=parseFloat(getComputedStyle(h).lineHeight);if(!(lh>0))lh=s*1.15;return h.getBoundingClientRect().height/lh}function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';h.style.maxWidth='';var s=parseFloat(getComputedStyle(h).fontSize),s0=s,i=0;function self(){return h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1}function anc(){var m=0;for(var a=h.parentElement,k=0;a&&a!==document.body&&k<4;a=a.parentElement,k++){m=Math.max(m,a.getBoundingClientRect().right-w)}return m}var rp=(h.scrollWidth-h.clientWidth)/s,pin=h.getBoundingClientRect().right<=w+1;while(i<40&&s>16&&self()){var ps=s;s*=0.93;h.style.fontSize=s+'px';i++;var rn=(h.scrollWidth-h.clientWidth)/s,inn=h.getBoundingClientRect().right<=w+1;if(inn&&rn>rp*0.97){if(pin){s=ps;h.style.fontSize=s===s0?'':s+'px'}break}rp=rn;pin=inn}var o=anc();while(i<40&&s>16&&o>1){var p=s;s*=0.93;h.style.fontSize=s+'px';var o2=anc();if(!(o2<o-0.5)){s=p;h.style.fontSize=s===s0?'':s+'px';break}o=o2;i++}var n=lines(h,s);if(n>4.3){h.style.maxWidth='none';if(self()||!(lines(h,s)<n-0.5))h.style.maxWidth=''}var s1=s,n1=lines(h,s);i=0;while(i<16&&s>22&&s>s0*0.5&&lines(h,s)>4.3){s*=0.93;h.style.fontSize=s+'px';i++}if(i&&!(lines(h,s)<n1-0.5)){s=s1;h.style.fontSize=s1===s0?'':s1+'px'}});document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.style.fontSize='';var s=parseFloat(getComputedStyle(a).fontSize),i=0;if(!(s>22))return;function out(){var r=a.getBoundingClientRect(),p=a.parentElement?a.parentElement.getBoundingClientRect():r;return a.scrollWidth>a.clientWidth+1||r.right>Math.min(w,p.right)+1}while(i<30&&s>18&&out()){s*=0.94;a.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="../">← Усі стилі</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;var t=b&&(b.textContent||'').toLowerCase();return !!t&&(t.indexOf('демо-верс')>-1||t.indexOf('demo website')>-1||t.indexOf('demo site')>-1||t.indexOf('demo version')>-1)}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
 </html>
