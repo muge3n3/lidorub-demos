@@ -1,19 +1,19 @@
 {
- "current": "vetklinika-hruminh-turbota|sunny_pop",
+ "current": "hrumynh-vetklinika-suchasnyi|sunny_pop",
  "items": [
   {
    "n": 1,
-   "slug": "vetklinika-hruminh-turbota",
-   "palette": "medical_clean",
-   "name": "Чистий і надійний",
-   "who": "коли головне — довіра й спокій"
+   "slug": "hrumynh-vetklinika-suchasnyi",
+   "palette": "mint_fresh",
+   "name": "Свіжа м'ята",
+   "who": "свіжо, чисто, легко"
   },
   {
    "n": 2,
-   "slug": "vetklinika-hruminh-turbota",
-   "palette": "scandi_light",
-   "name": "Скандинавський світлий",
-   "who": "м'які природні тони, спокійно й тепло"
+   "slug": "hrumynh-vetklinika-suchasnyi",
+   "palette": "medical_clean",
+   "name": "Чистий і надійний",
+   "who": "коли головне — довіра й спокій"
   }
  ],
  "protect": "c2b44bb169"

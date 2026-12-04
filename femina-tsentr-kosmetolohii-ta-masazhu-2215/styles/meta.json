@@ -1,33 +1,33 @@
 {
- "current": "salon-krasy-liuks|minimal",
+ "current": "salon-krasy-suchasnyi|",
  "items": [
   {
    "n": 1,
-   "slug": "mynymal-salon-krasy",
-   "palette": "",
-   "name": "Сучасний мінімал",
-   "who": "коли хочеться чисто, світло й без зайвого"
-  },
-  {
-   "n": 2,
-   "slug": "salon-krasy-liuks",
+   "slug": "salon-krasy-suchasnyi",
    "palette": "editorial",
    "name": "Журнальний",
    "who": "стильно, з великими заголовками та фото"
   },
   {
-   "n": 3,
-   "slug": "salon-krasy-liuks",
+   "n": 2,
+   "slug": "salon-krasy-suchasnyi",
    "palette": "scandi_light",
    "name": "Скандинавський світлий",
    "who": "м'які природні тони, спокійно й тепло"
   },
   {
-   "n": 4,
-   "slug": "manikiur-nizhnist",
-   "palette": "",
+   "n": 3,
+   "slug": "salon-krasy-suchasnyi",
+   "palette": "rose_soft",
    "name": "Ніжна троянда",
    "who": "м'яко й жіночно — для краси та догляду"
+  },
+  {
+   "n": 4,
+   "slug": "manikiur-nizhnist",
+   "palette": "minimal",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
   }
  ],
  "protect": "cacef86660"

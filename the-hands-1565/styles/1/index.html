@@ -3,232 +3,383 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>The Hands — Массаж / SPA, Київ</title>
-<meta content="The Hands — масаж і SPA Івана Франка 4, Київ. Запис за телефоном." name="description"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>The Hands — масаж і SPA, Київ</title>
+<meta content="The Hands — масаж і SPA. Київ, вулиця Івана Франка 4. Запис за телефоном +380635650583." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet"/>
 <style>
-:root{
-  --bg:#0f1a15;
-  --surface:#18271f;
-  --text:#f1ede0;
-  --muted:#b2b8a6;
-  --accent:#e9c46a;
-  --on-accent:#1a1608;
-  --line:color-mix(in srgb, var(--text) 14%, transparent);
-  --font-head:"Fraunces", Georgia, "Times New Roman", serif;
-  --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --maxw:1120px;
-  --pad:clamp(72px,10vw,128px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--font-body);font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-/* demo badge */
-.demo{
-  background:var(--surface);color:var(--muted);
-  text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  padding:8px 12px;border-bottom:1px solid var(--line);
-}
-
-/* buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:15px 30px;border-radius:999px;text-decoration:none;
-  font-family:var(--font-body);font-weight:600;font-size:16px;
-  border:1px solid transparent;cursor:pointer;
-  transition:transform .35s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease;
-}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb, var(--accent) 28%, transparent)}
-.btn-ghost{border-color:color-mix(in srgb, var(--text) 30%, transparent);color:var(--text);background:transparent}
-.btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}
-
-/* hero */
-.hero{
-  position:relative;overflow:hidden;
-  min-height:calc(100vh - 34px);min-height:calc(100svh - 34px);
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
-    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--surface) 70%, var(--bg)));
-}
-.breath{
-  position:absolute;left:50%;top:50%;
-  width:min(78vw,620px);aspect-ratio:1;margin:calc(min(78vw,620px) / -2) 0 0 calc(min(78vw,620px) / -2);
-  border-radius:50%;pointer-events:none;
-  border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  background:radial-gradient(circle, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%);
-  animation:breathe 9s ease-in-out infinite;
-}
-.breath.b2{transform:scale(1.35);border-color:color-mix(in srgb, var(--text) 14%, transparent);background:none;animation:breathe2 9s ease-in-out infinite}
-.breath.b3{transform:scale(1.8);border-color:color-mix(in srgb, var(--text) 8%, transparent);background:none;animation:breathe2 9s ease-in-out infinite .6s}
-@keyframes breathe{0%,100%{transform:scale(.82);opacity:.7}50%{transform:scale(1.04);opacity:1}}
-@keyframes breathe2{0%,100%{transform:scale(1.2);opacity:.5}50%{transform:scale(1.45);opacity:1}}
-.leaf-bg{position:absolute;color:var(--accent);opacity:.28;pointer-events:none}
-.leaf-bg.l1{left:-30px;bottom:-20px;width:min(46vw,340px);transform:rotate(8deg)}
-.leaf-bg.l2{right:-30px;top:30px;width:min(40vw,300px);transform:rotate(190deg);opacity:.2}
-.hero-inner{position:relative;z-index:2;padding:72px 24px;max-width:780px}
-.eyebrow{
-  font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:600;
-}
-.brand-name{
-  font-family:var(--font-head);font-weight:300;
-  font-size:clamp(56px,13vw,128px);line-height:1;letter-spacing:-.02em;margin:22px 0 22px;
-  font-variation-settings:"opsz" 144;
-}
-.brand-name::first-letter{color:var(--accent);font-weight:400}
-.hero p.lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:520px;margin:0 auto 38px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.hero-meta{margin-top:34px;color:var(--muted);font-size:14px}
-
-/* sections */
-section.sec{padding:var(--pad) 0;position:relative}
-.alt{background:var(--surface)}
-.sec-head{max-width:640px;margin-bottom:56px}
-.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;display:block;margin-bottom:14px}
-h2{font-family:var(--font-head);font-weight:300;font-size:clamp(34px,5vw,54px);line-height:1.1;letter-spacing:-.01em}
-.sec-head p{color:var(--muted);margin-top:16px}
-.ph{color:var(--accent);font-weight:500}
-
-/* cards */
-.cards{display:grid;gap:22px;grid-template-columns:1fr}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px 30px;
-  transition:transform .4s ease, border-color .4s ease, background .4s ease;
-}
-.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb, var(--accent) 50%, transparent);background:color-mix(in srgb, var(--accent) 5%, var(--surface))}
-.card svg{width:44px;height:44px;color:var(--accent);margin-bottom:22px}
-.card h3{font-family:var(--font-head);font-weight:400;font-size:24px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:15.5px}
-.services-note{
-  margin-top:28px;border:1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
-  border-radius:24px;padding:26px;text-align:center;font-size:20px;
-  font-family:var(--font-head);color:var(--accent);font-weight:300;
-}
-.masters{margin-top:64px;display:grid;gap:22px;grid-template-columns:1fr}
-.masters .box{border:1px solid var(--line);border-radius:28px;padding:30px;background:color-mix(in srgb, var(--surface) 60%, var(--bg))}
-.masters h3{font-family:var(--font-head);font-weight:400;font-size:22px;margin-bottom:10px}
-.masters p{color:var(--muted)}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.photos span{
-  aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--text) 5%, transparent));
-  border:1px solid var(--line);
-}
-
-/* steps */
-.steps{display:grid;gap:40px;grid-template-columns:1fr;counter-reset:s}
-.step{text-align:center;position:relative;padding:0 8px}
-.step .circle{
-  width:112px;height:112px;border-radius:50%;margin:0 auto 24px;
-  border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-head);font-weight:300;font-size:44px;color:var(--accent);
-  background:radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
-}
-.step h3{font-family:var(--font-head);font-weight:400;font-size:24px;margin-bottom:8px}
-.step p{color:var(--muted);max-width:300px;margin:0 auto}
-
-/* gift */
-.gift{
-  position:relative;overflow:hidden;text-align:center;
-  border:1px solid var(--line);border-radius:40px;padding:clamp(48px,8vw,88px) 24px;
-  background:
-    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
-    var(--bg);
-}
-.gift .leaf-bg{opacity:.18}
-.gift .leaf-bg.g1{left:-20px;top:-10px;width:200px;transform:rotate(100deg)}
-.gift .leaf-bg.g2{right:-20px;bottom:-20px;width:220px;transform:rotate(-80deg)}
-.gift-in{position:relative;z-index:1;max-width:560px;margin:0 auto}
-.gift p{color:var(--muted);margin:18px 0 30px}
-
-/* booking */
-.book{display:grid;gap:36px;grid-template-columns:1fr;align-items:center}
-.book-box{
-  background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:40px 32px;text-align:center;
-}
-.book .alt-bg{}
-.phone-big{display:block;font-family:var(--font-head);font-weight:300;font-size:clamp(30px,6vw,44px);text-decoration:none;margin:8px 0 24px;color:var(--text)}
-.phone-big:hover{color:var(--accent)}
-.hours{color:var(--muted);font-size:15px;margin-top:18px}
-.hours b{color:var(--text);font-weight:600}
-
-/* faq */
-.faq{max-width:760px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{
-  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding:20px 0;font-family:var(--font-head);font-size:21px;font-weight:400;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:28px;font-weight:300;transition:transform .3s ease}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);padding:0 0 22px;max-width:620px}
-
-/* contacts */
-.contacts{display:grid;gap:36px;grid-template-columns:1fr}
-.c-list{list-style:none;display:grid;gap:22px;margin:28px 0 32px}
-.c-list li small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
-.c-list a{text-decoration:none}
-.c-list a:hover{color:var(--accent)}
-.mapbox{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.mapbox iframe{display:block}
-
-footer{background:var(--surface);border-top:1px solid var(--line);padding:48px 0;text-align:center;color:var(--muted);font-size:14.5px}
-footer .f-name{font-family:var(--font-head);font-weight:300;font-size:28px;color:var(--text);margin-bottom:8px}
-footer .leafline{width:64px;margin:0 auto 18px;color:var(--accent);display:block}
-
-/* sticky bar */
-.bar{display:none}
-
-/* reveal */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease, transform 1s ease}
-.js .reveal.in{opacity:1;transform:none}
-
-@media (min-width:700px){
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .masters{grid-template-columns:repeat(2,1fr)}
-}
-@media (min-width:960px){
-  .cards{grid-template-columns:repeat(4,1fr)}
-  .book{grid-template-columns:1.1fr 1fr;gap:64px}
-  .book-box{text-align:left}
-  .contacts{grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
-}
-@media (max-width:768px){
-  body{padding-bottom:88px;font-size:16.5px}
-  .bar{
-    display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
-    padding:12px 14px calc(12px + env(safe-area-inset-bottom));
-    background:color-mix(in srgb, var(--bg) 94%, transparent);
-    border-top:1px solid var(--line);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  :root{
+    --bg:#f6f3ee;
+    --surface:#fffdf9;
+    --text:#2b2a26;
+    --muted:#6a675e;
+    --accent:#506a40;
+    --on-accent:#ffffff;
+    --line:color-mix(in srgb, var(--text) 14%, transparent);
+    --font-head:"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-body:"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --r-lg:20px;
+    --r-md:16px;
+    --r-sm:14px;
+    --wrap:1200px;
+    --gutter:20px;
+    --shadow:0 1px 2px color-mix(in srgb, var(--text) 5%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--text) 12%, transparent);
   }
-  .bar .btn{flex:1;padding:14px 10px}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .reveal{opacity:1;transform:none}
-  .breath{transform:scale(.95)}
-  .breath.b2{transform:scale(1.35)}
-  .breath.b3{transform:scale(1.8)}
-}
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  @media (min-width:769px){ body{padding-bottom:0;font-size:17px} }
+  h1,h2,h3{font-family:var(--font-head);margin:0;color:inherit}
+  h2{font-size:clamp(28px, 4.5vw, 48px);line-height:1.08;letter-spacing:-0.02em;font-weight:600}
+  h3{font-size:20px;line-height:1.25;letter-spacing:-0.01em;font-weight:600}
+  p{margin:0;max-width:60ch}
+  a{color:inherit}
+  svg{flex-shrink:0}
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+  @media (min-width:769px){ :root{--gutter:32px} }
+  .ph{color:var(--muted)}
+
+  /* Демо-плашка */
+  .demo{
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.4;
+    text-align:center;
+    padding:6px var(--gutter);
+  }
+
+  /* Кнопки */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:48px;padding:0 22px;
+    border-radius:999px;border:1px solid transparent;
+    font-family:var(--font-body);font-size:16px;font-weight:600;line-height:1;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:color-mix(in srgb, var(--accent) 86%, var(--text))}
+  .btn-line{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--text)}
+  .btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+
+  /* Шапка */
+  .header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .logo{font-family:var(--font-head);font-weight:700;font-size:19px;letter-spacing:-0.02em;text-decoration:none;color:var(--text)}
+  .logo::first-letter{color:var(--accent)}
+  .nav{display:none;gap:28px}
+  .nav a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
+  .nav a:hover{color:var(--text)}
+  .header-right{display:flex;align-items:center;gap:28px}
+  @media (min-width:900px){ .nav{display:flex} }
+
+  /* Hero */
+  .hero{
+    position:relative;
+    min-height:86svh;
+    background:var(--text);
+    color:var(--bg);
+    display:flex;align-items:flex-end;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--text) 0%, transparent) 30%, color-mix(in srgb, var(--text) 70%, transparent) 100%),
+      linear-gradient(120deg, color-mix(in srgb, var(--accent) 22%, var(--text)) 0%, var(--text) 60%);
+  }
+  .hero .wrap{width:100%;padding-top:96px;padding-bottom:56px}
+  .hero-kicker{
+    display:flex;align-items:center;gap:10px;
+    font-size:15px;font-weight:500;
+    color:color-mix(in srgb, var(--bg) 75%, transparent);
+    margin-bottom:20px;
+  }
+  .hero-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--bg);opacity:.6}
+  .hero h1{
+    font-size:clamp(44px, 8vw, 96px);
+    line-height:1.0;letter-spacing:-0.03em;font-weight:700;
+    color:var(--bg);
+    max-width:14ch;
+  }
+  .hero-lead{
+    margin-top:22px;font-size:18px;line-height:1.55;
+    color:color-mix(in srgb, var(--bg) 75%, transparent);
+    max-width:46ch;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero .btn-ghost{background:transparent;color:var(--bg);border-color:var(--bg)}
+  .hero .btn-ghost:hover{background:color-mix(in srgb, var(--bg) 12%, transparent)}
+  .hero .btn-primary:focus-visible,.hero .btn-ghost:focus-visible{outline-color:var(--bg)}
+  @media (min-width:769px){ .hero .wrap{padding-bottom:80px} .hero-lead{font-size:19px} }
+
+  /* Інфо-смуга */
+  .info{border-bottom:1px solid var(--line);background:var(--bg)}
+  .info-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr))}
+  .info-item{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:20px 14px 20px 0;
+    text-decoration:none;color:var(--text);
+    min-width:0;
+  }
+  .info-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .info-item:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
+  .info-item svg{color:var(--accent);margin-top:2px}
+  .info-label{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-bottom:4px}
+  .info-value{display:block;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+  a.info-item:hover .info-value{text-decoration:underline;text-underline-offset:3px}
+  @media (min-width:769px){
+    .info-grid{grid-template-columns:repeat(4, minmax(0,1fr))}
+    .info-item{padding:26px 20px}
+    .info-item:first-child{padding-left:0}
+    .info-item:nth-child(n+3){border-top:0}
+    .info-item + .info-item{border-left:1px solid var(--line);padding-left:20px}
+    .info-value{font-size:16px}
+  }
+
+  /* Секції */
+  section.block{padding:72px 0}
+  @media (min-width:769px){ section.block{padding:112px 0} }
+  .sec-head{display:grid;gap:14px;margin-bottom:36px}
+  .sec-head p{color:var(--muted)}
+  @media (min-width:900px){
+    .sec-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:40px;margin-bottom:48px}
+  }
+
+  /* Фото-плейсхолдер */
+  .photo{
+    aspect-ratio:4/3;border-radius:var(--r-sm);
+    display:flex;align-items:flex-end;padding:14px 16px;
+    font-size:14px;font-weight:500;color:var(--muted);
+    background:
+      repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 4%, transparent) 0 1px, transparent 1px 14px),
+      color-mix(in srgb, var(--accent) 9%, var(--bg));
+    border:1px solid var(--line);
+  }
+
+  /* Bento */
+  .bento{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
+    padding:24px;
+    min-width:0;
+  }
+  .card-big{display:flex;flex-direction:column;gap:22px;box-shadow:var(--shadow)}
+  .card-big .photo{flex:1 1 auto;min-height:220px}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:var(--muted);font-size:15px}
+  .meta span{display:inline-flex;align-items:center;gap:6px}
+  .meta svg{color:var(--accent)}
+  .card-type{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+  .card-type .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .price{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+  .tag{
+    display:inline-flex;align-self:flex-start;align-items:center;
+    font-size:13px;font-weight:600;line-height:1;
+    padding:7px 11px;border-radius:999px;
+    background:color-mix(in srgb, var(--accent) 12%, var(--surface));
+    color:var(--text);
+  }
+  .card-list h3{margin-bottom:16px}
+  @media (min-width:769px){
+    .bento{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .card-big{grid-row:span 2}
+    .card-list{grid-column:1 / -1}
+  }
+  @media (min-width:1024px){
+    .bento{grid-template-columns:repeat(3, minmax(0,1fr));gap:16px}
+    .card-big{grid-column:1 / 2;grid-row:1 / 3}
+    .card-list{grid-column:2 / 4}
+    .card{padding:28px}
+  }
+
+  /* Чипси + прайс */
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;
+    margin:0 -24px 8px;padding:2px 24px 10px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;scroll-snap-align:start;
+    min-height:40px;padding:0 16px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--text);
+    font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;
+    transition:background-color .2s, border-color .2s, color .2s;
+  }
+  .chip:hover{border-color:var(--text)}
+  .chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .price-list{list-style:none;margin:0;padding:0}
+  .price-row{
+    display:flex;align-items:baseline;gap:12px;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .price-row:last-child{border-bottom:0}
+  .price-row .name{min-width:0;font-weight:500;overflow-wrap:anywhere}
+  .price-row .name small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+  .price-row .fill{flex:1 1 24px;border-bottom:1px solid var(--line);transform:translateY(-5px);min-width:16px}
+  .price-row .val{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  [role="tabpanel"][hidden]{display:none}
+  @media (min-width:1024px){ .chips{margin:0 -28px 8px;padding:2px 28px 10px} }
+
+  /* Сертифікат */
+  .gift{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:32px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:28px;
+  }
+  .gift-text{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+  .gift-text p{color:var(--muted)}
+  .gift-card{
+    aspect-ratio:1.6/1;border-radius:var(--r-md);
+    background:var(--accent);color:var(--on-accent);
+    padding:24px;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:var(--shadow);
+    max-width:460px;width:100%;
+  }
+  .gift-card .g-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--on-accent)}
+  .gift-card .g-name{font-family:var(--font-head);font-size:clamp(26px, 4vw, 36px);font-weight:700;letter-spacing:-0.02em;line-height:1}
+  .gift-card .g-sum{font-size:15px;color:var(--on-accent);font-variant-numeric:tabular-nums}
+  @media (min-width:900px){
+    .gift{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:48px;gap:48px}
+    .gift-card{justify-self:end}
+  }
+
+  /* Кроки */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+  .step{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 16px}
+  .step-n{font-size:15px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:3px}
+  .step p{color:var(--muted);margin-top:6px}
+  @media (min-width:900px){
+    .steps{grid-template-columns:repeat(3, minmax(0,1fr));border-top:0}
+    .step{grid-template-columns:minmax(0,1fr);border-bottom:0;border-top:1px solid var(--line);padding:28px 32px 0 0}
+    .step + .step{padding-left:0}
+  }
+
+  /* Майстри / галерея */
+  .team{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+  .team-head{display:flex;flex-direction:column;gap:10px}
+  .team-head p{color:var(--muted)}
+  .gallery{
+    display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;
+    overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;
+    scrollbar-width:none;
+  }
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery .photo{scroll-snap-align:start}
+  @media (min-width:769px){
+    .gallery{
+      grid-auto-flow:row;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto;
+      overflow:visible;margin:0;padding:0;
+    }
+    .gallery .photo:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+  }
+
+  /* Як знайти */
+  .find{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:320px}
+  .map iframe{display:block}
+  .contact-card{display:flex;flex-direction:column;gap:0}
+  .c-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .c-row:first-child{padding-top:0}
+  .c-row svg{color:var(--accent);margin-top:2px}
+  .c-row .lbl{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-bottom:2px}
+  .c-row .val{display:block;font-weight:600;overflow-wrap:anywhere}
+  .c-row a{text-decoration:none}
+  .c-row a:hover{text-decoration:underline;text-underline-offset:3px}
+  .c-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .c-actions .btn{flex:1 1 160px}
+  @media (min-width:900px){
+    .find{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+    .map,.map iframe{height:100% !important;min-height:420px}
+  }
+
+  /* FAQ */
+  .faq{border-top:1px solid var(--line);max-width:860px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:22px 0;font-size:18px;font-weight:600;letter-spacing:-0.01em;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+  .plus{
+    position:relative;width:32px;height:32px;border-radius:50%;
+    border:1px solid var(--line);flex-shrink:0;
+    transition:transform .3s ease, background-color .2s;
+  }
+  .plus::before,.plus::after{
+    content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--text);
+    transform:translate(-50%,-50%);
+  }
+  .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .faq details[open] .plus{transform:rotate(45deg);background:color-mix(in srgb, var(--accent) 10%, transparent)}
+  .faq details p{color:var(--muted);padding:0 52px 24px 0}
+
+  /* Футер */
+  .footer{border-top:1px solid var(--line);padding:40px 0 32px;font-size:15px}
+  .footer .wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  .footer .f-name{font-family:var(--font-head);font-weight:700;font-size:20px;letter-spacing:-0.02em}
+  .footer .f-meta{display:flex;flex-wrap:wrap;gap:6px 24px;color:var(--muted)}
+  .footer a{text-decoration:none}
+  .footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+  .footer .f-demo{color:var(--muted);font-size:13px}
+  @media (min-width:769px){
+    .footer .wrap{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px}
+  }
+
+  /* Нижня панель (телефон) */
+  .mbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;
+    padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+  }
+  .mbar .btn{width:100%;min-height:48px;padding:0 12px}
+  @media (min-width:769px){ .mbar{display:none} }
+
+  /* Поява */
+  .js [data-lido-fade]{opacity:0;transform:translateY(12px);transition:opacity .4s ease, transform .4s ease}
+  .js [data-lido-fade].is-in{opacity:1;transform:none}
+  .js .hero[data-lido-fade]{transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+    .js [data-lido-fade]{opacity:1 !important;transform:none !important}
+  }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#0e0d0b;--surface:#1a1815;--text:#f3ede2;--muted:#b3a993;--accent:#c9a227;--on-accent:#14110a;--font-head:'Cormorant Garamond', Georgia, serif;--font-body:'Manrope', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><style id="lido-palette">:root{--bg:#ffffff;--surface:#f5f6f8;--text:#111318;--muted:#5b6270;--accent:#2f5bea;--on-accent:#ffffff;--font-head:'Inter', system-ui, -apple-system, sans-serif;--font-body:'Inter', system-ui, -apple-system, sans-serif}</style><meta content="noindex,nofollow" name="robots"/><style id="lido-dress">
 @media (max-width:440px){nav.bar a,nav.mbar a,div.mbar a,nav[aria-label="Швидкі дії"] a{min-width:0;padding-left:4px;padding-right:4px;
  font-size:clamp(12px,3.6vw,15px);letter-spacing:0;white-space:nowrap}}
 html,body{overflow-x:clip}
@@ -257,162 +408,280 @@ h1 .lido-tag,h2 .lido-tag,h3 .lido-tag{font-size:11px;letter-spacing:.06em}
  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .lido-chip{transition:opacity .3s,transform .3s}.lido-chip.wait{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:768px){.lido-chip{bottom:92px;right:12px;font-size:13px;padding:9px 14px}}
-[data-lido-hero]{background-image:linear-gradient(180deg,rgba(15,26,21,0.74),rgba(15,26,21,0.88)),url('../../assets/stock/311181d592-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(15,26,21,0.74),rgba(15,26,21,0.88)),url('../../assets/stock/311181d592-800.jpg')!important}}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="43770a7f4b" name="lido-protect"/></head>
+[data-lido-hero]{background-image:linear-gradient(180deg,rgba(43,42,38,.25) 0%,rgba(43,42,38,.55) 45%,rgba(43,42,38,.9) 100%),url('../../assets/stock/311181d592-1600.jpg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}@media(max-width:700px){[data-lido-hero]{background-image:linear-gradient(180deg,rgba(43,42,38,.25) 0%,rgba(43,42,38,.55) 45%,rgba(43,42,38,.9) 100%),url('../../assets/stock/311181d592-800.jpg')!important}}[data-lido-hero][data-lido-fade]::before,[data-lido-hero][data-lido-fade]::after{background:none!important;background-image:none!important}</style><style id="lido-protect">#lido-demo-badge{position:fixed!important;top:8px;left:8px;z-index:2147483000;display:block!important;padding:3px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:.9}</style><meta content="43770a7f4b" name="lido-protect"/></head>
 <body>
-<script>document.documentElement.classList.add('js');</script>
 <div class="demo">Демо-версія сайту</div>
-<header class="hero" data-lido-hero="" id="top">
-<div aria-hidden="true" class="breath b3"></div>
-<div aria-hidden="true" class="breath b2"></div>
-<div aria-hidden="true" class="breath"></div>
-<svg aria-hidden="true" class="leaf-bg l1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 200 260">
-<path d="M20 250C40 170 70 100 120 20"></path>
-<path d="M44 190c-28-6-40-26-42-48 24 2 40 16 42 48z"></path>
-<path d="M58 150c30-4 46-22 50-46-26 0-46 14-50 46z"></path>
-<path d="M78 110c-24-6-34-24-34-42 20 2 32 14 34 42z"></path>
-<path d="M98 70c22-2 34-16 38-34-20 0-34 10-38 34z"></path>
-</svg>
-<svg aria-hidden="true" class="leaf-bg l2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 200 260">
-<path d="M20 250C40 170 70 100 120 20"></path>
-<path d="M44 190c-28-6-40-26-42-48 24 2 40 16 42 48z"></path>
-<path d="M58 150c30-4 46-22 50-46-26 0-46 14-50 46z"></path>
-<path d="M78 110c-24-6-34-24-34-42 20 2 32 14 34 42z"></path>
-</svg>
-<div class="hero-inner">
-<span class="eyebrow">Массаж / SPA · Київ</span>
-<h1 class="brand-name">The Hands</h1>
-<p class="lead ph"><span class="lido-sample">Тут буде кілька слів про ваш кабінет — напишемо разом</span><span class="lido-tag">приклад</span></p>
-<div class="hero-actions">
-<a class="btn btn-primary" href="tel:+380635650583">Записатися на масаж</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.450509,30.5100318" rel="noopener" target="_blank">Маршрут</a>
+<header class="header">
+<div class="wrap">
+<a class="logo" href="#top">The Hands</a>
+<div class="header-right">
+<nav aria-label="Розділи" class="nav">
+<a href="#massage">Масаж</a>
+<a href="#gift">Сертифікат</a>
+<a href="#visit">Візит</a>
+<a href="#find">Контакти</a>
+</nav>
+<a class="btn btn-primary btn-sm" href="tel:+380635650583">Записатися</a>
 </div>
-<p class="hero-meta">вулиця Івана Франка 4, Київ</p>
 </div>
 </header>
-<main>
-<section class="sec" id="services">
+<main id="top">
+<section class="hero" data-lido-fade="" data-lido-hero="">
 <div class="wrap">
-<div class="sec-head reveal">
-<span class="kicker">Послуги</span>
+<div class="hero-kicker"><span>Масаж / SPA</span><span aria-hidden="true" class="dot"></span><span>Київ</span></div>
+<h1>The Hands</h1>
+<p class="hero-lead"><span class="lido-sample">Тут буде кілька слів про ваш кабінет — напишемо разом</span><span class="lido-tag">приклад</span></p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="tel:+380635650583">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Записатися на масаж
+        </a>
+<a class="btn btn-ghost" href="#massage">Види масажу</a>
+</div>
+</div>
+</section>
+<div class="info">
+<div class="wrap info-grid">
+<div class="info-item">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<span><span class="info-label">Адреса</span><span class="info-value">вулиця Івана Франка 4</span></span>
+</div>
+<div class="info-item">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<span><span class="info-label">Години роботи</span><span class="info-value num">Пн–Нд 09:00–21:00</span></span>
+</div>
+<a class="info-item" href="tel:+380635650583">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<span><span class="info-label">Телефон</span><span class="info-value num">+380635650583</span></span>
+</a>
+<a class="info-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.450509,30.5100318" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+<span><span class="info-label">Як дістатися</span><span class="info-value">Маршрут</span></span>
+</a>
+</div>
+</div>
+<section class="block" data-lido-fade="" id="massage">
+<div class="wrap">
+<div class="sec-head">
 <h2>Види масажу<span class="lido-tag">приклад наповнення</span></h2>
-<p>Тут з’явиться перелік послуг. Поки що — місце для вашого опису.</p>
+<p><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></p>
 </div>
-<div class="cards">
-<article class="card reveal lido-sample-row">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewbox="0 0 48 48"><path d="M8 40C14 24 24 12 40 8c-2 16-14 28-32 32z"></path><path d="M8 40l20-20"></path></svg>
-<h3><span class="lido-sample">Послуга</span></h3>
-<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+<div class="bento">
+<article class="card card-big">
+<div class="photo lido-ph lido-sized"><picture><source srcset="../../assets/stock/bf27ff2e21-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/bf27ff2e21-800.jpg" width="800"/></picture></div>
+<div class="lido-sample-row">
+<span class="tag"><span class="lido-sample">Послуга</span></span>
+<h3 style="margin-top:14px"><span class="lido-sample">Послуга</span></h3>
+<p class="ph" style="margin-top:8px"><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+</div>
+<div class="meta lido-sample-row">
+<span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lido-sample lido-g">Тривалість — уточнимо</span></span>
+<span class="price" style="color:var(--text)"><span class="lido-sample">ціна — уточнимо</span></span>
+</div>
 </article>
-<article class="card reveal lido-sample-row">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewbox="0 0 48 48"><circle cx="24" cy="24" r="16"></circle><circle cx="24" cy="24" r="8"></circle></svg>
+<article class="card card-type">
+<div class="lido-sample-row">
 <h3><span class="lido-sample">Послуга</span></h3>
-<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+<p class="ph" style="margin-top:8px"><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+</div>
+<div class="row lido-sample-row">
+<span class="meta"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lido-sample lido-g">Тривалість — уточнимо</span></span></span>
+<span class="price"><span class="lido-sample">ціна — уточнимо</span></span>
+</div>
 </article>
-<article class="card reveal lido-sample-row">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewbox="0 0 48 48"><path d="M24 42V12"></path><path d="M24 30c-10 0-14-6-14-14 8 0 14 4 14 14z"></path><path d="M24 22c8 0 12-5 12-12-7 0-12 4-12 12z"></path></svg>
+<article class="card card-type">
+<div class="lido-sample-row">
 <h3><span class="lido-sample">Послуга</span></h3>
-<p><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+<p class="ph" style="margin-top:8px"><span class="lido-sample lido-g">Короткий опис — уточнимо</span></p>
+</div>
+<div class="row lido-sample-row">
+<span class="meta"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lido-sample lido-g">Тривалість — уточнимо</span></span></span>
+<span class="price"><span class="lido-sample">ціна — уточнимо</span></span>
+</div>
 </article>
-
+<article class="card card-list">
+<h3>Повний прайс</h3>
+<div aria-label="Категорії послуг" class="chips" role="tablist">
+<button aria-controls="p1" aria-selected="true" class="chip" id="t1" role="tab"><span class="lido-sample">Напрям</span></button>
+<button aria-controls="p2" aria-selected="false" class="chip" id="t2" role="tab" tabindex="-1"><span class="lido-sample">Напрям</span></button>
+<button aria-controls="p3" aria-selected="false" class="chip" id="t3" role="tab" tabindex="-1"><span class="lido-sample">Напрям</span></button>
 </div>
-<div class="services-note reveal"><span class="lido-sample">Тут буде перелік послуг — додамо разом</span><span class="lido-tag">приклад</span></div>
-
-</div>
-</section>
-<section class="sec alt" id="session">
-<div class="wrap">
-<div class="sec-head center reveal">
-<span class="kicker">Сеанс</span>
-<h2>Як проходить сеанс</h2>
-</div>
-<div class="steps">
-<div class="step reveal">
-<div class="circle">1</div>
-<h3>Запис</h3>
-<p>Телефонуєте й обираєте зручний час. Решту ми візьмемо на себе.</p>
-</div>
-<div class="step reveal">
-<div class="circle">2</div>
-<h3>Сеанс</h3>
-<p>Тиша, спокій і увага до вашого тіла. Без поспіху.</p>
-</div>
-<div class="step reveal">
-<div class="circle">3</div>
-<h3>Відпочинок</h3>
-<p>Після сеансу не поспішайте. Дайте собі хвилину, щоб видихнути.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="sec" id="gift">
-<div class="wrap">
-<div class="gift reveal">
-<svg aria-hidden="true" class="leaf-bg g1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 200 260"><path d="M20 250C40 170 70 100 120 20"></path><path d="M44 190c-28-6-40-26-42-48 24 2 40 16 42 48z"></path><path d="M58 150c30-4 46-22 50-46-26 0-46 14-50 46z"></path><path d="M78 110c-24-6-34-24-34-42 20 2 32 14 34 42z"></path></svg>
-<svg aria-hidden="true" class="leaf-bg g2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 200 260"><path d="M20 250C40 170 70 100 120 20"></path><path d="M44 190c-28-6-40-26-42-48 24 2 40 16 42 48z"></path><path d="M58 150c30-4 46-22 50-46-26 0-46 14-50 46z"></path><path d="M78 110c-24-6-34-24-34-42 20 2 32 14 34 42z"></path></svg>
-<div class="gift-in">
-<span class="kicker">Подарунок</span>
-<h2>Сертифікати в подарунок</h2>
-
-<a class="btn btn-ghost" href="tel:+380635650583">Дізнатися за телефоном</a>
-</div>
-</div>
-</div>
-</section>
-<section class="sec alt" id="book">
-<div class="wrap book">
-<div class="reveal">
-<span class="kicker">Запис</span>
-<h2>Запишіться на масаж</h2>
-<p style="color:var(--muted);margin-top:16px;max-width:460px">Найпростіше — зателефонувати. Підкажемо вільний час і відповімо на запитання.</p>
-</div>
-<div class="book-box reveal">
-<span class="kicker">Телефон</span>
-<a class="phone-big" href="tel:+380635650583">+380635650583</a>
-<a class="btn btn-primary" href="tel:+380635650583">Записатися на масаж</a>
-<p class="hours"><b>Години роботи:</b> <span id="hours-a">Пн–Нд 09:00–21:00</span></p>
-</div>
-</div>
-</section>
-
-<section aria-label="Фото" class="lido-gallery" id="gallery"><div class="lido-gwrap"><div class="lido-grid"><figure class="lido-gitem"><picture><source srcset="../../assets/stock/bf27ff2e21-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/bf27ff2e21-800.jpg" width="800"/></picture></figure><figure class="lido-gitem"><picture><source srcset="../../assets/stock/c99395350e-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/c99395350e-800.jpg" width="800"/></picture></figure><figure class="lido-gitem"><picture><source srcset="../../assets/stock/19234f3ec8-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/19234f3ec8-800.jpg" width="800"/></picture></figure><figure class="lido-gitem"><picture><source srcset="../../assets/stock/3fcf18d00a-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/3fcf18d00a-800.jpg" width="800"/></picture></figure></div></div></section><section class="sec alt" id="contacts">
-<div class="wrap contacts">
-<div class="reveal">
-<span class="kicker">Контакти</span>
-<h2>Ми поруч</h2>
-<ul class="c-list">
-<li><small>Адреса</small>вулиця Івана Франка 4, Київ</li>
-<li><small>Телефон</small><a href="tel:+380635650583">+380635650583</a></li>
-<li><small>Години роботи</small><span id="hours-b">Пн–Нд 09:00–21:00</span></li>
+<div aria-labelledby="t1" id="p1" role="tabpanel">
+<ul class="price-list">
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
 </ul>
-<a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.450509,30.5100318" rel="noopener" target="_blank">Маршрут</a>
 </div>
-<div class="mapbox reveal">
+<div aria-labelledby="t2" hidden="" id="p2" role="tabpanel">
+<ul class="price-list">
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
+<div aria-labelledby="t3" hidden="" id="p3" role="tabpanel">
+<ul class="price-list">
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+<li class="price-row lido-sample-row"><span class="name"><span class="lido-sample">Послуга</span><small><span class="lido-sample lido-g">Тривалість — уточнимо</span></small></span><span aria-hidden="true" class="fill"></span><span class="val"><span class="lido-sample">ціна — уточнимо</span></span></li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="block" data-lido-fade="" id="gift" style="padding-top:0">
+<div class="wrap">
+<div class="gift">
+<div class="gift-text">
+
+<p>Час для себе — подарунок, який легко вручити. </p>
+<a class="btn btn-primary" href="tel:+380635650583">Замовити сертифікат</a>
+</div>
+<div aria-hidden="true" class="gift-card">
+<div class="g-top"><span>Сертифікат</span><span>Київ</span></div>
+<div>
+<div class="g-name">The Hands</div>
+<div class="g-sum" style="margin-top:10px"><span class="lido-sample lido-g">Номінал — уточнимо</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="block" data-lido-fade="" id="visit" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<h2>Як проходить візит</h2>
+<p>Три прості кроки — від дзвінка до спокійного вечора.</p>
+</div>
+<ol class="steps">
+<li class="step">
+<span class="step-n">01</span>
+<div>
+<h3>Запис</h3>
+<p>Телефонуйте — разом підберемо вид масажу й зручний час.</p>
+</div>
+</li>
+<li class="step">
+<span class="step-n">02</span>
+<div>
+<h3>Сеанс</h3>
+<p>Приходьте трохи заздалегідь, щоб не поспішати. </p>
+</div>
+</li>
+<li class="step">
+<span class="step-n">03</span>
+<div>
+<h3>Після</h3>
+<p> Наступний візит можна запланувати одразу.</p>
+</div>
+</li>
+</ol>
+<div class="team">
+
+<div aria-label="Фото" class="gallery">
+<div class="photo lido-ph lido-sized"><picture><source srcset="../../assets/stock/c99395350e-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/c99395350e-800.jpg" width="800"/></picture></div>
+<div class="photo lido-ph lido-sized"><picture><source srcset="../../assets/stock/19234f3ec8-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="533" loading="lazy" src="../../assets/stock/19234f3ec8-800.jpg" width="800"/></picture></div>
+<div class="photo lido-ph lido-sized"><picture><source srcset="../../assets/stock/3fcf18d00a-800.webp" type="image/webp"/><img alt="Фото для прикладу" decoding="async" height="534" loading="lazy" src="../../assets/stock/3fcf18d00a-800.jpg" width="800"/></picture></div>
+</div>
+</div>
+</div>
+</section>
+<section class="block" data-lido-fade="" id="find" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<h2>Як знайти</h2>
+<p>Київ, вулиця Івана Франка 4.</p>
+</div>
+<div class="find">
+<div class="map">
 <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.50603%2C50.44801%2C30.51403%2C50.45301&amp;layer=mapnik&amp;marker=50.45051%2C30.51003" style="border:0;width:100%;height:320px" title="Карта"></iframe>
 </div>
+<div class="card contact-card">
+<div class="c-row">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<span><span class="lbl">Адреса</span><span class="val">вулиця Івана Франка 4, Київ</span></span>
+</div>
+<div class="c-row">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<span><span class="lbl">Години роботи</span><span class="val num">Пн–Нд 09:00–21:00</span></span>
+</div>
+<div class="c-row">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<span><span class="lbl">Телефон</span><a class="val num" href="tel:+380635650583">+380635650583</a></span>
+</div>
+<div class="c-actions">
+<a class="btn btn-primary" href="tel:+380635650583">Записатися</a>
+<a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.450509,30.5100318" rel="noopener" target="_blank">Маршрут</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="block" data-lido-fade="" id="faq" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<h2>Часті питання</h2>
+<p>Не знайшли відповідь — просто зателефонуйте.</p>
+</div>
+
 </div>
 </section>
 </main>
-<footer>
+<footer class="footer">
 <div class="wrap">
-<svg aria-hidden="true" class="leafline" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 64 24"><path d="M4 12h56"></path><path d="M32 12c-6-2-8-6-8-10 6 1 8 5 8 10z"></path><path d="M32 12c6 2 8 6 8 10-6-1-8-5-8-10z"></path></svg>
 <div class="f-name">The Hands</div>
-<p>Массаж / SPA · вулиця Івана Франка 4, Київ</p>
-<p style="margin-top:6px"><a href="tel:+380635650583">+380635650583</a></p>
-<p style="margin-top:18px;font-size:13px">Демо-версія сайту · © The Hands</p>
+<div class="f-meta">
+<span>вулиця Івана Франка 4, Київ</span>
+<a class="num" href="tel:+380635650583">+380635650583</a>
+</div>
+<div class="f-demo">Демо-версія сайту</div>
 </div>
 <p class="lido-photo-note">Фото для прикладу — замінимо на ваші</p></footer>
-<nav aria-label="Швидкі дії" class="bar">
-<a class="btn btn-primary" href="tel:+380635650583">Записатися</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.450509,30.5100318" rel="noopener" target="_blank">Маршрут</a>
+<nav aria-label="Швидкі дії" class="mbar">
+<a class="btn btn-primary" href="tel:+380635650583">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    Записатися
+  </a>
+<a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.450509,30.5100318" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+    Маршрут
+  </a>
 </nav>
 <script>
 (function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(en){
-    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
-  },{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('[data-lido-fade]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    root.classList.add('js');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      if (p) p.hidden = !on;
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
+  });
 })();
 </script>
 <script id="lido-fit">(function(){function lines(h,s){var lh=parseFloat(getComputedStyle(h).lineHeight);if(!(lh>0))lh=s*1.15;return h.getBoundingClientRect().height/lh}function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('h1').forEach(function(h){h.style.fontSize='';h.style.maxWidth='';var s=parseFloat(getComputedStyle(h).fontSize),s0=s,i=0;function self(){return h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>w+1}function anc(){var m=0;for(var a=h.parentElement,k=0;a&&a!==document.body&&k<4;a=a.parentElement,k++){m=Math.max(m,a.getBoundingClientRect().right-w)}return m}var rp=(h.scrollWidth-h.clientWidth)/s,pin=h.getBoundingClientRect().right<=w+1;while(i<40&&s>16&&self()){var ps=s;s*=0.93;h.style.fontSize=s+'px';i++;var rn=(h.scrollWidth-h.clientWidth)/s,inn=h.getBoundingClientRect().right<=w+1;if(inn&&rn>rp*0.97){if(pin){s=ps;h.style.fontSize=s===s0?'':s+'px'}break}rp=rn;pin=inn}var o=anc();while(i<40&&s>16&&o>1){var p=s;s*=0.93;h.style.fontSize=s+'px';var o2=anc();if(!(o2<o-0.5)){s=p;h.style.fontSize=s===s0?'':s+'px';break}o=o2;i++}var n=lines(h,s);if(n>4.3){h.style.maxWidth='none';if(self()||!(lines(h,s)<n-0.5))h.style.maxWidth=''}var s1=s,n1=lines(h,s);i=0;while(i<16&&s>22&&s>s0*0.5&&lines(h,s)>4.3){s*=0.93;h.style.fontSize=s+'px';i++}if(i&&!(lines(h,s)<n1-0.5)){s=s1;h.style.fontSize=s1===s0?'':s1+'px'}});document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.style.fontSize='';var s=parseFloat(getComputedStyle(a).fontSize),i=0;if(!(s>22))return;function out(){var r=a.getBoundingClientRect(),p=a.parentElement?a.parentElement.getBoundingClientRect():r;return a.scrollWidth>a.clientWidth+1||r.right>Math.min(w,p.right)+1}while(i<30&&s>18&&out()){s*=0.94;a.style.fontSize=s+'px';i++}})}addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script><a class="lido-chip" href="../">← Усі стилі</a><script id="lido-chip-js">(function(){var c=document.querySelector('.lido-chip');if(!c)return;c.classList.add('wait');function f(){c.classList.toggle('wait',scrollY<innerHeight*.6)}addEventListener('scroll',f,{passive:true});f()})();</script><script id="lido-badge-js">(function(){var T="Демо-версія";function has(){var b=document.body;var t=b&&(b.textContent||'').toLowerCase();return !!t&&(t.indexOf('демо-верс')>-1||t.indexOf('demo website')>-1||t.indexOf('demo site')>-1||t.indexOf('demo version')>-1)}var q=0;function fix(){q=0;var b=document.body;if(!b||has())return;var d=document.createElement('div');d.id='lido-demo-badge';d.setAttribute('role','note');d.textContent=T;b.appendChild(d)}function soon(){if(!q){q=1;setTimeout(fix,300)}}addEventListener('DOMContentLoaded',fix);if(window.MutationObserver)new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></body>
