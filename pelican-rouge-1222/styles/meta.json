@@ -1,33 +1,33 @@
 {
- "current": "kaviarnia-modern-minimal|",
+ "current": "kaviarnia-suchasnyi|editorial",
  "items": [
   {
    "n": 1,
-   "slug": "teplyi-kraft-kafe",
-   "palette": "",
+   "slug": "kaviarnia-suchasnyi",
+   "palette": "warm_craft",
    "name": "Тепла класика",
    "who": "для затишних закладів, де цінують домашню атмосферу"
   },
   {
    "n": 2,
-   "slug": "kaviarnia-modern-minimal",
-   "palette": "editorial",
-   "name": "Журнальний",
-   "who": "стильно, з великими заголовками та фото"
-  },
-  {
-   "n": 3,
-   "slug": "kaviarnia-modern-minimal",
+   "slug": "kaviarnia-suchasnyi",
    "palette": "sunny_pop",
    "name": "Сонячний настрій",
    "who": "тепло, яскраво, з усмішкою"
   },
   {
-   "n": 4,
-   "slug": "bar-kraftovyi-pab",
+   "n": 3,
+   "slug": "bar-suchasnyi-temnyi",
    "palette": "",
    "name": "Лісова ніч",
    "who": "темна зелень і золото — спокійна розкіш"
+  },
+  {
+   "n": 4,
+   "slug": "restoran-suchasnyi",
+   "palette": "",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
   }
  ],
  "protect": "10979a7100"

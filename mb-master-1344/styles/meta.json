@@ -1,19 +1,19 @@
 {
- "current": "avtopylot-avto|",
+ "current": "sto-suchasnyi|sunny_pop",
  "items": [
   {
    "n": 1,
-   "slug": "sto-harazh",
-   "palette": "",
-   "name": "Сталь і вогонь",
-   "who": "строго, впевнено, по-чоловічому"
+   "slug": "sto-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
   },
   {
    "n": 2,
-   "slug": "sto-harazh",
-   "palette": "premium_dark",
-   "name": "Темна елегантність",
-   "who": "для вечірніх і преміальних місць"
+   "slug": "sto-suchasnyi",
+   "palette": "bright_young",
+   "name": "Яскравий і сміливий",
+   "who": "для молодої аудиторії та швидкого сервісу"
   }
  ],
  "protect": "c67cbfc98b"
