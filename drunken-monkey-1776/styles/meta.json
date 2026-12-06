@@ -1,0 +1,34 @@
+{
+ "current": "bar-suchasnyi-temnyi|",
+ "items": [
+  {
+   "n": 1,
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "neon_night",
+   "name": "Неонова ніч",
+   "who": "для барів і нічного життя"
+  },
+  {
+   "n": 2,
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "premium_dark",
+   "name": "Темна елегантність",
+   "who": "для вечірніх і преміальних місць"
+  },
+  {
+   "n": 3,
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "wine_dark",
+   "name": "Винний вечір",
+   "who": "глибокі теплі кольори — для вечері й побачень"
+  },
+  {
+   "n": 4,
+   "slug": "pekarnia-suchasnyi",
+   "palette": "",
+   "name": "Тепла класика",
+   "who": "для затишних закладів, де цінують домашню атмосферу"
+  }
+ ],
+ "protect": "1f4256d0ed"
+}
