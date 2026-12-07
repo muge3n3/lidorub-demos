@@ -1,0 +1,34 @@
+{
+ "current": "fastfud-suchasnyi|",
+ "items": [
+  {
+   "n": 1,
+   "slug": "fastfud-suchasnyi",
+   "palette": "bright_young",
+   "name": "Яскравий і сміливий",
+   "who": "для молодої аудиторії та швидкого сервісу"
+  },
+  {
+   "n": 2,
+   "slug": "fastfud-suchasnyi",
+   "palette": "minimal",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
+  },
+  {
+   "n": 3,
+   "slug": "fastfud-suchasnyi",
+   "palette": "warm_craft",
+   "name": "Тепла класика",
+   "who": "для затишних закладів, де цінують домашню атмосферу"
+  },
+  {
+   "n": 4,
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "neon_night",
+   "name": "Неонова ніч",
+   "who": "для барів і нічного життя"
+  }
+ ],
+ "protect": "ae88c5e7b9"
+}
