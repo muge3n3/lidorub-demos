@@ -1,0 +1,27 @@
+{
+ "current": "sto-suchasnyi|",
+ "items": [
+  {
+   "n": 1,
+   "slug": "sto-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
+  },
+  {
+   "n": 2,
+   "slug": "sto-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
+  },
+  {
+   "n": 3,
+   "slug": "sto-suchasnyi",
+   "palette": "bright_young",
+   "name": "Яскравий і сміливий",
+   "who": "для молодої аудиторії та швидкого сервісу"
+  }
+ ],
+ "protect": "6f8d6353ac"
+}

@@ -1,0 +1,27 @@
+{
+ "current": "stomatolohiia-suchasnyi|",
+ "items": [
+  {
+   "n": 1,
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "minimal",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
+  },
+  {
+   "n": 2,
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
+   "n": 3,
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "mint_fresh",
+   "name": "Свіжа м'ята",
+   "who": "свіжо, чисто, легко"
+  }
+ ],
+ "protect": "61631fc5b3"
+}

@@ -1,0 +1,27 @@
+{
+ "current": "hrumynh-vetklinika-suchasnyi|warm_craft",
+ "items": [
+  {
+   "n": 1,
+   "slug": "hrumynh-vetklinika-suchasnyi",
+   "palette": "mint_fresh",
+   "name": "Свіжа м'ята",
+   "who": "свіжо, чисто, легко"
+  },
+  {
+   "n": 2,
+   "slug": "hrumynh-vetklinika-suchasnyi",
+   "palette": "medical_clean",
+   "name": "Чистий і надійний",
+   "who": "коли головне — довіра й спокій"
+  },
+  {
+   "n": 3,
+   "slug": "hrumynh-vetklinika-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
+  }
+ ],
+ "protect": "6e07b9d44a"
+}
