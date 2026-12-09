@@ -1,0 +1,20 @@
+{
+ "current": "stomatolohiia-suchasnyi|scandi_light",
+ "items": [
+  {
+   "n": 1,
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "minimal",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
+  },
+  {
+   "n": 2,
+   "slug": "stomatolohiia-suchasnyi",
+   "palette": "mint_fresh",
+   "name": "Свіжа м'ята",
+   "who": "свіжо, чисто, легко"
+  }
+ ],
+ "protect": "be5b381001"
+}

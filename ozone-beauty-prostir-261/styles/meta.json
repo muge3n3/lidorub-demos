@@ -1,0 +1,34 @@
+{
+ "current": "barbershop-suchasnyi-temnyi|forest_night",
+ "items": [
+  {
+   "n": 1,
+   "slug": "barbershop-suchasnyi-temnyi",
+   "palette": "steel_dark",
+   "name": "Сталь і вогонь",
+   "who": "строго, впевнено, по-чоловічому"
+  },
+  {
+   "n": 2,
+   "slug": "barbershop-suchasnyi-temnyi",
+   "palette": "wine_dark",
+   "name": "Винний вечір",
+   "who": "глибокі теплі кольори — для вечері й побачень"
+  },
+  {
+   "n": 3,
+   "slug": "salon-krasy-suchasnyi",
+   "palette": "",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
+  },
+  {
+   "n": 4,
+   "slug": "salon-krasy-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
+  }
+ ],
+ "protect": "39d2f5cad3"
+}

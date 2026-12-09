@@ -1,0 +1,34 @@
+{
+ "current": "restoran-suchasnyi|",
+ "items": [
+  {
+   "n": 1,
+   "slug": "restoran-suchasnyi",
+   "palette": "warm_craft",
+   "name": "Тепла класика",
+   "who": "для затишних закладів, де цінують домашню атмосферу"
+  },
+  {
+   "n": 2,
+   "slug": "restoran-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
+   "n": 3,
+   "slug": "restoran-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
+  },
+  {
+   "n": 4,
+   "slug": "bar-suchasnyi-temnyi",
+   "palette": "",
+   "name": "Лісова ніч",
+   "who": "темна зелень і золото — спокійна розкіш"
+  }
+ ],
+ "protect": "364b5661c5"
+}
