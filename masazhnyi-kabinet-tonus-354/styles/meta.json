@@ -1,0 +1,34 @@
+{
+ "current": "masazh-spa-suchasnyi|rose_soft",
+ "items": [
+  {
+   "n": 1,
+   "slug": "masazh-spa-suchasnyi",
+   "palette": "minimal",
+   "name": "Сучасний мінімал",
+   "who": "коли хочеться чисто, світло й без зайвого"
+  },
+  {
+   "n": 2,
+   "slug": "masazh-spa-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
+  },
+  {
+   "n": 3,
+   "slug": "manikiur-nizhnist",
+   "palette": "",
+   "name": "Ніжна троянда",
+   "who": "м'яко й жіночно — для краси та догляду"
+  },
+  {
+   "n": 4,
+   "slug": "salon-krasy-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  }
+ ],
+ "protect": "5fc684c853"
+}
