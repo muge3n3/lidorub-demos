@@ -1,0 +1,27 @@
+{
+ "current": "kvity-suchasnyi|mint_fresh",
+ "items": [
+  {
+   "n": 1,
+   "slug": "kvity-suchasnyi",
+   "palette": "warm_craft",
+   "name": "Тепла класика",
+   "who": "для затишних закладів, де цінують домашню атмосферу"
+  },
+  {
+   "n": 2,
+   "slug": "kvity-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
+   "n": 3,
+   "slug": "kvity-suchasnyi",
+   "palette": "rose_soft",
+   "name": "Ніжна троянда",
+   "who": "м'яко й жіночно — для краси та догляду"
+  }
+ ],
+ "protect": "67da8dbaf3"
+}
