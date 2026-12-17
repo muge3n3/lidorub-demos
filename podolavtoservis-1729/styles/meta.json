@@ -1,0 +1,20 @@
+{
+ "current": "sto-suchasnyi|bright_young",
+ "items": [
+  {
+   "n": 1,
+   "slug": "sto-suchasnyi",
+   "palette": "sunny_pop",
+   "name": "Сонячний настрій",
+   "who": "тепло, яскраво, з усмішкою"
+  },
+  {
+   "n": 2,
+   "slug": "sto-suchasnyi",
+   "palette": "editorial",
+   "name": "Журнальний",
+   "who": "стильно, з великими заголовками та фото"
+  }
+ ],
+ "protect": "a4c38664ff"
+}
