@@ -1,0 +1,20 @@
+{
+ "current": "kvity-suchasnyi|warm_craft",
+ "items": [
+  {
+   "n": 1,
+   "slug": "kvity-suchasnyi",
+   "palette": "scandi_light",
+   "name": "Скандинавський світлий",
+   "who": "м'які природні тони, спокійно й тепло"
+  },
+  {
+   "n": 2,
+   "slug": "kvity-suchasnyi",
+   "palette": "rose_soft",
+   "name": "Ніжна троянда",
+   "who": "м'яко й жіночно — для краси та догляду"
+  }
+ ],
+ "protect": "395b3e14fb"
+}
